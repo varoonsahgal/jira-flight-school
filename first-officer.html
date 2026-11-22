@@ -57,6 +57,7 @@
       <li><a href="#fo-2">FO-2 · Refinement &amp; planning</a></li>
       <li><a href="#fo-3">FO-3 · JQL foundations</a></li>
       <li><a href="#fo-4">FO-4 · Dashboards &amp; reports</a></li>
+      <li><a href="#fo-4-tour">FO-4 · Dashboard tour</a></li>
       <li><a href="#fo-5">FO-5 · Rovo in the flow</a></li>
       <li><a href="#fo-6">FO-6 · Zephyr essentials</a></li>
     </ol>
@@ -101,7 +102,7 @@
     <div class="table-wrap"><table class="data">
       <thead><tr><th>Level</th><th>Work type</th><th>Use it for</th><th>Rule of thumb</th></tr></thead>
       <tbody>
-        <tr><td>Above epic</td><td>Initiative</td><td>Large outcome spanning several epics and quarters</td><td>Needs Premium hierarchy levels. Managed in Plans.</td></tr>
+        <tr><td>2</td><td>Initiative</td><td>Large outcome spanning several epics and quarters, e.g. <b>DTP-1 Day-of-Travel Self-Service</b>, parent of FLY-1, FLY-2, FLY-4 and FLY-6</td><td>Premium hierarchy level, <b>live in the sandbox</b>. Initiatives live in the <b>DTP · Digital Portfolio (Training)</b> space and roll up in Plans. See <a href="captain.html#cp-2-portfolio">Captain CP-2</a>.</td></tr>
         <tr><td>1</td><td>Epic</td><td>A body of work delivering a capability, e.g. <b>FLY-2 Real-time Gate Change Alerts</b></td><td>Usually spans several sprints; has a start and due date</td></tr>
         <tr><td>0</td><td>Story</td><td>User-facing value: "As a traveler, I…"</td><td>Fits in one sprint. Has acceptance criteria.</td></tr>
         <tr><td>0</td><td>Task</td><td>Technical work with no direct user-facing value (infra, upgrades)</td><td>Still needs a clear "done"</td></tr>
@@ -161,9 +162,11 @@
 
     <h3>4. Board filters, quick filters and swimlanes</h3>
     <p>A board shows what its <b>filter</b> returns. The standard pattern scopes a sprint board to one team's committed work:</p>
-<pre data-jql="norun" data-label="Standard sprint board filter (pattern)">-- Replace with your space and team. The sandbox has no Team values set, so this is a pattern only.
-project = FLY AND Team = "Jetstream" AND sprint is not EMPTY
+<pre data-jql data-label="Standard sprint board filter (Jetstream team)">-- The Team field is matched by the team's id, not its name.
+-- Team = "Jetstream" is valid JQL but quietly returns nothing.
+project = FLY AND Team = d34deb10-a7d1-4776-8f7e-428d488ef44b AND sprint is not EMPTY
 ORDER BY Rank ASC</pre>
+    <p class="muted">Every FLY work item has Team = Jetstream. For your own team, copy the id from the end of the team's profile URL, or pick the team in basic search and switch to JQL to see the clause Jira writes.</p>
 <pre data-jql data-label="Backlog Readiness board filter (runs on the sandbox)">project = FLY AND status in ("New Idea", "Product Refinement", "Team Refinement", "Ready")
 ORDER BY Rank ASC</pre>
     <p><b>Quick filters</b> are one-click JQL toggles at the top of the board. Recommended set:</p>
@@ -291,7 +294,8 @@ project = FLY AND assignee in membersOf("jira-software-users") AND statusCategor
     <div class="objectives"><h4>Objectives</h4><ul>
       <li>Pick the right built-in report for a question.</li>
       <li>Read velocity and burndown critically.</li>
-      <li>Build a dashboard from saved filters and gadgets.</li></ul></div>
+      <li>Build a dashboard from saved filters and gadgets.</li>
+      <li>Read a finished team dashboard and say what each gadget is telling you.</li></ul></div>
 
     <div class="table-wrap"><table class="data">
       <thead><tr><th>Report</th><th>Answers the question…</th><th>Watch out for</th></tr></thead>
@@ -316,6 +320,44 @@ project = FLY AND assignee in membersOf("jira-software-users") AND statusCategor
       <div class="card"><h4>Sprint Burndown / Sprint Health</h4><p>Puts the active sprint on the dashboard so leaders don't need board access.</p></div>
     </div>
     <div class="callout tip" style="margin-top:22px"><strong>Dashboards are only as good as their filters</strong><p>Build and test the JQL first, save it with a clear name, share it, <i>then</i> add gadgets. If a gadget shows nothing, the filter probably isn't shared with the viewer.</p></div>
+
+    <h3 id="fo-4-tour" style="scroll-margin-top:80px">Dashboard tour: JFS · Jetstream Flight Deck</h3>
+    <p>The sandbox has a finished reference dashboard: <a data-jira-path="/jira/dashboards/10001" href="https://varoonsahgaltraining.atlassian.net/jira/dashboards/10001" target="_blank" rel="noopener"><b>JFS · Jetstream Flight Deck</b> ↗</a>. Open it next to this page. Every gadget answers one stand-up or leadership question, and every gadget sits on a shared, saved filter whose name starts with <code>JFS ·</code>. Read it like a pilot reads instruments: top-left first, then scan.</p>
+    <figure class="shot"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>varoonsahgaltraining.atlassian.net/jira/dashboards/10001</span></div><img src="assets/img/jfs-dashboard-top.jpg" alt="JFS Jetstream Flight Deck dashboard: Sprint health gadget for JET-2026.q4.3 with 40% time elapsed, 4% work complete, 0% scope change, 2 Highest and 1 Flagged, next to a two-dimensional table of parent by status for the sprint in flight" loading="lazy"></div><figcaption>Top of the dashboard. Left: <b>Sprint health · Jetstream</b> for JET-2026.q4.3. Right: <b>Sprint in flight: status × epic</b>, a two-dimensional table of parent by status. Below them: the Impediments list.</figcaption></figure>
+    <div class="table-wrap"><table class="data">
+      <thead><tr><th>Gadget</th><th>Question it answers</th><th>What it says today</th></tr></thead>
+      <tbody>
+        <tr><td><b>Sprint health · Jetstream</b></td><td>Are we on track this sprint?</td><td><b>40%</b> of the time gone, <b>4%</b> of the points complete, 0% scope change, 2 Highest, 1 Flagged. When the time bar runs far ahead of the work bar, work is finishing in batches, usually queued in eQE or PO Review.</td></tr>
+        <tr><td><b>Sprint in flight: status × epic</b></td><td>Where is each epic's sprint work sitting?</td><td>A Two-Dimensional Filter Statistics gadget on <code>JFS · Sprint in flight</code>. Look at the rows. One isn't an epic at all: it's the story FLY-21, because its sub-tasks are in the sprint too. And there's a <b>No parent</b> row. Click its number to find the orphan (hint: Simulator C3).</td></tr>
+        <tr><td><b>Impediments</b></td><td>What's stuck right now?</td><td>FLY-21, FLY-31, FLY-22: flagged, labeled Blocked, or blocked by a link.</td></tr>
+        <tr><td><b>Average number of times in status</b></td><td>Is work bouncing?</td><td>The bounce-back signal. A value above 1 for Development or eQE Testing means items went round the loop more than once.</td></tr>
+        <tr><td><b>Ready hygiene: Ready but not ready</b></td><td>Is the Ready column honest?</td><td>FLY-31 (blocked by spike FLY-33) and FLY-43 (no story points).</td></tr>
+        <tr><td><b>Mobile 5.3 release gate</b></td><td>What still has to land before the release?</td><td>7 items: FLY-50, FLY-26, FLY-21, FLY-25, FLY-24, FLY-35, FLY-34, highest priority first.</td></tr>
+        <tr><td><b>Average time in status</b></td><td>Where does work wait longest?</td><td>Pair it with the bounce-back chart: many visits <em>and</em> long waits in the same status is your bottleneck.</td></tr>
+      </tbody>
+    </table></div>
+    <figure class="shot"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>varoonsahgaltraining.atlassian.net/jira/dashboards/10001</span></div><img src="assets/img/jfs-dashboard-gadgets.jpg" alt="Lower half of the JFS Jetstream Flight Deck: an Average number of times in status line chart labeled bounce-back signal, and a Mobile 5.3 release gate list of seven items led by FLY-50, FLY-26 and FLY-21" loading="lazy"></div><figcaption>Lower half. Left: <b>Average number of times in status</b>, the bounce-back signal, which only counts resolved items from the last 30 days. Right: <b>Mobile 5.3 release gate</b>, seven items, led by the FLY-50 crash on names with an apostrophe.</figcaption></figure>
+    <div class="callout captain"><strong>From the flight deck</strong><p>Read the gadget footers. "Average number of times in status" says it covers <em>resolved</em> items from the past 30 days, so a story that's bouncing right now won't show until it's done. A chart is only as honest as its small print.</p></div>
+    <p>The filters behind the gadgets are below. Run any of them, then open the gadget and compare. They should match.</p>
+    <pre data-jql data-label="JFS · Sprint in flight">project = FLY AND sprint in openSprints() ORDER BY Rank ASC</pre>
+    <pre data-jql data-label="JFS · Impediments">project = FLY AND statusCategory != Done
+AND (Flagged = Impediment OR labels = Blocked OR issueLinkType = "is blocked by")
+ORDER BY priority DESC</pre>
+    <pre data-jql data-label="JFS · Ready hygiene">project = FLY AND status = Ready
+AND ("Story Points" is EMPTY OR issueLinkType = "is blocked by")
+ORDER BY Rank ASC</pre>
+    <pre data-jql data-label="JFS · Mobile 5.3 release gate">project = FLY AND fixVersion = "Mobile 5.3"
+AND status not in ("Ready for Release", Done)
+ORDER BY priority DESC</pre>
+    <details class="reveal"><summary>The other four JFS filters</summary><div>
+      <pre data-jql data-label="JFS · FLY all work">project = FLY ORDER BY Rank ASC</pre>
+      <pre data-jql data-label="JFS · Open risks">project = FLY AND type = Risk AND statusCategory != Done ORDER BY duedate ASC</pre>
+      <pre data-jql data-label="JFS · Rework radar">project = FLY AND (status CHANGED FROM "eQE Testing" TO Development OR status CHANGED FROM Done)
+ORDER BY priority DESC</pre>
+      <pre data-jql data-label="JFS · Shipped work (Done)">project = FLY AND statusCategory = Done ORDER BY resolved DESC</pre>
+      <p class="muted">Rework radar is Simulator challenge S9 saved as a filter. Open risks is challenge C7 without the date limit.</p>
+    </div></details>
+    <div class="callout tip"><strong>Steal the design, not the dashboard</strong><p>Don't edit the JFS dashboard. Build your own copy in mission <a href="#fo-m4">FO-M4</a> (filters and dashboard named <code>S{SEAT} · …</code>), then hold it up against this one.</p></div>
   </article>
 
   <!-- ============================== FO-5 ============================== -->
@@ -381,7 +423,7 @@ project = FLY AND assignee in membersOf("jira-software-users") AND statusCategor
       </ol>
       <details class="reveal"><summary>Debrief</summary><div>
         <p>Checks: (1) Unmapped statuses are invisible on a board. If a Ready item disappears from sprint planning, Ready isn't mapped on the Scrum board. (2) The Kanban board must <i>not</i> include delivery statuses, or it becomes a second sprint board. (3) Sprint name example for seat 07: <code>S07-2026.q4.1</code>. (4) Boards inherit the filter's sharing. If a teammate sees "no work items", share the filter. (5) A board located in one space can show items from another, and dragging a card changes the <em>real</em> item. That's why FLY is Browse-only for students.</p>
-        <p>Bonus: why might a Team-field filter (<code>Team = "S{SEAT} Team"</code>) be better than a component or label? It survives re-orgs, shows in Plans, and the standard uses it.</p>
+        <p>Bonus: why might a Team-field filter (<code>Team = "S{SEAT} Team"</code>) be better than a component or label? It survives re-orgs, shows in Plans, and the standard uses it. One catch: in JQL the Team field takes the team's <b>id</b>, not its name, so <code>Team = "S{SEAT} Team"</code> runs without an error and returns nothing.</p>
       </div></details>
     </div>
     <div class="mission-foot"><span class="miles-tag">+400 mi</span><button class="complete-btn" type="button">Mark mission complete</button></div>
@@ -449,7 +491,7 @@ project = FLY AND assignee in membersOf("jira-software-users") AND statusCategor
         <li>Share the dashboard with the space, then view it in a private window, or ask a peer, to confirm the gadgets render.</li>
       </ol>
       <details class="reveal"><summary>Debrief</summary><div>
-        <p>Expected today: F1 = FLY-21, 24, 25, 26, 27, 34, 35, 50; F2 = FLY-21, 24, 25, 26, 34, 35, 50; F3 = FLY-25, 27, 50; F4 = FLY-21 (blocked by FLY-17). Notice what's <b>not</b> there: <b>FLY-23</b> was in Mobile 5.3 until the PO moved it to Gate Ops 1.0 (read its comment). A scope gadget can't show what left the release. You need history JQL for that (Simulator challenge S2: <code>fixVersion WAS "Mobile 5.3" AND (fixVersion != "Mobile 5.3" OR fixVersion is EMPTY)</code>). Also note that FLY-26 was escalated to Highest during the release.</p>
+        <p>Expected today: F1 = FLY-21, 24, 25, 26, 27, 34, 35, 50; F2 = FLY-21, 24, 25, 26, 34, 35, 50; F3 = FLY-25, 27, 50; F4 = FLY-21 (blocked by FLY-17). Notice what's <b>not</b> there: <b>FLY-23</b> was in Mobile 5.3 until the PO moved it to Gate Ops 1.0 (read its comment). A scope gadget can't show what left the release. You need history JQL for that (Simulator challenge S2: <code>fixVersion WAS "Mobile 5.3" AND (fixVersion != "Mobile 5.3" OR fixVersion is EMPTY)</code>). Also note that FLY-26 was escalated to Highest during the release. Then compare your F2 with the <b>Mobile 5.3 release gate</b> gadget on the reference <a href="#fo-4-tour">JFS · Jetstream Flight Deck</a>: the same seven keys.</p>
         <p>Ask whether anything that should be in the release is missing. <b>FLY-50</b> (crash) is tagged Mobile 5.3, but its duplicate <b>FLY-51</b> has no fix version. Release scope is only as good as the fix-version discipline. Second question: does F2 include sub-tasks? Sub-tasks don't inherit fix versions, so add <code>OR parent in (…)</code> logic or rely on parent status.</p>
       </div></details>
     </div>
@@ -568,5 +610,12 @@ project = FLY AND assignee in membersOf("jira-software-users") AND statusCategor
 </main>
 <div id="site-footer"></div>
 <script src="assets/js/site.js?v=2"></script>
+<script>
+  /* Jira deep links follow the sandbox site chosen in the footer */
+  document.querySelectorAll("a[data-jira-path]").forEach(function (a) {
+    var base = (window.JFS && window.JFS.siteUrl) ? window.JFS.siteUrl() : "https://varoonsahgaltraining.atlassian.net";
+    a.href = base + a.getAttribute("data-jira-path"); a.target = "_blank"; a.rel = "noopener";
+  });
+</script>
 </body>
 </html>

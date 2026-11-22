@@ -86,7 +86,7 @@
             <tr><td>L2 · First Officer</td><td>Team members, Scrum Masters, PMs and POs who use Jira every day</td><td>5 h (two 2.5 h sessions or one half day)</td><td>Live, instructor-led, hands-on</td><td>Checkride ≥ 80% plus 2 completed missions</td></tr>
             <tr><td>L3 · Captain</td><td>Scrum Masters, PMs, engineering leads, QA leads, Jira champions</td><td>6.5 h (one full day or three 2 h labs)</td><td>Live lab</td><td>Checkride ≥ 80% plus the IROPS Day capstone</td></tr>
             <tr><td>Rovo Flight Manual</td><td>All levels (core content sits in L1 and L2)</td><td>1.5 h self-paced</td><td>On-demand + labs</td><td>Rovo quiz</td></tr>
-            <tr><td>JQL Simulator</td><td>L2 and L3</td><td>Self-paced</td><td>On-demand</td><td>36 challenges in four legs, including Stratosphere (expert), plus an “Impossible or not?” drill</td></tr>
+            <tr><td>JQL Simulator</td><td>L2 and L3</td><td>Self-paced</td><td>On-demand</td><td>39 challenges in four legs, including Stratosphere (expert) with three Premium hierarchy challenges, plus an “Impossible or not?” drill</td></tr>
             <tr><td>Velocity Lab</td><td>L2 (FO-4) and L3 (CP-1)</td><td>1.5 h</td><td>Live lab + self-paced</td><td>Forensics debrief + own-sprint prediction</td></tr>
           </tbody>
         </table></div>
@@ -153,10 +153,10 @@
 
       <article class="lesson" id="level3">
         <div class="lvl-head"><span class="lvl-badge">Level 3</span><h2 style="margin:0">Captain: Advanced Operations</h2></div>
-        <div class="meta-row"><span class="chip">6.5 h</span><span class="chip">Live lab</span><span class="chip green">Prereq: L2 + ~30 days on a team</span><span class="chip red">Needs Premium, eazyBI, Zephyr, MCP</span></div>
+        <div class="meta-row"><span class="chip">6.5 h</span><span class="chip">Live lab</span><span class="chip green">Prereq: L2 + ~30 days on a team</span><span class="chip green">Plans &amp; Initiatives live (Premium trial)</span><span class="chip red">Still needs eazyBI, Zephyr, MCP, Git</span></div>
         <div class="objectives"><h4>By the end, learners can…</h4><ul>
           <li>Measure flow with advanced JQL (WAS, CHANGED … DURING/BY, sprint and link functions): bounce-backs, carry-over, aging WIP.</li>
-          <li>Build a Plan with teams, capacity, scenarios and dependencies, and forecast a release.</li>
+          <li>Read and fly a Plan with teams, capacity, scenarios and dependencies, forecast a release, and roll delivery up to Initiatives.</li>
           <li>Design eazyBI reports for velocity, cycle time and quality, and run Zephyr at release scale.</li>
           <li>Automate the standard with rules and Rovo agents, under clear governance.</li>
           <li>Connect Claude to Jira through the Atlassian MCP server, use it where it helps, protect team metrics and verify every write.</li>
@@ -166,7 +166,7 @@
           <thead><tr><th>Code</th><th>Module</th><th>Key content</th><th>Time</th><th>Format</th></tr></thead>
           <tbody>
             <tr><td>CP-1</td><td>Advanced JQL &amp; flow metrics</td><td>History operators, sprint/link functions, metric queries, dashboards; Stratosphere JQL; <a href="velocity.html">Velocity Lab</a> forecasting (ranges and Monte Carlo instead of a single average)</td><td>60 m</td><td>Live lab</td></tr>
-            <tr><td>CP-2</td><td>Plans &amp; capacity planning</td><td>Plan sources, teams, capacity, iterations, scenarios, dependencies, auto-schedule</td><td>60 m</td><td>Live lab (Premium)</td></tr>
+            <tr><td>CP-2</td><td>Plans &amp; capacity planning</td><td>Plan sources, teams, capacity, iterations, scenarios, dependencies, auto-schedule; Initiatives and <code>portfolioChildIssuesOf()</code></td><td>60 m</td><td>Live lab (Premium trial)</td></tr>
             <tr><td>CP-3</td><td>Reporting with eazyBI</td><td>Import, cubes, measures, velocity / cycle time / bounce-back reports, dashboards</td><td>60 m</td><td>Live lab (app)</td></tr>
             <tr><td>CP-4</td><td>Zephyr at scale</td><td>Traceability, coverage, release readiness gates</td><td>45 m</td><td>Live lab (app)</td></tr>
             <tr><td>CP-5</td><td>Automation &amp; Rovo agents</td><td>Rule anatomy, smart values, agents in Jira, governance, audit</td><td>45 m</td><td>Live lab</td></tr>
@@ -213,7 +213,9 @@
             <tr><td>Sprint planning</td><td>L2</td><td>Plan JET-2026.q4.4 against a 24-point capacity with a blocking spike</td><td>Future sprints populated (done)</td></tr>
             <tr><td>Flow metrics with JQL</td><td>L3</td><td>Bounce-backs, carry-over, regressions, release slips, aging WIP turned into dashboard gadgets</td><td>History seeded (done)</td></tr>
             <tr><td>Velocity forensics</td><td>L2–L3</td><td>Six engineered sprints: clean, scope creep, re-estimate, carry-over cliff, Ready-for-Release + sub-task trap, backdated start</td><td>Velocity Forensics board (done)</td></tr>
-            <tr><td>Plans capacity crunch</td><td>L3</td><td>Cut capacity 30% in a scenario and watch the release slip</td><td><b>Premium site required</b></td></tr>
+            <tr><td>Dashboard tour</td><td>L2</td><td><em>JFS · Jetstream Flight Deck</em>: Sprint Health, status × epic, impediments, bounce-back signal, Ready hygiene, Mobile 5.3 release gate</td><td>Dashboard + eight shared <code>JFS ·</code> filters (done)</td></tr>
+            <tr><td>Plans capacity crunch</td><td>L3</td><td>Cut JET-2026.q4.4 from 24 to 17 points in a scenario (23/17 = 135%), resolve FLY-33 → FLY-31, protect Mobile 5.3</td><td><b>Live:</b> <em>Jetstream Release Plan</em> on the Premium trial; one <code>SNN storm</code> scenario per crew, never saved</td></tr>
+            <tr><td>Portfolio roll-up</td><td>L3</td><td>Initiatives DTP-1 to DTP-3 above the FLY epics; Top-level view roll-ups; <code>portfolioChildIssuesOf()</code></td><td>Initiative level + DTP space (done)</td></tr>
             <tr><td>eazyBI + Zephyr</td><td>L3</td><td>Bounce-back report; release readiness gate for Mobile 5.3</td><td><b>Apps installed + data imported</b></td></tr>
             <tr><td>Claude + MCP</td><td>L3</td><td>Read-only digest → dry-run → confirmed write → JQL verification; FLY-55 prompt-injection red team</td><td>Atlassian connector allowed for the training site</td></tr>
             <tr><td>Connecting Jira to Git</td><td>L3</td><td>Branch <code>feature/FLY-21-push-alert</code> → commit with smart commit → PR → development panel</td><td><b>GitHub/Bitbucket app connected to a demo repo</b></td></tr>
@@ -225,7 +227,7 @@
         <h2><span class="lesson-code">S</span> Hands-on training instance (sandbox) plan</h2>
         <p>A working prototype already exists on the Pluralsight training site, built for 20 people at once. For delivery we recommend cloning this design into a client-owned training site so attendees use their real SSO identities. It has three parts:</p>
         <div class="grid g3">
-          <div class="card"><h3>✈ FLY · reference aircraft</h3><p><b>Read-only.</b> Golden-Template workflow, two boards, 6 epics, ~55 items, sprint history with bounce-backs, a regression, a release slip, blockers, duplicates and data-quality traps. Every JQL answer in the course is verified against it, so nobody writes here.</p></div>
+          <div class="card"><h3>✈ FLY · reference aircraft</h3><p><b>Read-only.</b> Golden-Template workflow, two boards, 6 epics, ~55 items, sprint history with bounce-backs, a regression, a release slip, blockers, duplicates and data-quality traps. Its epics roll up to three Initiatives in the <b>DTP</b> portfolio space. Every JQL answer in the course is verified against it, so nobody writes here.</p></div>
           <div class="card"><h3>🛠 HGR · Hangar</h3><p><b>20 seats.</b> Each seat (01–20) has a label <code>seat-NN</code>, an epic <em>SNN · Meal Pre-order</em>, a 14-item backlog (60 points plus one unestimated item) and its own <em>Seat NN - Hangar Board</em> with its own sprints. Learners create, edit, transition and run sprints only on their seat.</p></div>
           <div class="card"><h3>🔬 Velocity Forensics</h3><p><b>Read-only board</b> in HGR with six closed sprints, each engineered to show one way the velocity chart misleads. Used in the <a href="velocity.html">Velocity Lab</a>.</p></div>
         </div>
@@ -237,8 +239,9 @@
             <tr><td>Workflow (HGR)</td><td>To Do → In Progress → Ready for Release → Done (keeps the “Ready for Release isn't Done” lesson)</td><td>Optionally the full template workflow</td></tr>
             <tr><td>Boards</td><td>FLY: Backlog Readiness (Kanban) + Sprint Execution (Scrum). HGR: 20 seat boards + Velocity Forensics</td><td>One seat board per attendee (scales past 20 with the same script)</td></tr>
             <tr><td>Data</td><td>FLY reference data; HGR seat backlogs; six forensic sprints</td><td>Reset script run before each cohort</td></tr>
-            <tr><td>Work types</td><td>Epic, Story, Task, Bug, Spike, Risk, Sub-task</td><td>Add Initiative above Epic (Premium hierarchy)</td></tr>
-            <tr><td>Tier</td><td>Standard (Plans unavailable)</td><td>Premium (Plans, advanced hierarchy)</td></tr>
+            <tr><td>Work types</td><td>Initiative (in the DTP · Digital Portfolio space), Epic, Story, Task, Bug, Spike, Risk, Sub-task</td><td>Same. Initiative stays above Epic.</td></tr>
+            <tr><td>Tier</td><td>Premium <b>trial</b>: Plans, scenarios and the Initiative level are live</td><td>Paid Premium (trials expire, so confirm before the pilot)</td></tr>
+            <tr><td>Plans</td><td><em>Jetstream Release Plan</em>: Sprint Board + DTP sources, story points, team Jetstream at 24 points per sprint, Scenarios, Auto-scheduler and Releases on</td><td>Same plan, re-created or migrated with the site</td></tr>
           </tbody>
         </table></div>
       </article>
@@ -250,11 +253,12 @@
           <thead><tr><th>Topic</th><th>How it works</th></tr></thead>
           <tbody>
             <tr><td>Seat assignment</td><td>The instructor assigns seats 01–20 on the roster. Learners pick their seat in the site's top bar. Every <code>{SEAT}</code> in lab instructions and JQL becomes their number, and “open my seat board” links go to their own board. Crews of 2–3 use their lowest seat.</td></tr>
-            <tr><td>Permissions</td><td><b>FLY:</b> Browse only (no create, edit, transition, comment, link or Manage Sprints), so the reference data can't drift. <b>HGR:</b> Create, Edit, Transition, Comment, Link, Schedule and <b>Manage Sprints</b>, so learners can run real sprints on their seat board. Filters, dashboards and plans are personal objects and are safe.</td></tr>
+            <tr><td>Permissions</td><td><b>FLY:</b> Browse only (no create, edit, transition, comment, link or Manage Sprints), so the reference data can't drift. <b>HGR:</b> Create, Edit, Transition, Comment, Link, Schedule and <b>Manage Sprints</b>, so learners can run real sprints on their seat board. Filters and dashboards are personal objects and are safe. Plans scenarios are safe only until someone presses Save (see "Plans scenarios" below).</td></tr>
             <tr><td>Naming</td><td>Everything a learner creates starts with <code>SNN · </code> and carries <code>seat-NN</code>, including filters, dashboards, automation rules and Plans scenarios. Automation rules must include a <code>seat-NN</code> condition, so 20 rules don't fire on each other's work.</td></tr>
             <tr><td>No cross-links</td><td>Learners never link HGR items to FLY items. A link appears on the FLY side and changes verified answers like <code>issueLinkType = "is blocked by"</code>. They reference FLY keys in description text instead.</td></tr>
             <tr><td>Instructor monitoring</td><td>A dashboard with <em>Filter Results</em> on <code>project = HGR AND updated &gt;= -15m ORDER BY updated DESC</code> (live activity), a <em>Two-Dimensional Filter Statistics</em> gadget on <code>project = HGR</code> with rows = Labels and columns = Status (progress by seat), and a safety net <code>project = FLY AND updated &gt;= -1h</code> that should always be empty.</td></tr>
-            <tr><td>Reset between cohorts</td><td>A script deletes HGR seat items and sprints and re-seeds the 20 seat backlogs (about 5 minutes). FLY and Velocity Forensics are never modified, so they don't need a reset.</td></tr>
+            <tr><td>Plans scenarios</td><td>One shared plan, <em>Jetstream Release Plan</em>. Each crew copies Baseline into its own scenario <code>SNN storm</code>, works only there, reviews <b>Unsaved changes</b> (with update notifications unticked) and then discards. Nobody presses Save, because that would rewrite FLY sprints for everyone.</td></tr>
+            <tr><td>Reset between cohorts</td><td>A script deletes HGR seat items and sprints and re-seeds the 20 seat backlogs (about 5 minutes). The instructor deletes the crew scenarios in the plan. FLY, DTP and Velocity Forensics are never modified, so they don't need a reset.</td></tr>
             <tr><td>When someone breaks a seat</td><td>Only that seat is affected. The instructor re-seeds that one seat's backlog with the script, or the learner borrows a spare seat (keep seats 19–20 free in smaller classes). If FLY changes, the safety-net query names who and what, and the change is reverted from the item history.</td></tr>
           </tbody>
         </table></div>
@@ -266,13 +270,13 @@
         <ol class="ask">
           <li><b>Golden Template materials</b>: the current official version, so the sandbox and job aid match exactly.</li>
           <li><b>Two permission schemes</b> on the training site: Browse-only for learners on the reference space (FLY), and Create/Edit/Transition/Comment/Link/Manage Sprints on the practice space (HGR), so 20 people can work at once without corrupting shared answers.</li>
-          <li><b>A training site or sandbox space</b> on Premium, so Plans and the Initiative hierarchy can be demoed. A Premium trial also works.</li>
+          <li><b>Premium for the pilot.</b> The prototype now runs on a Premium <em>trial</em>, so Plans, scenarios and the Initiative level are live. Trials expire: please confirm a <b>paid Premium training site</b> before the pilot, so the plan, the Initiative level and the DTP space carry over.</li>
           <li><b>Learner accounts</b> with SSO for each cohort, plus permission for learners to create and transition items in the training space.</li>
           <li><b>Rovo enabled</b> on the training site for all attendees, plus confirmation of the policy that turns it on after the L1 checkride.</li>
           <li><b>Rovo agent process</b>: the agent request and submission process, so the agent-design mission produces a real submission.</li>
-          <li><b>eazyBI and Zephyr</b> installed on the training site with data imported. Confirm which Zephyr edition is used.</li>
+          <li><b>eazyBI and Zephyr</b>, still not installed: install them on the training site and import data. Confirm which Zephyr edition is used.</li>
           <li><b>MCP setup handout</b> (internal steps) to send before L3, plus confirmation that the Atlassian connector is allowed on the training site and whether API-token auth is enabled.</li>
-          <li><b>A demo Git repository</b> connected to the training site (GitHub or Bitbucket app) for the Jira ↔ Git demo.</li>
+          <li><b>A demo Git repository</b>, not connected yet: connect one to the training site (GitHub or Bitbucket app) for the Jira ↔ Git demo.</li>
           <li><b>Existing Jira 101 and intro session recordings</b> to align terminology and reuse the best examples in L1.</li>
           <li><b>Two or three real (sanitized) team examples</b>: a messy backlog and a dashboard leadership uses, so missions feel like home.</li>
         </ol>

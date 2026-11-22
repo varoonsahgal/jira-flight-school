@@ -25,6 +25,18 @@
   .rule b { font-family: var(--font-display); letter-spacing: .1em; text-transform: uppercase; font-size: .78rem; display: inline-block; min-width: 92px; color: var(--blue-600); }
   .rule .when b { color: var(--beacon-ink); }
   .rule .then b { color: var(--go); }
+  .cap-compare { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; margin: 14px 0 22px; }
+  @media (max-width: 640px) { .cap-compare { grid-template-columns: minmax(0,1fr); } }
+  .cap-card { background: var(--white); border: 1px solid var(--line); border-left: 4px solid var(--go); border-radius: 12px; padding: 14px 16px; }
+  .cap-card.over { border-left-color: var(--alert); background: linear-gradient(90deg, var(--alert-bg), var(--white)); }
+  .cap-l { font-family: var(--font-display); text-transform: uppercase; letter-spacing: .1em; font-size: .78rem; color: var(--ink-3); }
+  .cap-n { font-family: var(--font-display); font-weight: 700; font-size: 2rem; color: var(--navy-900); line-height: 1.1; }
+  .cap-n small { font-size: 1rem; color: var(--go); margin-left: 6px; }
+  .cap-card.over .cap-n small { color: var(--alert); }
+  .cap-track { height: 10px; border-radius: 999px; background: var(--sky-100); overflow: hidden; margin: 8px 0 10px; }
+  .cap-track i { display: block; height: 100%; background: var(--go); border-radius: 999px; }
+  .cap-card.over .cap-track i { background: repeating-linear-gradient(45deg, var(--alert) 0 10px, #e8566b 10px 20px); }
+  .cap-card p { margin: 0; font-size: .93rem; color: var(--ink-2); }
 </style>
 </head>
 <body>
@@ -45,7 +57,8 @@
       <span class="chip navy">Full day · ~7 hours live</span>
       <span class="chip gold">Prereq: First Officer checkride (80%+)</span>
       <span class="chip">Live + hands-on sandbox</span>
-      <span class="chip red">Some tools need Premium or Marketplace apps</span>
+      <span class="chip green">Plans live (Premium trial)</span>
+      <span class="chip red">eazyBI, Zephyr &amp; Git not connected yet</span>
     </div>
   </div>
 </section>
@@ -57,9 +70,11 @@
       <ol>
         <li><a href="#cp-1">CP-1 Advanced JQL &amp; flow</a></li>
         <li><a href="#cp-2">CP-2 Plans &amp; capacity</a></li>
+        <li><a href="#cp-2-portfolio">CP-2 Initiatives &amp; portfolio</a></li>
         <li><a href="#cp-3">CP-3 eazyBI reporting</a></li>
         <li><a href="#cp-4">CP-4 Zephyr at scale</a></li>
         <li><a href="#cp-5">CP-5 Automation &amp; agents</a></li>
+        <li><a href="#cp-5-live">CP-5 Live rule: DoR guard</a></li>
         <li><a href="#cp-6">CP-6 Claude + MCP</a></li>
         <li><a href="#cp-7">CP-7 Jira ↔ Git</a></li>
       </ol>
@@ -71,7 +86,8 @@
         <li><a href="#cp-m4">CP-M4 Release gate</a></li>
         <li><a href="#cp-m5">CP-M5 Blocked escalation</a></li>
         <li><a href="#cp-m6">CP-M6 Git demo script</a></li>
-        <li><a href="#capstone">Capstone: IROPS Day</a></li>
+        <li><a href="#cp-m7">CP-M7 Portfolio roll-up</a></li>
+        <li><a href="#capstone-pointer">Capstone: IROPS Day</a></li>
         <li><a href="#checkride">Captain checkride</a></li>
       </ol>
     </aside>
@@ -84,12 +100,12 @@
 
       <div class="callout warn">
         <strong>Equipment check</strong>
-        <p>The training sandbox runs on <b>Jira Standard</b>. <b>Plans</b> (CP-2) needs Jira <b>Premium</b>; the sandbox currently shows "We couldn't load your plans". <b>eazyBI</b> (CP-3) and <b>Zephyr</b> (CP-4) are Marketplace apps that aren't installed yet. Those lessons run as instructor demos on a Premium training site with the apps installed, or as a walkthrough until that site exists.</p>
+        <p>The training sandbox now runs on a <b>Jira Premium trial</b>, so <b>Plans</b> and the <b>Initiative</b> level (CP-2) are live and hands-on. <b>eazyBI</b> (CP-3) and <b>Zephyr</b> (CP-4) are Marketplace apps that aren't installed yet, and no Git repository is connected (CP-7). Those lessons run as instructor demos or walkthroughs until the apps and the repo are in place.</p>
       </div>
 
       <div class="callout captain">
         <strong>20 pilots, one airspace</strong>
-        <p>Pick your seat in the top bar (you're on <b><span data-seat-label></span></b>). <b>FLY is read-only</b>: query it, report on it, plan against it in scenarios, but never create, edit, move, link, flag or comment there. Everything you build goes in <b>your seat on the Hangar</b> (<a data-seat-board>open my seat board ↗</a>): summary prefix <code>S{SEAT} · </code>, label <code>seat-{SEAT}</code>. Filters, dashboards, plans and automation rules you create start with <code>S{SEAT}</code>, and rules are scoped to your seat label. Never touch another seat.</p>
+        <p>Pick your seat in the top bar (you're on <b><span data-seat-label></span></b>). <b>FLY is read-only</b>: query it, report on it, plan against it in scenarios, but never create, edit, move, link, flag or comment there. Everything you build goes in <b>your seat on the Hangar</b> (<a data-seat-board>open my seat board ↗</a>): summary prefix <code>S{SEAT} · </code>, label <code>seat-{SEAT}</code>. Filters, dashboards, Plans scenarios and automation rules you create start with <code>S{SEAT}</code>, and rules are scoped to your seat label. In Plans you work only in your own scenario and never press Save. Never touch another seat.</p>
       </div>
 
       <!-- ================= CP-1 ================= -->
@@ -167,50 +183,149 @@ ORDER BY updated ASC</pre>
 
       <!-- ================= CP-2 ================= -->
       <article class="lesson" id="cp-2">
-        <h2><span class="lesson-code">CP-2</span> Plans &amp; capacity planning</h2>
-        <div class="meta-row"><span class="chip">60 min</span><span class="chip">Instructor demo + lab</span><span class="chip red">Requires Jira Premium</span></div>
+        <h2><span class="lesson-code">CP-2</span> Plans, capacity &amp; the portfolio</h2>
+        <div class="meta-row"><span class="chip">60 min</span><span class="chip">Live demo + hands-on lab</span><span class="chip green">Live in the sandbox (Premium trial)</span></div>
         <div class="objectives">
           <h4>Objectives</h4>
           <ul>
-            <li>Build a plan from the boards and projects a program actually uses.</li>
-            <li>Set team capacity per sprint and spot overload before it happens.</li>
-            <li>Use scenarios to test "what if" without touching real work items.</li>
-            <li>Map and resolve cross-team dependencies, then commit changes back to Jira on purpose.</li>
+            <li>Explain every setting behind a real plan: sources, estimation, dates, teams, capacity and features.</li>
+            <li>Read sprint capacity and spot overload before it happens.</li>
+            <li>Use your own scenario to test "what if" without touching real work items, and review drafts before anything reaches Jira.</li>
+            <li>Find and fix dependencies that are scheduled in the wrong order.</li>
+            <li>Roll delivery up to Initiatives and query the whole tree with <code>portfolioChildIssuesOf()</code>.</li>
           </ul>
         </div>
-        <div class="callout warn">
-          <strong>Premium only</strong>
-          <p>Plans is part of Jira Premium and Enterprise. To run this module hands-on, your organization needs a <b>Premium training site</b> (or a Premium trial on the sandbox) with the FLY project imported. Without it, CP-2 runs as an instructor demo.</p>
+
+        <div class="callout standard">
+          <strong>Your plan is already on the stand</strong>
+          <p>The sandbox runs a <b>Jira Premium trial</b>, so the instructor has built a real plan for you to fly: <a data-jira-path="/jira/plans/2/scenarios/2/timeline" href="https://varoonsahgaltraining.atlassian.net/jira/plans/2/scenarios/2/timeline" target="_blank" rel="noopener"><b>Jetstream Release Plan</b> (Baseline timeline) ↗</a>. Open it in a second tab and follow along. You'll read the Baseline and do your own work in your own scenario. Don't build a new plan from scratch.</p>
         </div>
 
-        <h3>The pre-flight: build the plan</h3>
-        <ol>
-          <li><b>Create a plan</b> from the Plans menu. Choose sources: boards (best, because sprints come along), projects, or saved filters. For FLY, add the <em>Jetstream - Sprint Board</em>.</li>
-          <li><b>Set hierarchy and scope</b>: Epic → Story/Task/Bug/Spike. Exclude Done older than 30 days to keep it fast.</li>
-          <li><b>Add teams</b>: map each source board to a team. Plans can use shared Atlassian teams, which line up with the Team field the standards deck recommends.</li>
-          <li><b>Configure capacity</b>: for Scrum teams, set capacity in story points per sprint. Start with the trailing three-sprint average from the Velocity report, not a hopeful number.</li>
-          <li><b>Pick a scheduling mode</b>: story points with sprints for Scrum teams; days or hours for Kanban teams.</li>
-        </ol>
+        <div class="callout danger">
+          <strong>The one rule in Plans: never press Save</strong>
+          <p>All 20 pilots share one plan. Everything you change stays a <em>draft</em> in the plan until someone saves it, and saving writes to the real FLY work items for everyone. So in this course:</p>
+          <ul>
+            <li>Work only in <b>your own scenario</b>, <code>S{SEAT} storm</code>, created as a copy of Baseline. Never edit Baseline.</li>
+            <li>Open <b>Unsaved changes</b> to review what you did, untick <b>Send update notifications</b>, then press <b>Discard</b>.</li>
+            <li><b>Never press Save.</b> It would move FLY sprints and rewrite the reference data that every verified answer depends on. The instructor deletes crew scenarios after class.</li>
+          </ul>
+        </div>
+
+        <h3>The pre-flight: how the Jetstream Release Plan is built</h3>
+        <p>Every setting below changes what the plan shows you. When a plan "looks wrong" in real life, it's almost always one of these.</p>
+        <div class="table-wrap"><table class="data">
+          <tr><th>Setting</th><th>What the sandbox uses</th><th>Why it matters</th></tr>
+          <tr><td>Sources</td><td>Board <b>Jetstream - Sprint Board</b> (FLY board 3) + space <b>DTP · Digital Portfolio (Training)</b></td><td>A board brings its sprints with it, so stories land in real sprint slots. The DTP space brings in the Initiatives that sit above the FLY epics. Leave a source out and its work simply isn't in the plan.</td></tr>
+          <tr><td>Estimation</td><td>Story points</td><td>Must match how the team estimates on the board, or capacity bars compare points with days and mean nothing.</td></tr>
+          <tr><td>Dates</td><td>Target start / Target end. Stories in a sprint take the sprint's dates.</td><td>Target dates are plan-friendly fields that don't overwrite due dates people rely on. Sprint dates are why the dependency view can tell that two items collide.</td></tr>
+          <tr><td>Team</td><td><b>Jetstream</b>, an Atlassian team, Scrum, linked to board 3. Every FLY work item has Team = Jetstream.</td><td>Capacity is calculated per team, so work with no team is invisible to the capacity bars. A shared Atlassian team matches the Team field the standard recommends.</td></tr>
+          <tr><td>Capacity</td><td><b>24 points per sprint</b></td><td>This is the planning number, set deliberately below what the velocity chart seems to say (the <a href="velocity.html">Velocity Lab</a> shows why that chart flatters the team). Plan to a number the team can actually hit, with room for bounce-backs.</td></tr>
+          <tr><td>Features</td><td>Scenarios, Auto-scheduler, Releases</td><td>Scenarios give each crew a safe copy. The auto-scheduler proposes an order. Releases let you compare a fix version's date with the work that has to land in it.</td></tr>
+          <tr><td>Hierarchy</td><td>Initiative → Epic → Story → Subtask</td><td>The Initiative level lets the plan roll progress, dates, teams and releases up to the portfolio. See "Above the epic" below.</td></tr>
+        </table></div>
+
+        <figure class="shot">
+          <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>varoonsahgaltraining.atlassian.net/jira/plans · Unsaved changes</span></div>
+          <img src="assets/img/plans-review-team-config.jpg" alt="Plans Unsaved changes dialog listing two team changes, with Iteration length changing from blank to 2 Weeks, Velocity to 18 and Issue source to a sprint board, and a ticked Send update notifications checkbox" loading="lazy"></div>
+          <figcaption>Even team setup is a draft. This dialog came from configuring two practice teams: each row shows <b>Current (Jira) → New</b> for iteration length, velocity and issue source. Notice <b>Send update notifications</b> is ticked by default. Untick it in training, or every watcher gets an email.</figcaption>
+        </figure>
+
+        <div class="callout warn">
+          <strong>Gotcha we hit while building it: the Team field in JQL</strong>
+          <p><code>Team = "Swap Squad"</code> is valid JQL, and it returns <b>nothing</b>. The Atlassian Team field is matched by the team's <b>id</b>, not its name. Find the id at the end of the team's profile URL, or pick the team in basic search and switch to JQL to see the clause Jira writes.</p>
+        </div>
+        <pre data-jql data-label="Team field, the way JQL wants it (Jetstream's id)">-- Team = "Jetstream" would quietly return nothing
+project = FLY AND Team = d34deb10-a7d1-4776-8f7e-428d488ef44b
+ORDER BY Rank ASC</pre>
 
         <h3>Fly the plan</h3>
         <div class="table-wrap"><table class="data">
           <tr><th>Feature</th><th>What it answers</th><th>Captain's move</th></tr>
-          <tr><td>Timeline + capacity bars</td><td>Which sprint is over-committed?</td><td>Red capacity bars mean move work or cut scope. Don't ignore them.</td></tr>
-          <tr><td>Scenarios</td><td>What if we lose 30% of a team for holiday cover?</td><td>Duplicate the baseline, change capacity in the scenario only, compare.</td></tr>
-          <tr><td>Dependencies view</td><td>What crosses team or sprint boundaries?</td><td>Fix any dependency scheduled <em>after</em> the work that needs it.</td></tr>
-          <tr><td>Auto-schedule</td><td>What's the fastest feasible order?</td><td>Preview first, accept selectively. Never accept blind.</td></tr>
-          <tr><td>Releases</td><td>Will Mobile 5.3 land on 15 Dec?</td><td>Compare the release date to the projected finish of its work.</td></tr>
-          <tr><td>Review changes</td><td>What will I actually write back to Jira?</td><td>Changes in Plans stay in the plan until you <em>Save to Jira</em>. Review every row.</td></tr>
+          <tr><td>Timeline + Capacity view</td><td>Which sprint is over-committed?</td><td>Group by Team, then hover a sprint bar. Red means move work or cut scope. Don't ignore it.</td></tr>
+          <tr><td>Scenarios</td><td>What if we lose 30% of a team to storm support?</td><td>Copy Baseline into your own scenario, change capacity there only, compare.</td></tr>
+          <tr><td>Dependencies view</td><td>What crosses team or sprint boundaries?</td><td>Red links with a negative lag are scheduled in the wrong order. Fix those first.</td></tr>
+          <tr><td>Auto-scheduler</td><td>What's the fastest feasible order?</td><td>Preview first, accept selectively. Never accept blind.</td></tr>
+          <tr><td>Releases</td><td>Will Mobile 5.3 land on 15 Dec?</td><td>Compare the release date with the projected finish of its work.</td></tr>
+          <tr><td>Unsaved changes</td><td>What would I actually write back to Jira?</td><td>Read every <b>Current (Jira) → New</b> row. In training: review, then Discard.</td></tr>
         </table></div>
+
+        <h4 style="margin-top:26px">1 · Capacity: the Baseline is nearly full</h4>
+        <figure class="shot">
+          <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>varoonsahgaltraining.atlassian.net/jira/plans/2/scenarios/2/timeline · Capacity view</span></div>
+          <img src="assets/img/fly-plan-capacity.jpg" alt="Jetstream Release Plan timeline in Capacity view grouped by team, with a tooltip on sprint JET-2026.q4.4, Nov 27 to Dec 10, reading 23/24 points allocated" loading="lazy"></div>
+          <figcaption>Baseline, Capacity view, grouped by team. Hovering <b>JET-2026.q4.4</b> (27 Nov – 10 Dec) shows <b>23/24 points allocated</b>: FLY-31 to FLY-35. FLY-36 and FLY-37 wait in JET-2027.q1.1. The red curve between FLY-31 and FLY-33 is a dependency, and we'll come back to it.</figcaption>
+        </figure>
+        <div class="table-wrap"><table class="data">
+          <tr><th>JET-2026.q4.4</th><th>Points</th><th>What it is</th></tr>
+          <tr><td>FLY-31</td><td>8</td><td>Bag Tracker story: see my bag's last scan location. <b>Blocked by FLY-33.</b></td></tr>
+          <tr><td>FLY-32</td><td>5</td><td>Bag Tracker story</td></tr>
+          <tr><td>FLY-33</td><td>3</td><td>Spike: bag scan event latency (the blocker)</td></tr>
+          <tr><td>FLY-34</td><td>5</td><td>Seat map zoom to 200% for low-vision users · <b>Mobile 5.3</b></td></tr>
+          <tr><td>FLY-35</td><td>2</td><td>Seat map color contrast 4.5:1 · <b>Mobile 5.3</b></td></tr>
+          <tr><td><b>Total</b></td><td><b>23</b></td><td>Capacity 24. One point of slack.</td></tr>
+        </table></div>
+
+        <h4 style="margin-top:26px">2 · The storm: same work, 30% less crew</h4>
+        <p>A storm pulls Jetstream people onto operations support. Capacity for JET-2026.q4.4 drops by 30%: 24 × 0.7 ≈ <b>17 points</b>. The work doesn't shrink.</p>
+        <div class="cap-compare" aria-label="Sprint load before and after the storm">
+          <div class="cap-card"><div class="cap-l">Baseline · JET-2026.q4.4</div><div class="cap-n">23 / 24 <small>96%</small></div><div class="cap-track"><i style="width:96%"></i></div><p>One point of slack. Tight, but plannable.</p></div>
+          <div class="cap-card over"><div class="cap-l">Storm scenario · same sprint</div><div class="cap-n">23 / 17 <small>135%</small></div><div class="cap-track"><i style="width:100%"></i></div><p><b>6 points over.</b> Something has to move, split or be cut.</p></div>
+        </div>
+        <figure class="shot">
+          <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>varoonsahgaltraining.atlassian.net/jira/plans · scenario DEMO storm (Jetstream 17)</span></div>
+          <img src="assets/img/fly-plan-storm-overload.jpg" alt="Sprint detail panel for JET-2026.q4.4 in the DEMO storm scenario showing sprint capacity 17 points and 23 of 17 points allocated, 135 percent, with a red bar and Unsaved changes 1" loading="lazy"></div>
+          <figcaption>The instructor's demo scenario, <b>DEMO storm (Jetstream 17)</b>. Click the sprint bar, set <b>Sprint capacity (points)</b> to 17, and the plan answers: <b>23 / 17 points allocated, 135%</b>, with the bar gone red. Top right: <b>Unsaved changes 1</b>, the capacity edit, still only a draft. This scenario is never saved.</figcaption>
+        </figure>
+
+        <h4 style="margin-top:26px">3 · Dependencies: two are scheduled in the wrong order</h4>
+        <figure class="shot">
+          <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>varoonsahgaltraining.atlassian.net/jira/plans · Dependencies · Baseline</span></div>
+          <img src="assets/img/fly-plan-dependencies.jpg" alt="Plans Dependencies view: FLY-18 blocks FLY-17 (0d), FLY-17 blocks FLY-21 (0d), and in red FLY-24 blocks FLY-22 (-10d) and FLY-33 blocks FLY-31 (-14d)" loading="lazy"></div>
+          <figcaption>Grey links are healthy: FLY-18 → FLY-17 → FLY-21 run in order (0d). Red links have negative lag. <b>FLY-24 blocks FLY-22 (−10d)</b> and <b>FLY-33 blocks FLY-31 (−14d)</b>: both pairs share the same dates, so the blocked item is planned to finish while its blocker is still in flight.</figcaption>
+        </figure>
+        <p>FLY-33 and FLY-31 both run 27 Nov – 10 Dec. FLY-31 can't really start until the spike answers its question, so the −14d is the whole sprint. That's useful in the storm: moving FLY-31 (8 points) out of JET-2026.q4.4 cuts the overload <em>and</em> fixes the red link in one move.</p>
+
+        <h3 id="cp-2-portfolio">Above the epic: Initiatives and the DTP portfolio</h3>
+        <p>Premium adds hierarchy levels above Epic. The sandbox now has one: <b>Initiative</b>, configured once for the whole site under <em>Settings → Work items → Work type hierarchy</em>. The Initiatives live in their own space, <b>DTP · Digital Portfolio (Training)</b>, and parent the FLY epics.</p>
+        <figure class="shot">
+          <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>varoonsahgaltraining.atlassian.net · Settings › Work items › Work type hierarchy</span></div>
+          <img src="assets/img/hierarchy-settings.jpg" alt="Work type hierarchy settings: level 2 Initiative, level 1 Epic, then Story for all other standard work types and Subtask for all subtask types, with a warning that changes apply to all company-managed projects" loading="lazy"></div>
+          <figcaption>Initiative (level 2) → Epic (level 1) → Story (every other standard type) → Subtask. Read the warning at the bottom: this applies to <b>every company-managed space</b> on the site, so it's an admin decision, not a team one.</figcaption>
+        </figure>
+        <div class="table-wrap"><table class="data">
+          <tr><th>Initiative (DTP)</th><th>Status</th><th>Epics underneath (FLY)</th></tr>
+          <tr><td><b>DTP-1</b> Day-of-Travel Self-Service</td><td>Developing</td><td>FLY-1 Mobile Boarding Pass 2.0 · FLY-2 Real-time Gate Change Alerts · FLY-4 IROPS Self-Service Rebooking · FLY-6 Seat Map Accessibility</td></tr>
+          <tr><td><b>DTP-2</b> Baggage Transparency</td><td>Developing</td><td>FLY-3 Live Bag Tracker</td></tr>
+          <tr><td><b>DTP-3</b> Ops Platform Modernization</td><td>Developing</td><td>FLY-5 Crew Scheduling API Modernization</td></tr>
+        </table></div>
+        <figure class="shot">
+          <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>varoonsahgaltraining.atlassian.net/jira/plans · Top-level view · Group: Space</span></div>
+          <img src="assets/img/fly-plan-initiatives.jpg" alt="Plan list in Top-level view grouped by space: Digital Portfolio (Training) with DTP-1 expanded to FLY-1, FLY-2, FLY-4 and FLY-6, showing progress bars, start and due dates, Jetstream team roll-up and releases Mobile 5.3 and Gate Ops 1.0, then DTP-2 and DTP-3" loading="lazy"></div>
+          <figcaption>Top-level view, list mode, grouped by space. DTP-1 is expanded to its four epics, each with progress, dates, team and release. The italic values with a ↳ arrow on the Initiative row are <b>roll-ups</b>: DTP-1 inherits team <em>Jetstream</em> and releases such as <em>Gate Ops 1.0</em> from its children. Nobody typed them in.</figcaption>
+        </figure>
+
+        <h4>Query the whole tree: <code>portfolioChildIssuesOf()</code></h4>
+        <p><code>parent = KEY</code> goes down <b>one</b> level. <code>issue in portfolioChildIssuesOf("KEY")</code> walks the <b>whole</b> hierarchy below it: epics, stories, sub-tasks. It needs Premium, and it works in this sandbox.</p>
+        <pre data-jql data-label="Everything under Baggage Transparency">issue in portfolioChildIssuesOf("DTP-2")</pre>
+        <p class="muted">Sandbox answer (7): <b>FLY-3</b> (the epic), FLY-31, FLY-32, FLY-33, FLY-40, FLY-41, FLY-48. Note that the Initiative itself isn't included.</p>
+        <pre data-jql data-label="Direct children only (one level down)">parent = DTP-1</pre>
+        <p class="muted">Sandbox answer (4): FLY-1, FLY-2, FLY-4, FLY-6, the epics and nothing below them.</p>
+        <pre data-jql data-label="Same 4 epics, found by walking the tree and filtering">issue in portfolioChildIssuesOf("DTP-1") AND issuetype = Epic</pre>
+        <pre data-jql data-label="Open delivery work under Day-of-Travel Self-Service">issue in portfolioChildIssuesOf("DTP-1")
+AND statusCategory != Done AND issuetype != Epic</pre>
+        <p class="muted">Sandbox answer (21): FLY-21, 22, 23, 24, 25, 26, 27, 34, 35, 36, 37, 38, 39, 42, 43, 46, 47, 50, 51, 53, 54. Sub-tasks (FLY-53, FLY-54) and Risks (FLY-46, FLY-47) count too, because the function doesn't care about work type.</p>
+        <pre data-jql data-label="Ops Platform Modernization, end to end">issue in portfolioChildIssuesOf("DTP-3")</pre>
+        <p class="muted">Sandbox answer (6): FLY-5, FLY-11, FLY-12, FLY-13, FLY-20, FLY-28. Two of those are already famous: FLY-20 is the carry-over and FLY-28 the regression. A portfolio query shows <em>which Initiative</em> is paying for them.</p>
+        <div class="callout tip"><strong>Blog posts lie (a little)</strong><p><code>childIssuesOf()</code> and <code>issueFunction in …</code> come from ScriptRunner or Data Center. In Jira Cloud Premium, the native function is <code>portfolioChildIssuesOf()</code>. Three graded challenges on it are waiting in the <a href="jql-simulator.html#leg-strato">JQL Simulator</a> (S13–S15).</p></div>
 
         <h3>How this connects to the Golden Template</h3>
         <p>The standard asks teams to keep <b>2–3 sprints of Ready work</b> on the Backlog Readiness board. Plans turns that from a gut feeling into a number:</p>
         <pre data-jql data-label="Ready runway in story points (compare to capacity x 2-3)">project = FLY AND status = "Ready" AND issuetype in (Story, Task, Bug, Spike)</pre>
-        <p>Sum the story points (use the <em>Story Points</em> column sum in the list view, or the plan's roll-up). If the Ready total is below 2× team capacity, refinement is the bottleneck, not delivery.</p>
+        <p>Sum the story points (use the <em>Story Points</em> column sum in the list view, or the plan's roll-up). With Jetstream's capacity of 24, the runway should be <b>48–72 points</b>. Below that, refinement is the bottleneck, not delivery.</p>
         <figure class="shot">
           <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>varoonsahgaltraining.atlassian.net/jira/software/c/projects/FLY/boards/3/timeline</span></div>
           <img src="assets/img/timeline.jpg" alt="Jira timeline for project FLY showing six epics across quarters with releases Mobile 5.2, Mobile 5.3, Gate Ops 1.0 and Bag Tracker Beta" loading="lazy"></div>
-          <figcaption>The single-project Timeline works on Standard. Plans adds what a program needs on top: multiple teams, capacity, scenarios and cross-project releases.</figcaption>
+          <figcaption>The single-space Timeline works on any tier. Plans adds what a program needs on top: several sources, teams, capacity, scenarios, dependencies and the Initiative level.</figcaption>
         </figure>
       </article>
 
@@ -342,6 +457,33 @@ AND priority in (Highest, High)</pre>
           <p>Build rules in the sandbox first, scope them to one project, and read the <b>audit log</b> after every test run. A rule that loops (for example, an edit that triggers itself) can burn through your automation limit in minutes. Leave "allow other rules to trigger this rule" <em>off</em> unless you really need it.</p>
         </div>
 
+        <h3 id="cp-5-live">Live in the sandbox: the DoR guard</h3>
+        <p>One template rule is already running in the practice spaces (Hangar and the Crew Practice Lab), so you can watch a rule work before you build your own. It enforces the Definition of Ready gently: nothing is blocked, but the team is told immediately.</p>
+        <div class="rule">
+          <div class="when"><b>When</b> Work item transitioned <b>to Ready</b></div>
+          <div><b>If</b> JQL condition: <code>issuetype in (Story, Task, Bug) AND "Story Points" is EMPTY</code></div>
+          <div class="then"><b>Then</b> Comment: "Definition of Ready check: {{issue.key}} moved to Ready without Story Points…" (with <i>Prevent duplicates</i> on)</div>
+        </div>
+        <div class="grid g2" style="align-items:start">
+          <figure class="shot" style="margin:0">
+            <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>…/jira/settings/automation · flow builder</span></div>
+            <img src="assets/img/automation-flow.jpg" alt="Automation flow builder: Work item transitioned to Ready, If work item matches JQL, Add comment to work item with the Definition of Ready message" loading="lazy"></div>
+            <figcaption>The whole rule is three steps. Scope is limited to the two practice spaces, and only user actions can trigger it, so it can't loop.</figcaption>
+          </figure>
+          <figure class="shot" style="margin:0">
+            <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>…/jira/settings/automation · audit log</span></div>
+            <img src="assets/img/automation-audit-log.jpg" alt="Automation audit log: one Success run in Crew Practice Lab with three green steps, plus a Config change entry" loading="lazy"></div>
+            <figcaption>The audit log after a test: trigger, JQL condition and comment all green in 1.68 s. A "Config change" row records who edited the rule.</figcaption>
+          </figure>
+        </div>
+        <figure class="shot">
+          <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>…atlassian.net/browse/CRP-24</span></div>
+          <img src="assets/img/automation-dor-guard.jpg" alt="Work item activity showing a comment from Automation for Jira: Definition of Ready check, moved to Ready without Story Points" loading="lazy"></div>
+          <figcaption>What the team sees, about 20 seconds after moving an unestimated story to Ready.</figcaption>
+        </figure>
+        <div class="callout tip"><strong>Try it in your seat</strong><p>Move one of your unestimated seat stories to <b>Ready</b>, wait half a minute, and read the comment. Then estimate it, and move it back if it isn't really ready. Your instructor can show the run in the audit log.</p></div>
+        <div class="callout warn"><strong>Rovo agents in rules: not switched on yet</strong><p>The flow library includes Rovo agent templates such as "Use Rovo Agent to assess work readiness in Jira". On this training site the <b>Use agent</b> step says AI must first be activated by an organization admin. Rovo Search, Ask AI and the Improve actions already work.</p></div>
+
         <h3>Rovo agents in the workflow</h3>
         <p><b>Agents in Jira</b> (generally available since Team '26) let teams assign work items to Rovo or third-party agents, work with them in comments, and trigger them from automation rules or board columns. Every agent action is logged.</p>
         <div class="split">
@@ -434,6 +576,7 @@ AND development[commits].all = 0 AND resolved >= -30d</pre>
             <pre data-jql data-label="Carry-over">project = FLY AND sprint in closedSprints() AND sprint in openSprints()</pre>
             <pre data-jql data-label="Aging WIP">project = FLY AND statusCategory = "In Progress" AND NOT status CHANGED AFTER -5d</pre>
             <pre data-jql data-label="Overdue">project = FLY AND duedate < now() AND statusCategory != Done</pre>
+            <p><b>Compare notes:</b> the instructor built a reference version, <a data-jira-path="/jira/dashboards/10001" href="https://varoonsahgaltraining.atlassian.net/jira/dashboards/10001" target="_blank" rel="noopener">JFS · Jetstream Flight Deck ↗</a>, with Sprint Health, a status × epic matrix, impediments, a bounce-back signal and a release gate. The <a href="first-officer.html#fo-4-tour">FO-4 dashboard tour</a> walks through it gadget by gadget.</p>
             <p><b>Discussion:</b> In a freshly seeded sandbox, Aging WIP may return nothing because every transition is recent. Explain why that's correct, then name the date when the filter <em>will</em> start returning items. Bonus: why is "Overdue" a weak metric if teams don't set due dates consistently?</p>
           </div></details>
         </div>
@@ -442,20 +585,25 @@ AND development[commits].all = 0 AND resolved >= -30d</pre>
 
       <!-- CP-M2 -->
       <article class="mission" id="cp-m2" data-miles="500">
-        <div class="mission-head"><div><span class="mcode">MISSION CP-M2</span><h3>Capacity crunch: holiday season scenario</h3></div><span class="turb">Turbulence <i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+        <div class="mission-head"><div><span class="mcode">MISSION CP-M2</span><h3>Capacity crunch: the storm scenario</h3></div><span class="turb">Turbulence <i class="on"></i><i class="on"></i><i class="on"></i></span></div>
         <div class="mission-body">
-          <div class="brief"><b>Mission brief</b> Jetstream loses 30% of its capacity over the holidays. Leadership still wants the <b>Live Bag Tracker</b> beta (FLY-3) and the <b>IROPS rebooking pilot</b> (FLY-4) on time. Use Plans to show what's realistic. <em>Premium training site required; otherwise do the math on paper using the Velocity report.</em></div>
+          <div class="brief"><b>Mission brief</b> A winter storm pulls Jetstream people onto operations support for <b>JET-2026.q4.4</b>, so the team loses 30% of its capacity. Leadership still wants <b>Mobile 5.3</b> on 15 Dec and the <b>Live Bag Tracker</b> (FLY-3) on track. Use the live plan to show what's realistic, then leave Jira exactly as you found it.</div>
           <ol class="steps">
-            <li>Create a plan named <em>S{SEAT} · Holiday plan</em> from <em>Jetstream - Sprint Board</em>. Set team capacity to the trailing average from the Velocity report (about 30 points per sprint). Read the <a href="velocity.html">Velocity Lab</a> first: the sandbox's own commitment numbers are distorted, so use <em>completed</em>.</li>
-            <li>Duplicate the baseline into a scenario named <em>Holiday -30%</em>. Set capacity for JET-2026.q4.4 and JET-2027.q1.1 to 21 points.</li>
-            <li>Look at the sprint loads. JET-2026.q4.4 holds FLY-31, 32, 33, 34 and 35; JET-2027.q1.1 holds FLY-36 (13 points) and FLY-37.</li>
-            <li>Check dependencies: FLY-33 (spike) blocks FLY-31. Make sure the spike is scheduled first.</li>
-            <li>Produce a two-option recommendation: (A) split FLY-36 as the comments suggest, or (B) slip Bag Tracker Beta. Show the release-date impact of each.</li>
-            <li><b>Never press "Save to Jira".</b> FLY is read-only, and 20 plans saving changes would rewrite its sprints. Explain why you'd also refuse in real life.</li>
+            <li>Open the <a data-jira-path="/jira/plans/2/scenarios/2/timeline" href="https://varoonsahgaltraining.atlassian.net/jira/plans/2/scenarios/2/timeline" target="_blank" rel="noopener">Jetstream Release Plan ↗</a>. Switch the timeline to <b>Capacity view</b>, group by <b>Team</b>, and hover the <b>JET-2026.q4.4</b> bar. Write down what Baseline says.</li>
+            <li>Create your scenario: open the <b>scenario menu</b> (it says <i>Baseline</i>) → <b>Manage scenarios</b> → <b>Create a new scenario</b> → <b>Copy of Baseline</b>. Name it <code>S{SEAT} storm</code>. Check the scenario picker now shows <code>S{SEAT} storm</code> <em>before</em> you change anything.</li>
+            <li>Click the JET-2026.q4.4 sprint bar and set <b>Sprint capacity (points)</b> to <b>17</b> (24 × 0.7). Read the panel: allocated points, percentage, bar color.</li>
+            <li>Open the <b>Dependencies</b> tab. Which red link involves JET-2026.q4.4 work, and what does its lag mean?</li>
+            <li>Get the sprint back under 17 by moving work to JET-2027.q1.1 in your scenario. Decide <em>what</em> moves using the table in <a href="#cp-2">CP-2</a>: points, the blocking spike, and which items carry the Mobile 5.3 fix version. Then hover JET-2027.q1.1. What happened there?</li>
+            <li>Produce a two-option recommendation: (A) split FLY-36 (its comments suggest how), or (B) slip Bag Tracker work. Give the sprint loads and release impact for each in three sentences.</li>
+            <li>Open <b>Unsaved changes</b>. Read every row (<b>Current (Jira) → New</b>), untick <b>Send update notifications</b>, select your rows and press <b>Discard selected changes</b>. <b>Never press Save.</b></li>
           </ol>
-          <details class="reveal"><summary>Show debrief</summary><div>
-            <p>JET-2026.q4.4 totals 23 points (8+5+3+5+2). That's over a 21-point holiday capacity before any carry-over arrives. FLY-36 alone is 13 points, more than half of a reduced sprint, and its own comment thread proposes a three-way split. A strong answer splits FLY-36 into read-only options / seat hold / confirm, pulls the read-only slice into the pilot, and pushes partner rebooking (FLY-39) out. That matches the mitigation recorded on risk FLY-46.</p>
-            <p><b>Why not save?</b> Scenarios exist so you can explore safely. Saving moves real sprint assignments, which changes commitments and the velocity chart's baseline. Get stakeholder agreement first.</p>
+          <details class="reveal"><summary>Show debrief &amp; expected results</summary><div>
+            <p><b>Step 1:</b> Baseline reads <b>23/24 points allocated</b> for JET-2026.q4.4 (27 Nov – 10 Dec): FLY-31 (8), FLY-32 (5), FLY-33 (3), FLY-34 (5), FLY-35 (2).</p>
+            <p><b>Step 3:</b> <b>23 / 17 points allocated, 135%</b>, and the bar turns red. You're <b>6 points over</b>. <i>Unsaved changes</i> now shows 1.</p>
+            <p><b>Step 4:</b> <b>FLY-33 blocks FLY-31 (−14d)</b>. Both are scheduled for the same two weeks, so FLY-31 is planned to finish while the spike that unblocks it is still running. (The other red link, FLY-24 → FLY-22 at −10d, is in the active sprint.)</p>
+            <p><b>Step 5, the strong move:</b> move <b>FLY-31 (8)</b> to JET-2027.q1.1. JET-2026.q4.4 drops to <b>15/17</b>, and the red dependency is fixed too, because FLY-31 now starts after FLY-33 finishes. Keep the spike: it's only 3 points and it de-risks the Bag Tracker. Don't move <b>FLY-34 or FLY-35</b>: they're on Mobile 5.3, and the next sprint only starts after 10 Dec, which puts the 15 Dec release at risk. Moving FLY-32 (5) alone leaves you at 18/17, still over.</p>
+            <p><b>The catch:</b> JET-2027.q1.1 already holds FLY-36 (13) and FLY-37 (8) = 21 of 24. Add FLY-31 and it reads <b>29/24</b>. Moving work just moves the overload. That's why option A matters: FLY-36 is 13 points, more than half a sprint, and its own comment thread proposes a three-way split (read-only options / seat hold / one-tap confirm). Pull only the smallest valuable slice forward and push the rest. Option B (slip Bag Tracker work) is honest too, but say it out loud to the stakeholders instead of letting the red bar say it for you.</p>
+            <p><b>Why not save?</b> Scenarios exist so you can explore safely. Saving moves real sprint assignments, which changes commitments and the velocity chart's baseline for 20 people at once. In real life, you'd save only after stakeholders agree, and you'd read the Unsaved changes list first.</p>
           </div></details>
         </div>
         <div class="mission-foot"><span class="miles-tag">+500 mi</span><button class="complete-btn" type="button">Mark mission complete</button></div>
@@ -499,7 +647,7 @@ AND development[commits].all = 0 AND resolved >= -30d</pre>
 AND status not in ("Ready for Release", Done)</pre>
             <pre data-jql data-label="Gate blockers: open high-priority bugs">project = FLY AND fixVersion = "Mobile 5.3" AND type = Bug
 AND statusCategory != Done AND priority in (Highest, High)</pre>
-            <p>Expected results: not release-ready = FLY-21, FLY-24, FLY-25, FLY-26, FLY-34, FLY-35, FLY-50; open High/Highest bugs = FLY-25, FLY-50. Today's answer is <b>NO-GO</b>. FLY-21 (Highest) is still in eQE Testing, FLY-25 (High bug) is in PO Review, FLY-50 (Highest crash on apostrophe names) is on the release but still To Do and overdue, and FLY-26 (seat map screen-reader story) was <em>escalated</em> to Highest after an accessibility audit and hasn't started. Also ask what <em>left</em> the release: FLY-23 moved to Gate Ops 1.0 (<code>fixVersion WAS "Mobile 5.3" AND (fixVersion != "Mobile 5.3" OR fixVersion is EMPTY)</code>). Zephyr half: 100% of release stories have at least one linked test, 100% executed in the "Mobile 5.3 regression" cycle, 0 failed executions without a linked Bug.</p>
+            <p>Expected results: not release-ready = FLY-21, FLY-24, FLY-25, FLY-26, FLY-34, FLY-35, FLY-50; open High/Highest bugs = FLY-25, FLY-50. Today's answer is <b>NO-GO</b>. FLY-21 (Highest) is still in eQE Testing, FLY-25 (High bug) is in PO Review, FLY-50 (Highest crash on apostrophe names) is on the release but still To Do and overdue, and FLY-26 (seat map screen-reader story) was <em>escalated</em> to Highest after an accessibility audit and hasn't started. Also ask what <em>left</em> the release: FLY-23 moved to Gate Ops 1.0 (<code>fixVersion WAS "Mobile 5.3" AND (fixVersion != "Mobile 5.3" OR fixVersion is EMPTY)</code>). The reference dashboard's <a data-jira-path="/jira/dashboards/10001" href="https://varoonsahgaltraining.atlassian.net/jira/dashboards/10001" target="_blank" rel="noopener">Mobile 5.3 release gate</a> gadget shows the same 7 items, and in the <a href="#cp-2">plan</a> FLY-34 and FLY-35 sit in JET-2026.q4.4, which ends 10 Dec: protect them in any re-plan. Zephyr half: 100% of release stories have at least one linked test, 100% executed in the "Mobile 5.3 regression" cycle, 0 failed executions without a linked Bug.</p>
           </div></details>
         </div>
         <div class="mission-foot"><span class="miles-tag">+400 mi</span><button class="complete-btn" type="button">Mark mission complete</button></div>
@@ -552,6 +700,31 @@ git push</pre>
               <li><b>No comment either?</b> The committer email doesn't match a Jira user, or smart commits aren't enabled.</li>
               <li><b>Teaching point:</b> the smart commit moved work <em>as the developer</em>, and that shows in history and cycle time. Never use it to skip eQE or PO Review.</li>
             </ul>
+          </div></details>
+        </div>
+        <div class="mission-foot"><span class="miles-tag">+350 mi</span><button class="complete-btn" type="button">Mark mission complete</button></div>
+      </article>
+
+      <!-- CP-M7 -->
+      <article class="mission" id="cp-m7" data-miles="350">
+        <div class="mission-head"><div><span class="mcode">MISSION CP-M7</span><h3>Portfolio roll-up: brief the Initiative owners</h3></div><span class="turb">Turbulence <i class="on"></i><i class="on"></i><i></i></span></div>
+        <div class="mission-body">
+          <div class="brief"><b>Mission brief</b> The portfolio review is in an hour. Each Initiative owner wants one line: how much delivery work is still open under their Initiative, and where it's at risk. Everything here is read-only: JQL plus the plan's Baseline.</div>
+          <ol class="steps">
+            <li>Run <code>parent = DTP-1</code>, then <code>issue in portfolioChildIssuesOf("DTP-1")</code>. Explain the difference in the counts in one sentence.</li>
+            <li>Count the open delivery work under DTP-1: not Done, and not the epics themselves. Save it as a filter named <code>S{SEAT} · DTP-1 open delivery</code>.</li>
+            <li>Do the same for DTP-2 and DTP-3 (all items is fine for these two).</li>
+            <li>In the <a data-jira-path="/jira/plans/2/scenarios/2/timeline" href="https://varoonsahgaltraining.atlassian.net/jira/plans/2/scenarios/2/timeline" target="_blank" rel="noopener">Jetstream Release Plan ↗</a>, switch to <b>Top-level view</b>, <b>List</b> mode, <b>Group: Space</b>, and expand DTP-1. Which values on the Initiative row are roll-ups rather than typed in?</li>
+            <li>Write three one-line briefs, one per Initiative, each naming a specific key that's at risk and why.</li>
+          </ol>
+          <details class="reveal"><summary>Show debrief &amp; reference JQL</summary><div>
+            <pre data-jql data-label="DTP-1 open delivery work">issue in portfolioChildIssuesOf("DTP-1")
+AND statusCategory != Done AND issuetype != Epic</pre>
+            <pre data-jql data-label="DTP-2, whole tree">issue in portfolioChildIssuesOf("DTP-2")</pre>
+            <pre data-jql data-label="DTP-3, whole tree">issue in portfolioChildIssuesOf("DTP-3")</pre>
+            <p><b>Expected:</b> <code>parent = DTP-1</code> returns <b>4</b> (FLY-1, FLY-2, FLY-4, FLY-6), only the epics, because <code>parent</code> goes one level down. The portfolio function walks every level below. Open delivery under DTP-1 = <b>21</b> (FLY-21, 22, 23, 24, 25, 26, 27, 34, 35, 36, 37, 38, 39, 42, 43, 46, 47, 50, 51, 53, 54). DTP-2 = <b>7</b> (FLY-3, 31, 32, 33, 40, 41, 48). DTP-3 = <b>6</b> (FLY-5, 11, 12, 13, 20, 28).</p>
+            <p><b>Roll-ups:</b> on the DTP-1 row, team (<i>Jetstream</i>) and releases (such as <i>Gate Ops 1.0</i>) are shown in italics with a ↳ arrow. They're inherited from the epics below.</p>
+            <p><b>Sample briefs:</b> DTP-1: "21 open items; FLY-50 (Highest crash) and FLY-21 (Highest, still in eQE) gate Mobile 5.3." DTP-2: "Bag Tracker work hinges on spike FLY-33, which blocks FLY-31 (−14d in the plan)." DTP-3: "Small, but it owns both our carry-over (FLY-20) and our regression (FLY-28)." Notice that every risk you named came from a lesson you'd already flown. The Initiative level just tells you <em>who</em> to brief.</p>
           </div></details>
         </div>
         <div class="mission-foot"><span class="miles-tag">+350 mi</span><button class="complete-btn" type="button">Mark mission complete</button></div>
@@ -639,5 +812,12 @@ git push</pre>
 </main>
 <div id="site-footer"></div>
 <script src="assets/js/site.js?v=2"></script>
+<script>
+  /* Jira deep links follow the sandbox site chosen in the footer */
+  document.querySelectorAll("a[data-jira-path]").forEach(function (a) {
+    var base = (window.JFS && window.JFS.siteUrl) ? window.JFS.siteUrl() : "https://varoonsahgaltraining.atlassian.net";
+    a.href = base + a.getAttribute("data-jira-path"); a.target = "_blank"; a.rel = "noopener";
+  });
+</script>
 </body>
 </html>

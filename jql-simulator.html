@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JQL Flight Simulator · Jira Flight School</title>
-<meta name="description" content="An interactive JQL flight simulator: 36 challenges from taxi to the stratosphere against a live Jira sandbox, with a pre-flight linter, solution checker, spot-the-bug drills and flow metrics you can build with JQL.">
+<meta name="description" content="An interactive JQL flight simulator: 39 challenges from taxi to the stratosphere against a live Jira sandbox, with a pre-flight linter, solution checker, spot-the-bug drills and flow metrics you can build with JQL.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -102,10 +102,10 @@
     <div>
       <span class="eyebrow">Interactive · All levels</span>
       <h1>JQL Flight Simulator</h1>
-      <p class="lede">36 challenges flown against the live FLY sandbox, from taxi to the stratosphere. Write your query, run the pre-flight check, compare it with the flight plan, then open it in Jira to see real results. Every challenge you clear climbs the altimeter.</p>
+      <p class="lede">39 challenges flown against the live FLY sandbox, from taxi to the stratosphere. Write your query, run the pre-flight check, compare it with the flight plan, then open it in Jira to see real results. Every challenge you clear climbs the altimeter.</p>
       <div class="sim-stats">
         <div><b data-sim-done>0</b>challenges flown</div>
-        <div><b data-sim-total>24</b>on the board</div>
+        <div><b data-sim-total>39</b>on the board</div>
         <div><b data-sim-miles>0</b>sim miles</div>
       </div>
       <div class="btn-row"><a class="btn btn-primary" href="#leg-taxi">Start taxiing</a><a class="btn btn-ghost" href="#cockpit">Open the cockpit reference</a></div>
@@ -175,10 +175,11 @@
           <li><code>issue in watchedIssues()</code> · <code>votedIssues()</code></li>
           <li><code>issue in updatedBy("user", "-7d")</code></li>
           <li><code>parent in (FLY-1, FLY-2)</code> <span>children of epics</span></li>
+          <li><code>issue in portfolioChildIssuesOf("DTP-1")</code> <span>whole tree (Premium)</span></li>
         </ul></div>
       </div>
       <div class="inst caveat" style="margin-top:16px"><h4>⚠ Not native Jira Cloud</h4>
-        <p style="margin:0;font-size:.9rem;color:#dbe6f7"><code style="color:#ffb81c;background:transparent">childIssuesOf()</code>, <code style="color:#ffb81c;background:transparent">linkedIssuesOf()</code>, <code style="color:#ffb81c;background:transparent">subtasksOf()</code>, <code style="color:#ffb81c;background:transparent">issueFunction in …</code> come from ScriptRunner or Data Center Advanced Roadmaps. If a blog post uses them, they won't work in plain Cloud JQL. In Cloud, use <code style="color:#7fd1ff;background:transparent">parent = KEY</code>. With Plans (Premium), <code style="color:#7fd1ff;background:transparent">issue in portfolioChildIssuesOf(KEY)</code> walks the whole hierarchy.</p>
+        <p style="margin:0;font-size:.9rem;color:#dbe6f7"><code style="color:#ffb81c;background:transparent">childIssuesOf()</code>, <code style="color:#ffb81c;background:transparent">linkedIssuesOf()</code>, <code style="color:#ffb81c;background:transparent">subtasksOf()</code>, <code style="color:#ffb81c;background:transparent">issueFunction in …</code> come from ScriptRunner or Data Center Advanced Roadmaps. If a blog post uses them, they won't work in plain Cloud JQL. In Cloud, use <code style="color:#7fd1ff;background:transparent">parent = KEY</code> for one level down. With Plans (Premium), <code style="color:#7fd1ff;background:transparent">issue in portfolioChildIssuesOf("KEY")</code> walks the whole hierarchy, and <b>it now works in this sandbox</b> (Premium trial): try it on the Initiatives DTP-1 to DTP-3 in challenges S13–S15.</p>
       </div>
     </div>
   </div>
@@ -421,14 +422,28 @@ project = FLY AND labels != Blocked</div>
       sol: ['project = FLY AND text ~ "\\"gate change\\"" AND type = Bug'], exp: "FLY-19, FLY-25", verified: true },
     { id: "s12", leg: "strato", title: "Key range forensics", q: "Among FLY-20 to FLY-30 (the active sprint's core), whose priority has ever changed?",
       hints: ["Keys support range comparisons: <code>key &gt;= FLY-20 AND key &lt;= FLY-30</code>.", "<code>priority CHANGED</code> with no FROM/TO means any change."],
-      sol: ["project = FLY AND key >= FLY-20 AND key <= FLY-30 AND priority CHANGED"], exp: "FLY-26", verified: true }
+      sol: ["project = FLY AND key >= FLY-20 AND key <= FLY-30 AND priority CHANGED"], exp: "FLY-26", verified: true },
+
+    // ---------- STRATOSPHERE · Premium hierarchy (Initiative above Epic, DTP space) ----------
+    { id: "s13", leg: "strato", title: "Initiative blast radius (Premium)", q: "The Baggage Transparency owner (Initiative <b>DTP-2</b>) asks: show me <i>everything</i> underneath my Initiative, at every level.",
+      hints: ["<code>parent = DTP-2</code> only goes one level down. You'd get the epic and nothing below it.", "Premium adds a function that walks the whole hierarchy: <code>issue in portfolioChildIssuesOf(\"KEY\")</code>."],
+      sol: ['issue in portfolioChildIssuesOf("DTP-2")'], exp: "7 items: FLY-3 (the epic), FLY-31, FLY-32, FLY-33, FLY-40, FLY-41, FLY-48", verified: true,
+      note: "The Initiative itself (DTP-2) isn't in the results. The function returns descendants only. It needs Plans (Jira Premium), and it works in this sandbox." },
+    { id: "s14", leg: "strato", title: "Which epics roll up? (Premium)", q: "Portfolio review: list the epics that roll up to <b>DTP-1 Day-of-Travel Self-Service</b>, using the hierarchy function.",
+      hints: ["Walk the tree with <code>portfolioChildIssuesOf(\"DTP-1\")</code>.", "Then keep only one work type: <code>issuetype = Epic</code>."],
+      sol: ['issue in portfolioChildIssuesOf("DTP-1") AND issuetype = Epic', "parent = DTP-1"], exp: "4 epics: FLY-1, FLY-2, FLY-4, FLY-6", verified: true,
+      note: "<code>parent = DTP-1</code> gives the same 4 here, because the epics are DTP-1's direct children. Ask for stories instead and only the portfolio function can reach them." },
+    { id: "s15", leg: "strato", title: "Open delivery under an Initiative (Premium)", q: "The DTP-1 owner wants a count of open <i>delivery</i> work under the Initiative: everything not Done, but not the epics themselves.",
+      hints: ["Start from <code>issue in portfolioChildIssuesOf(\"DTP-1\")</code>.", "Exclude finished work with <code>statusCategory != Done</code>.", "Drop the containers with <code>issuetype != Epic</code>."],
+      sol: ['issue in portfolioChildIssuesOf("DTP-1") AND statusCategory != Done AND issuetype != Epic'], exp: "21 items: FLY-21, 22, 23, 24, 25, 26, 27, 34, 35, 36, 37, 38, 39, 42, 43, 46, 47, 50, 51, 53, 54", verified: true,
+      note: "Sub-tasks (FLY-53, FLY-54) and Risks (FLY-46, FLY-47) are in the count, because the function doesn't care about work type. Decide whether your portfolio number should include them, and say so on the dashboard." }
   ];
 
   var LEGS = [
     { key: "taxi", name: "Leg 1 · Taxi", badge: "EASY · " + MILES.taxi + " mi each", blurb: "Single-clause thinking: spaces, types, labels, statuses, epics." },
     { key: "climb", name: "Leg 2 · Climb", badge: "MEDIUM · " + MILES.climb + " mi each", blurb: "EMPTY, dates, OR logic, flags, and sorting." },
     { key: "cruise", name: "Leg 3 · Cruise at altitude", badge: "HARD · " + MILES.cruise + " mi each", blurb: "History operators, sprint set logic, link functions, and the gotchas that fool AI-generated JQL." },
-    { key: "strato", name: "Leg 4 · Stratosphere", badge: "EXPERT · " + MILES.strato + " mi each", blurb: "Regressions, release slips, abandoned work, filter-on-filter, double EMPTY traps and a history gotcha we caught live. All answers verified on the sandbox." }
+    { key: "strato", name: "Leg 4 · Stratosphere", badge: "EXPERT · " + MILES.strato + " mi each", blurb: "Regressions, release slips, abandoned work, filter-on-filter, double EMPTY traps, a history gotcha we caught live, and three Premium hierarchy challenges that start from an Initiative. All answers verified on the sandbox." }
   ];
 
   /* ---------------- Helpers ---------------- */
@@ -583,7 +598,7 @@ project = FLY AND labels != Blocked</div>
         '<div class="atc-out" aria-live="polite"></div>' +
         '<div class="solution">' + solHtml +
           '<div class="expect' + (c.verified ? " verified" : "") + '"><b>' + (c.verified ? "Verified result" : "Expected result") + "</b>" + esc(c.exp) + (c.verified ? "" : " <span class=\"muted\">(confirm with Run in Jira)</span>") + "</div>" +
-          (c.note ? '<p class="muted" style="margin:8px 0 0">💡 ' + esc(c.note) + "</p>" : "") +
+          (c.note ? '<p class="muted" style="margin:8px 0 0">💡 ' + c.note + "</p>" : "") +
         "</div>" +
       "</div>";
     var ta = d.querySelector("textarea"), out = d.querySelector(".atc-out"), hints = d.querySelector(".hints"), sol = d.querySelector(".solution");
@@ -651,7 +666,7 @@ project = FLY AND labels != Blocked</div>
     document.querySelectorAll("[data-sim-miles]").forEach(function (el) { el.textContent = miles.toLocaleString(); });
     if (done === total && !(JFS.store && JFS.store.get("sim:cruise-msg", false))) {
       JFS.store && JFS.store.set("sim:cruise-msg", true);
-      JFS.toast && JFS.toast("Cruising altitude reached: all 36 challenges flown 🛫");
+      JFS.toast && JFS.toast("Cruising altitude reached: all 39 challenges flown 🛫");
       JFS.confetti && JFS.confetti(60);
     }
   }

@@ -87,7 +87,7 @@
 
 <section>
   <div class="wrap">
-    <div class="callout captain"><strong>Rules of the air (20 pilots, one airspace)</strong>Work in crews of 2 or 3. Your crew flies from its <b>lowest seat number</b>, called <b>NN</b> below. If that's you, NN is <b><span data-seat-label></span></b>, and the blocks below fill it in as <code>{SEAT}</code>. <b>FLY is read-only</b>: query it, summarize it, plan against it, but don't create, edit, link, flag or comment there. Everything your crew creates goes in the <b>Hangar (HGR)</b>: summary prefix <code>SNN · </code>, labels <code>seat-NN</code> and <code>irops-NN</code>, parent = the crew seat's epic. Mention FLY keys in descriptions instead of linking them. Plans steps need the Premium site; otherwise do the math by hand and show your working.</div>
+    <div class="callout captain"><strong>Rules of the air (20 pilots, one airspace)</strong>Work in crews of 2 or 3. Your crew flies from its <b>lowest seat number</b>, called <b>NN</b> below. If that's you, NN is <b><span data-seat-label></span></b>, and the blocks below fill it in as <code>{SEAT}</code>. <b>FLY is read-only</b>: query it, summarize it, plan against it, but don't create, edit, link, flag or comment there. Everything your crew creates goes in the <b>Hangar (HGR)</b>: summary prefix <code>SNN · </code>, labels <code>seat-NN</code> and <code>irops-NN</code>, parent = the crew seat's epic. Mention FLY keys in descriptions instead of linking them. <b>Plans is live</b> (Premium trial): your crew works only in its own scenario, <code>S{SEAT} storm</code>, and <b>nobody ever presses Save</b>.</div>
 
     <div class="station"><span class="num">STATION 1 · 10 MIN · 15 PTS</span>
       <h3>Situation report</h3>
@@ -109,11 +109,15 @@ ORDER BY priority DESC, duedate ASC</pre>
 
     <div class="station"><span class="num">STATION 3 · 15 MIN · 20 PTS</span>
       <h3>Re-plan under pressure</h3>
-      <p>FLY-36 (13 points) is too big. Read its comments (the Scrum Master hints at the split), then create the three slices <b>in the Hangar</b>: <code>SNN · IROPS · read-only options</code>, <code>SNN · IROPS · seat hold</code> and <code>SNN · IROPS · one-tap confirm</code>, labeled <code>seat-NN</code> + <code>irops-NN</code>. Then build a plan for <b>JET-2026.q4.4</b> assuming the crew loses <b>30% capacity</b> to storm support: from 24 points down to about 17.</p>
+      <p>FLY-36 (13 points) is too big. Read its comments (the Scrum Master hints at the split), then create the three slices <b>in the Hangar</b>: <code>SNN · IROPS · read-only options</code>, <code>SNN · IROPS · seat hold</code> and <code>SNN · IROPS · one-tap confirm</code>, labeled <code>seat-NN</code> + <code>irops-NN</code>. Then re-plan <b>JET-2026.q4.4</b> assuming the crew loses <b>30% capacity</b> to storm support: from 24 points down to about 17.</p>
       <ol><li>Decide what moves out of JET-2026.q4.4 to make room for the IROPS slice and your spike.</li>
-      <li><b>Premium:</b> in Plans, create a scenario called <code>SNN storm</code>, reduce team capacity, and screenshot the impact on <i>Mobile 5.3</i> and <i>Bag Tracker Beta</i>. <b>Never press “Save to Jira”</b>: it would rewrite FLY's sprints for every crew.</li>
-      <li><b>Standard:</b> write the same reasoning (sprint, points in, points out, release risk) as a comment on your crew's spike.</li></ol>
-      <details class="reveal"><summary>Debrief: the trade-offs</summary><div><p>Strong answers keep the spike (it de-risks the whole surge), pull in only the read-only IROPS slice (smallest valuable increment), defer the accessibility work with a note on the regulatory date (careful: FLY-26 was just escalated to Highest after an audit, so deferring it needs an explicit decision), and respect FLY-33 → FLY-31. The best crews check the result against the Backlog Readiness rule: is there still 2–3 sprints of Ready work after the re-plan?</p></div></details>
+      <li><b>Plans (live):</b> open the <a data-jira-path="/jira/plans/2/scenarios/2/timeline" href="https://varoonsahgaltraining.atlassian.net/jira/plans/2/scenarios/2/timeline" target="_blank" rel="noopener" style="color:var(--blue-600)">Jetstream Release Plan ↗</a>. Open the scenario menu (it says <i>Baseline</i>) → <b>Manage scenarios</b> → <b>Create a new scenario</b> → <b>Copy of Baseline</b>, named <code>S{SEAT} storm</code> (the crew lead's seat; reuse it if you made it in CP-M2). Check the picker shows your scenario before you touch anything.</li>
+      <li>In <b>Capacity view</b> (Group: Team), click the JET-2026.q4.4 bar and set <b>Sprint capacity (points)</b> to <b>17</b>. Expect <b>23 / 17 points allocated, 135%</b> and a red bar.</li>
+      <li>Move work to JET-2027.q1.1 until the sprint fits, checking the <b>Dependencies</b> tab (FLY-33 → FLY-31) and the Mobile 5.3 items (FLY-34, FLY-35). Hover JET-2027.q1.1 afterwards, and screenshot both sprints for your briefing.</li>
+      <li>Open <b>Unsaved changes</b>, read each <i>Current (Jira) → New</i> row, untick <b>Send update notifications</b>, then <b>Discard selected changes</b>. <b>Never press Save</b>: it would rewrite FLY's sprints for every crew.</li>
+      <li>Record the re-plan (sprint, points in, points out, release risk) as a comment on your crew's spike in the Hangar.</li></ol>
+      <p class="muted" style="margin-top:4px"><b>Paper fallback:</b> if the plan won't load, do the same math by hand from the numbers above and show your working in the comment.</p>
+      <details class="reveal"><summary>Debrief: the trade-offs</summary><div><p>The numbers: Baseline is 23/24 (FLY-31 8, FLY-32 5, FLY-33 3, FLY-34 5, FLY-35 2). At 17 you're 6 points over. The cleanest single move is <b>FLY-31 (8)</b>: the sprint drops to 15/17 and the red FLY-33 → FLY-31 link (−14d) is fixed too, because FLY-31 now follows the spike. But JET-2027.q1.1 already holds FLY-36 (13) and FLY-37 (8), so it jumps to 29/24. Moving work only moves the overload, which is exactly why you split FLY-36. Strong answers keep the spikes (they de-risk the surge), pull in only the read-only IROPS slice (smallest valuable increment), keep FLY-34 and FLY-35 in place because they're on Mobile 5.3 and the next sprint starts after 10 Dec, and treat any accessibility deferral as an explicit decision (FLY-26 was just escalated to Highest after an audit). The best crews check the result against the Backlog Readiness rule: is there still 2–3 sprints of Ready work after the re-plan?</p></div></details>
     </div>
 
     <div class="station"><span class="num">STATION 4 · 10 MIN · 15 PTS</span>
@@ -168,6 +172,8 @@ ORDER BY status ASC</pre>
 <script>
 (function () {
   const S = window.JFS.store;
+  /* Jira deep links follow the sandbox site chosen in the footer */
+  document.querySelectorAll("a[data-jira-path]").forEach(a => { a.href = window.JFS.siteUrl() + a.getAttribute("data-jira-path"); a.target = "_blank"; a.rel = "noopener"; });
   /* -------- Mission index, built from the level pages -------- */
   const PAGES = [["ground-school.html","L1 Ground School"],["rovo.html","Rovo"],["first-officer.html","L2 First Officer"],["velocity.html","Velocity Lab"],["captain.html","L3 Captain"],["mcp.html","Claude + MCP"]];
   const list = document.getElementById("mlist");

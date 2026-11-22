@@ -24,6 +24,17 @@
   .kv { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 8px 16px; font-size: .95rem; }
   .kv dt { font-weight: 700; color: var(--navy-800); }
   .kv dd { margin: 0; color: var(--ink-2); }
+  .notam { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 18px; align-items: center; background: var(--navy-900); color: #dbe6f7; border-radius: var(--radius); padding: 16px 20px; box-shadow: var(--shadow-1); margin-top: 18px; }
+  @media (max-width: 760px) { .notam { grid-template-columns: minmax(0,1fr); } }
+  .notam-tag { font-family: var(--font-mono); font-size: .78rem; letter-spacing: .14em; color: var(--navy-950); background: var(--beacon); border-radius: 6px; padding: 4px 10px; white-space: nowrap; justify-self: start; }
+  .notam-list { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px 18px; }
+  @media (max-width: 980px) { .notam-list { grid-template-columns: minmax(0,1fr); } }
+  .notam-list a { display: block; color: #dbe6f7; text-decoration: none; border-left: 2px solid rgba(255,184,28,.55); padding: 2px 0 2px 12px; font-size: .94rem; line-height: 1.4; }
+  .notam-list a b { display: block; color: var(--white); font-family: var(--font-display); font-size: 1.08rem; letter-spacing: .03em; }
+  .notam-list a:hover b { color: var(--beacon); }
+  .academy .pass-head .lvl { white-space: nowrap; }
+  .academy .pass-route { font-size: 1.7rem; }
+  .academy-note { max-width: 70ch; }
 </style>
 </head>
 <body>
@@ -91,6 +102,14 @@
         </tbody>
       </table>
     </div>
+    <div class="notam" role="region" aria-label="What's new">
+      <span class="notam-tag">NOTAM · WHAT'S NEW</span>
+      <div class="notam-list">
+        <a href="captain.html#cp-2"><b>Plans is live ✈</b>The sandbox is on a Premium trial. Fly the Jetstream Release Plan and squeeze a 23-point sprint into a 17-point storm.</a>
+        <a href="captain.html#cp-2-portfolio"><b>Initiatives above the epics</b>Three DTP Initiatives roll up the FLY epics. Query the whole tree with <code style="background:transparent;color:var(--beacon);padding:0">portfolioChildIssuesOf()</code>.</a>
+        <a href="first-officer.html#fo-4-tour"><b>Dashboard tour</b>Walk the JFS · Jetstream Flight Deck gadget by gadget, with every filter behind it.</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -142,8 +161,8 @@
     <div class="grid g3">
       <div class="card hover feature"><div class="icon-badge">🧭</div><h3>Work the Golden Template</h3><p>Two-board model, standard statuses with exit criteria, sprint naming and Definition of Ready.</p></div>
       <div class="card hover feature"><div class="icon-badge">✨</div><h3>Fly with Rovo</h3><p>Chat versus agents, summaries, natural-language search and prompt patterns you can trust and verify.</p></div>
-      <div class="card hover feature"><div class="icon-badge">🔎</div><h3>Speak JQL</h3><p>From filters to history operators that measure bounce-backs, regressions, release slips and aging work. 36 challenges up to the Stratosphere.</p></div>
-      <div class="card hover feature"><div class="icon-badge">🗺️</div><h3>Plan capacity</h3><p>Use Plans to forecast across teams, model scenarios and expose dependencies early.</p></div>
+      <div class="card hover feature"><div class="icon-badge">🔎</div><h3>Speak JQL</h3><p>From filters to history operators that measure bounce-backs, regressions, release slips and aging work. 39 challenges up to the Stratosphere.</p></div>
+      <div class="card hover feature"><div class="icon-badge">🗺️</div><h3>Plan capacity</h3><p>Use Plans to forecast across teams, model scenarios and expose dependencies early. <b>Live in the sandbox:</b> the <a href="captain.html#cp-2">Jetstream Release Plan</a>, a storm scenario and Initiatives above the epics.</p></div>
       <div class="card hover feature"><div class="icon-badge">📈</div><h3>Read velocity honestly</h3><p>The <a href="velocity.html">Velocity Lab</a>: six engineered sprints show how scope creep, re-estimates and backdated starts fool the chart. Then run your own sprints and forecast.</p></div>
       <div class="card hover feature"><div class="icon-badge">📊</div><h3>Report with eazyBI</h3><p>Build velocity, cycle-time and quality reports that leadership can actually read.</p></div>
       <div class="card hover feature"><div class="icon-badge">🧪</div><h3>Test with Zephyr</h3><p>Trace stories to tests to defects, and gate releases on real coverage.</p></div>
@@ -165,6 +184,8 @@
         <dt>Epics</dt><dd>Boarding Pass 2.0 · Gate Change Alerts · Bag Tracker · IROPS Rebooking · Crew API · Seat Map Accessibility</dd>
         <dt>Sprints</dt><dd>JET-2026.q4.1 → JET-2027.q1.1</dd>
         <dt>Releases</dt><dd>Mobile 5.2 · Mobile 5.3 · Gate Ops 1.0 · Bag Tracker Beta</dd>
+        <dt>Portfolio</dt><dd><b>DTP · Digital Portfolio</b>: three Initiatives above the FLY epics</dd>
+        <dt>Plan</dt><dd><b>Jetstream Release Plan</b> (Premium trial): capacity, scenarios, dependencies</dd>
         <dt>Rule</dt><dd><b>Read-only.</b> 20 pilots share it, so nobody writes to FLY.</dd>
         <dt>Your seat</dt><dd>Space <b>HGR · Hangar</b>: your own board, epic, 14-item backlog and sprints (<a data-seat-board>open my seat board ↗</a>)</dd>
         <dt>Forensics</dt><dd><b>Velocity Forensics</b> board: six engineered sprints for the <a href="velocity.html">Velocity Lab</a></dd>
@@ -218,6 +239,45 @@
       <div class="callout captain"><strong>20 pilots, one airspace</strong><b>FLY is the read-only reference aircraft</b>: search it, report on it, ask Rovo about it, but never create, edit, move, link, flag or comment there. Everything you build goes on <b>your seat in the Hangar</b>, with summary prefix <code>S{SEAT} · </code> and label <code>seat-{SEAT}</code>. Never touch another seat, and never delete other people's work.</div>
       <div class="callout tip"><strong>Run in Jira buttons</strong>Every JQL block has a <b>Run in Jira ↗</b> button that opens the query on the sandbox. Point it at your own site from the footer.</div>
       <div class="callout warn"><strong>Trust, then verify</strong>Rovo and Claude are excellent co-pilots, but you're the captain. Always check AI-generated JQL and changes against the real results.</div>
+    </div>
+  </div>
+</section>
+
+<section id="crew-academy">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Connecting flights</div>
+      <h2>The Crew Academy series</h2>
+      <p class="lede academy-note">Three standalone courses, a one-day course each, built around a fictional Crew Scheduling team in its own CRW training space.</p>
+    </div>
+    <div class="grid g3 academy">
+      <a class="pass" href="https://varoonsahgal.github.io/jira-crew-beginner/" target="_blank" rel="noopener">
+        <div class="pass-main">
+          <div class="pass-head"><span>Crew Academy</span><span class="lvl">101 · Beginner</span></div>
+          <div class="pass-route"><div>NEW<small>First day</small></div><div class="arrow"></div><div>CRW<small>Jira + Rovo</small></div></div>
+          <div class="pass-meta"><div><span>Time</span><b>1 day</b></div><div><span>Space</span><b>CRW</b></div><div><span>Level</span><b>101</b></div></div>
+          <p class="muted" style="margin:12px 0 0;font-size:.92rem"><b>Getting to Know Jira and Rovo</b> ↗</p>
+        </div>
+        <div class="pass-stub"><div class="center"><div class="seat-l">Course</div><div class="seat">101</div></div><div class="barcode" aria-hidden="true"></div></div>
+      </a>
+      <a class="pass" href="https://varoonsahgal.github.io/jira-crew-intermediate/" target="_blank" rel="noopener">
+        <div class="pass-main">
+          <div class="pass-head"><span>Crew Academy</span><span class="lvl">201 · Intermediate</span></div>
+          <div class="pass-route"><div>CRW<small>Team member</small></div><div class="arrow"></div><div>DLV<small>Delivery</small></div></div>
+          <div class="pass-meta"><div><span>Time</span><b>1 day</b></div><div><span>Space</span><b>CRW</b></div><div><span>Level</span><b>201</b></div></div>
+          <p class="muted" style="margin:12px 0 0;font-size:.92rem"><b>Managing Team Delivery in Jira</b> ↗</p>
+        </div>
+        <div class="pass-stub"><div class="center"><div class="seat-l">Course</div><div class="seat">201</div></div><div class="barcode" aria-hidden="true"></div></div>
+      </a>
+      <a class="pass" href="https://varoonsahgal.github.io/jira-crew-advanced/" target="_blank" rel="noopener">
+        <div class="pass-main">
+          <div class="pass-head"><span>Crew Academy</span><span class="lvl">301 · Advanced</span></div>
+          <div class="pass-route"><div>DLV<small>Delivery</small></div><div class="arrow"></div><div>PLN<small>Planning</small></div></div>
+          <div class="pass-meta"><div><span>Time</span><b>1 day</b></div><div><span>Space</span><b>CRW</b></div><div><span>Level</span><b>301</b></div></div>
+          <p class="muted" style="margin:12px 0 0;font-size:.92rem"><b>Jira Planning Analytics and Connected Work</b> ↗</p>
+        </div>
+        <div class="pass-stub"><div class="center"><div class="seat-l">Course</div><div class="seat">301</div></div><div class="barcode" aria-hidden="true"></div></div>
+      </a>
     </div>
   </div>
 </section>
