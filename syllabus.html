@@ -7,7 +7,7 @@
 <meta name="description" content="Full syllabus for Working with Jira (Digital Technology): three levels with modules, learning objectives, durations, delivery formats, prerequisites, progression, demo plan and sandbox plan.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=2">
+<link rel="stylesheet" href="assets/css/site.css?v=3">
 <link rel="icon" href="assets/img/favicon.svg">
 <style>
   .lvl-head { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:10px; }
@@ -90,7 +90,17 @@
             <tr><td>Velocity Lab</td><td>L2 (FO-4) and L3 (CP-1)</td><td>1.5 h</td><td>Live lab + self-paced</td><td>Forensics debrief + own-sprint prediction</td></tr>
           </tbody>
         </table></div>
-        <div class="callout captain"><strong>Design principle</strong>Every concept ends in a mission on the live FLY sandbox. Learners earn miles, take a checkride, and leave with saved filters, a dashboard and prompts they can reuse on Monday.</div>
+        <div class="callout captain"><strong>Design principle</strong>Every concept ends in a hands-on mission in the live sandbox. Learners earn miles, take a checkride, and leave with saved filters, a dashboard and prompts they can reuse on Monday.</div>
+        <aside class="takeaways" aria-label="The syllabus at a glance">
+          <h3>The syllabus at a glance</h3>
+          <ul>
+            <li><b>Three levels, about 15 hours</b>: Ground School (3.5 h, blended), First Officer (5 h, live) and Captain (6.5 h, live lab).</li>
+            <li>Formats mix <b>live sessions, blended learning and on-demand tools</b> (Rovo Flight Manual, JQL Simulator, Velocity Lab), with separate US and India cohorts.</li>
+            <li>Every level ends in a <b>checkride: 80% to pass</b>. First Officer adds 2 missions; Captain adds the IROPS Day capstone.</li>
+            <li>Passing the Level 1 checkride can <b>switch on Rovo</b> for that learner, giving a clean, auditable roll-out path.</li>
+            <li>Captain needs <b>Level 2 plus about 30 days on an active team</b>. Existing Jira champions can join with instructor sign-off.</li>
+          </ul>
+        </aside>
       </article>
 
       <article class="lesson" id="level1">
@@ -193,7 +203,7 @@
 
       <article class="lesson" id="golden">
         <h2><span class="lesson-code">GT</span> Recommendation: where the Golden Template fits</h2>
-        <p><b>Recommendation:</b> make the Golden Template the backbone of Level 2, preview it in Level 1, and use it as the substrate for Level 3. Do not teach it as a standalone lecture.</p>
+        <p><b>Recommendation:</b> make the Golden Template the backbone of Level 2, preview it in Level 1, and build Level 3 on top of it. Don't teach it as a standalone lecture.</p>
         <div class="grid g3">
           <div class="card"><h3>L1 · Vocabulary</h3><p>15-minute preview: the two boards, the standard statuses and sprint names. Learners can read a standard board without being able to configure one.</p></div>
           <div class="card"><h3>L2 · Practice</h3><p>FO-1 teaches it in depth. Every L2 mission runs on a template-shaped sandbox, so the standard is learned by working inside it.</p></div>
@@ -253,7 +263,7 @@
           <thead><tr><th>Topic</th><th>How it works</th></tr></thead>
           <tbody>
             <tr><td>Seat assignment</td><td>The instructor assigns seats 01–20 on the roster. Learners pick their seat in the site's top bar. Every <code>{SEAT}</code> in lab instructions and JQL becomes their number, and “open my seat board” links go to their own board. Crews of 2–3 use their lowest seat.</td></tr>
-            <tr><td>Permissions</td><td><b>FLY:</b> Browse only (no create, edit, transition, comment, link or Manage Sprints), so the reference data can't drift. <b>HGR:</b> Create, Edit, Transition, Comment, Link, Schedule and <b>Manage Sprints</b>, so learners can run real sprints on their seat board. Filters and dashboards are personal objects and are safe. Plans scenarios are safe only until someone presses Save (see "Plans scenarios" below).</td></tr>
+            <tr><td>Permissions</td><td><b>FLY:</b> Browse only (no create, edit, transition, comment, link or Manage Sprints), so the reference data can't drift. <b>HGR:</b> Create, Edit, Transition, Comment, Link, Schedule and <b>Manage Sprints</b>, so learners can run real sprints on their seat board. Filters and dashboards are personal objects and are safe. Plans scenarios are safe only until someone presses Save (see “Plans scenarios” below).</td></tr>
             <tr><td>Naming</td><td>Everything a learner creates starts with <code>SNN · </code> and carries <code>seat-NN</code>, including filters, dashboards, automation rules and Plans scenarios. Automation rules must include a <code>seat-NN</code> condition, so 20 rules don't fire on each other's work.</td></tr>
             <tr><td>No cross-links</td><td>Learners never link HGR items to FLY items. A link appears on the FLY side and changes verified answers like <code>issueLinkType = "is blocked by"</code>. They reference FLY keys in description text instead.</td></tr>
             <tr><td>Instructor monitoring</td><td>A dashboard with <em>Filter Results</em> on <code>project = HGR AND updated &gt;= -15m ORDER BY updated DESC</code> (live activity), a <em>Two-Dimensional Filter Statistics</em> gadget on <code>project = HGR</code> with rows = Labels and columns = Status (progress by seat), and a safety net <code>project = FLY AND updated &gt;= -1h</code> that should always be empty.</td></tr>
@@ -309,7 +319,7 @@
         <h2><span class="lesson-code">H</span> Handouts &amp; job aids</h2>
         <div class="grid g3">
           <a class="card hover" href="first-officer.html" style="text-decoration:none;color:inherit"><h3>🧭 Golden Template card</h3><p class="muted">Statuses and exit criteria, two boards, sprint naming, Definition of Ready.</p></a>
-          <a class="card hover" href="jql-simulator.html" style="text-decoration:none;color:inherit"><h3>🔎 JQL cockpit card</h3><p class="muted">Operators, functions, history queries and metric recipes. 36 challenges in four legs, including Stratosphere (expert), plus the Impossible-or-not drill.</p></a>
+          <a class="card hover" href="jql-simulator.html" style="text-decoration:none;color:inherit"><h3>🔎 JQL cockpit card</h3><p class="muted">Operators, functions, history queries and metric recipes. 39 challenges in four legs, including Stratosphere (expert), plus the Impossible-or-not drill.</p></a>
           <a class="card hover" href="velocity.html" style="text-decoration:none;color:inherit"><h3>📈 Velocity Lab</h3><p class="muted">How Jira computes commitment and completed, six forensic sprints, and forecasting with ranges.</p></a>
           <a class="card hover" href="mcp.html" style="text-decoration:none;color:inherit"><h3>🤖 MCP setup + Co-Pilot Protocol</h3><p class="muted">Pre-class setup checklist and safe-write guardrails.</p></a>
           <a class="card hover" href="rovo.html" style="text-decoration:none;color:inherit"><h3>✨ Rovo prompt pack</h3><p class="muted">PILOT prompts for refinement, standups, release notes and risk scans.</p></a>
@@ -323,6 +333,6 @@
 
 </main>
 <div id="site-footer"></div>
-<script src="assets/js/site.js?v=2"></script>
+<script src="assets/js/site.js?v=3"></script>
 </body>
 </html>

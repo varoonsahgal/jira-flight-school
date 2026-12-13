@@ -38,6 +38,13 @@ Hand out seat numbers 01–20 on the attendee list. Learners pick their seat in 
 - `project = FLY AND updated >= -1h`: should stay empty during class. If it doesn't, someone wrote to the reference aircraft. A saved Plans scenario is the most likely cause on a Plans day.
 - Open the plan's **Unsaved changes** dialog with *Last modified by: All* now and then, to see whose scenario is collecting drafts.
 
+## Running the quick checks
+Every lesson now ends with **Key takeaways** and a short **Quick check** (usually two questions). They take about two minutes and tell you, before the missions, whether the idea landed.
+- **Pause after each lesson.** Give the room two minutes, then ask for a show of hands on any question that took more than one try. Re-teach that point with the lesson's screenshot.
+- **Wrong answers teach.** A wrong pick explains the misconception and lets the learner try again. Nothing is graded; first-try answers earn 10 miles each.
+- **Recap before the checkride.** Each level page has a recap that gathers every lesson's takeaways. Give learners a minute with it, then run the checkride (pass mark 80%).
+- Progress is saved in each learner's browser. The table of contents shows a quick-check meter and ticks each lesson whose checks are solved.
+
 ## Reset between cohorts
 Run [`reset-seats.js`](reset-seats.js) from the browser console while signed in as an admin. It's non-destructive:
 1. Original seat items go back to To Do with their original points and come out of sprints.

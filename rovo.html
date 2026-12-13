@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=2">
+<link rel="stylesheet" href="assets/css/site.css?v=3">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <style>
   .hero .wrap { position: relative; z-index: 2; }
@@ -80,7 +80,10 @@
         <li><a href="#rv-m5">RV-M5 NL→JQL accuracy</a></li>
       </ol>
       <h4 style="margin-top:16px">Finish</h4>
-      <ol><li><a href="#rv-quiz">Rovo quiz</a></li></ol>
+      <ol>
+        <li><a href="#recap">Recap</a></li>
+        <li><a href="#rv-quiz">Rovo quiz</a></li>
+      </ol>
     </aside>
 
     <div>
@@ -117,6 +120,30 @@
           <strong>Why answers differ between people</strong>
           <p>Rovo answers from content <em>the person asking</em> can access. If your teammate can see a restricted Confluence space and you can't, their answer may include facts yours doesn't. Neither answer is “wrong”. They're built from different evidence.</p>
         </div>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li>Four parts: <b>Search</b> finds, <b>Chat</b> asks and drafts, <b>Agents</b> do a set job, and <b>Studio</b> is where agents are built.</li>
+            <li>With <b>Agents in Jira</b>, you can assign work to an agent, work with it in comments, or trigger it from automation or a board column.</li>
+            <li>Rovo answers from content <b>the person asking can access</b>, so two people can get different answers. Neither is wrong.</li>
+            <li>Treat Rovo like a well-briefed first officer: <b>you still confirm the important calls</b>.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="rv-1">
+          <div class="q"><p class="prompt">You and a teammate ask Rovo Chat the same question about partner rebooking. Their answer includes a fact yours doesn't. What's the most likely reason?</p><div class="opts">
+            <button class="opt" type="button" data-right>They can open a space or page that you can't.</button>
+            <button class="opt" type="button" data-hint="Max mode is for heavier reasoning. It doesn't get around permissions.">They used Max mode, which can read restricted spaces.</button>
+            <button class="opt" type="button" data-hint="Different isn't wrong. Think about what each of you can open.">One of the answers is wrong and should be reported.</button>
+            <button class="opt" type="button" data-hint="The difference has a cause: the evidence each person can see.">Rovo answers at random, so you should ask again.</button>
+          </div><div class="why">Rovo answers from content the person asking can access. A teammate with access to a restricted space gets an answer built from more evidence.</div></div>
+          <div class="q"><p class="prompt">Your team wants to build a new agent and try it in a preview pane before it goes live. Where does that happen?</p><div class="opts">
+            <button class="opt" type="button" data-right>Rovo Studio</button>
+            <button class="opt" type="button" data-hint="Max mode adds reasoning power to chat. It doesn't build agents.">Rovo Chat in Max mode</button>
+            <button class="opt" type="button" data-hint="Search finds content. It doesn't build anything.">Rovo Search</button>
+            <button class="opt" type="button" data-hint="A board column can trigger an agent, but the agent is built somewhere else.">A board column's settings</button>
+          </div><div class="why">Studio is where agents and no-code automations are built from natural-language descriptions, with a preview pane to test them first.</div></div>
+        </div>
       </article>
 
       <!-- ============ RV-2 ============ -->
@@ -124,12 +151,12 @@
         <h2><span class="lesson-code">RV-2</span> Chat or agent? The decision guide</h2>
         <div class="meta-row"><span class="chip">⏱ 15 min</span><span class="chip">🧭 Decision aid</span></div>
 
-        <p>Work through the checkpoints in order. The first “yes” tells you which tool to use.</p>
+        <p>Pick the wrong tool and you either over-build (an agent for a one-off question) or repeat yourself (the same chat prompt every week). Work through the checkpoints in order. Checkpoints 1–2 decide between chat and an agent. If you land on an agent, checkpoints 3–4 decide how it starts and whether one already exists.</p>
         <div class="decision">
           <div class="node"><span class="n">1</span><div><p><strong>Is this a one-off question, draft or exploration?</strong></p><div class="ans"><span class="yes">Yes → Chat</span><span class="no">No → go to 2</span></div></div></div>
           <div class="node"><span class="n">2</span><div><p><strong>Will you (or your team) do this same task again and again, with the same instructions?</strong></p><div class="ans"><span class="yes">Yes → Agent</span><span class="no">No → Chat</span></div></div></div>
           <div class="node"><span class="n">3</span><div><p><strong>Should it start by itself when something happens (a new item, a status change, a release)?</strong></p><div class="ans"><span class="yes">Yes → Agent triggered by automation or a board column</span><span class="no">No → Agent you invoke on demand</span></div></div></div>
-          <div class="node"><span class="n">4</span><div><p><strong>Does an out-of-the-box agent already do it?</strong></p><div class="ans"><span class="yes">Yes → Use it, and check the Studio catalog first</span><span class="no">No → Write an agent request (see RV-M4)</span></div></div></div>
+          <div class="node"><span class="n">4</span><div><p><strong>Does an out-of-the-box agent already do it? Check the Studio catalog.</strong></p><div class="ans"><span class="yes">Yes → Use it</span><span class="no">No → Write an agent request (see RV-M4)</span></div></div></div>
         </div>
 
         <div class="table-wrap"><table class="data">
@@ -143,6 +170,30 @@
             <tr><td>Triage of incoming bug reports into components</td><td><b>Agent</b> (in a column or rule)</td><td>High volume, consistent judgement, auditable.</td></tr>
           </tbody>
         </table></div>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li>A one-off question, draft or exploration: <b>Chat</b>.</li>
+            <li>The same task again and again, with the same instructions: <b>an agent</b>.</li>
+            <li>Should it start by itself when something happens? <b>Trigger the agent from automation or a board column.</b></li>
+            <li>Before requesting a new agent, <b>check the Studio catalog</b> for an out-of-the-box one.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="rv-2">
+          <div class="q"><p class="prompt">Every Friday, a Scrum Master pastes the same long prompt into Rovo Chat to draft release notes in the team's format. What would you suggest?</p><div class="opts">
+            <button class="opt" type="button" data-right>Turn it into an agent: same task, same instructions.</button>
+            <button class="opt" type="button" data-hint="Chat suits one-off work. Pasting the same instructions weekly is a sign of something else.">Keep using Chat. It handles any task you steer.</button>
+            <button class="opt" type="button" data-hint="Search finds content, but it won't write notes in the team's format.">Switch to Rovo Search to find the finished items.</button>
+            <button class="opt" type="button" data-hint="Improve rewrites one item's description. It doesn't produce release notes.">Run <em>Improve Story</em> on each finished item instead.</button>
+          </div><div class="why">Repeatable work with fixed instructions is agent territory. An agent runs the same way every time, and consistency matters for release notes.</div></div>
+          <div class="q"><p class="prompt">Your team wants every new bug sorted into a component as soon as it's created. An out-of-the-box agent can already do this. What's the right setup?</p><div class="opts">
+            <button class="opt" type="button" data-right>Use that agent, started by a rule when a bug is created.</button>
+            <button class="opt" type="button" data-hint="An existing agent already does the job. You don't need a new one.">Request a new agent built specially for your team.</button>
+            <button class="opt" type="button" data-hint="This happens on every new bug, so it isn't one-off work.">Ask Rovo Chat to triage the new bugs every morning.</button>
+            <button class="opt" type="button" data-hint="It should start by itself when a bug is created.">Run the agent by hand on each new bug as it arrives.</button>
+          </div><div class="why">It's repeatable (agent), event-driven (trigger it from automation or a column) and already covered (use the out-of-the-box agent).</div></div>
+        </div>
       </article>
 
       <!-- ============ RV-3 ============ -->
@@ -190,6 +241,37 @@
 
         <h3>5 · Comment assists</h3>
         <p>The comment box offers quick starts such as <em>Suggest a reply…</em> and <em>Status update…</em>. They help you write a clear stakeholder update in seconds. Read it before you post. A status update that says “on track” when the item is flagged does more harm than no update at all.</p>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li><b>Summarize work item</b> builds a briefing from the description, comments and history. Compare it with the thread before you rely on it.</li>
+            <li>Treat <b>Improve Story / Improve Bug</b> as a draft: keep specific, testable criteria and delete fluff like “should be intuitive”.</li>
+            <li><b>Ask AI</b> turns plain English into JQL. Results that look right can still come from <b>logic you didn't ask for</b>.</li>
+            <li>Suggested <b>child work items</b> are a starting list. The team still decides the split, the order and the estimates.</li>
+            <li><b>Read comment assists before you post.</b> “On track” on a flagged item is worse than no update.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="rv-3">
+          <div class="q"><p class="prompt">Improve Story suggests four acceptance criteria for your seat-map story. Which one should you delete?</p><div class="opts">
+            <button class="opt" type="button" data-right>“The seat map should feel intuitive to all travelers.”</button>
+            <button class="opt" type="button" data-hint="A tester can hear this and check it. It's specific.">“Each seat announces its row, letter and price.”</button>
+            <button class="opt" type="button" data-hint="A tester can check this directly. Keep it.">“Unavailable seats are announced as unavailable.”</button>
+            <button class="opt" type="button" data-hint="This names an exact key and an observable result.">“Pressing Tab moves focus to the next seat.”</button>
+          </div><div class="why">“Intuitive” is an opinion, so nobody can test it. Keep the specific criteria and delete the fluff.</div></div>
+          <div class="q"><p class="prompt">The comment box's <em>Status update…</em> drafts: “FLY-22 is on track for this sprint.” FLY-22 is flagged and blocked. What do you do?</p><div class="opts">
+            <button class="opt" type="button" data-right>Rewrite it to say the item is blocked, and by what.</button>
+            <button class="opt" type="button" data-hint="The draft can sound confident and still miss the flag. You own what you post.">Post it. The assist reads the item's status for you.</button>
+            <button class="opt" type="button" data-hint="Readers act on the first update. A wrong “on track” does more harm than none.">Post it now and correct it in a later comment.</button>
+            <button class="opt" type="button" data-hint="Updates are useful. The fix is making this one accurate.">Delete the draft and post no update at all.</button>
+          </div><div class="why">Comment assists save time, but you read before you post. An accurate “blocked by…” update helps; a false “on track” misleads.</div></div>
+          <div class="q"><p class="prompt">On epic <code>FLY-4</code>, Rovo suggests six child stories. Refinement starts in an hour. How should you use the list?</p><div class="opts">
+            <button class="opt" type="button" data-right>Bring it as a starting list for the team to split and estimate.</button>
+            <button class="opt" type="button" data-hint="Suggestions are a starting point. The team still decides the split.">Create all six as suggested, so refinement is already done.</button>
+            <button class="opt" type="button" data-hint="It's a useful first draft, just not the plan.">Ignore it. AI can't help with breaking down work.</button>
+            <button class="opt" type="button" data-hint="Estimates are the team's call, not the AI's.">Ask Rovo to estimate them too, then plan the sprint.</button>
+          </div><div class="why">AI suggestions speed up refinement. The team still decides the split, the order and the estimates.</div></div>
+        </div>
       </article>
 
       <!-- ============ RV-4 ============ -->
@@ -272,6 +354,30 @@ Limits: only flag pairs that describe the same user-visible problem; "related" i
 Output: table: key A, key B, why they look like duplicates, confidence (H/M/L), already linked? (yes/no).
 Test: quote the phrase from each item that convinced you.</pre>
         </div>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li><b>PILOT</b> = Purpose, Inputs, Limits, Output, Test. A vague prompt gets a vague answer.</li>
+            <li><b>Inputs</b> name the exact space, sprint, epic or keys. “The sprint” isn't an input.</li>
+            <li><b>Limits</b> set the scope and say what Rovo must <b>not change</b>.</li>
+            <li><b>Test</b> makes the answer checkable: ask for a key or source behind every claim, and for inferences to be marked.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="rv-4">
+          <div class="q"><p class="prompt">You ask Rovo Chat, “Which stories need work before refinement?” and get a vague, generic list. What's the most useful fix?</p><div class="opts">
+            <button class="opt" type="button" data-right>Name the inputs: space FLY, status Team Refinement.</button>
+            <button class="opt" type="button" data-hint="More reasoning won't help if Rovo doesn't know which items you mean.">Switch to Max mode and ask the same question.</button>
+            <button class="opt" type="button" data-hint="Length isn't the problem. Rovo doesn't know which items to use.">Ask for a longer, more detailed answer.</button>
+            <button class="opt" type="button" data-hint="Rovo can't be accurate about items you never named.">Add “please be accurate” to the end of the prompt.</button>
+          </div><div class="why">The prompt never said which items to use. Exact inputs turn a generic answer into one about your actual work.</div></div>
+          <div class="q"><p class="prompt">You're writing a PILOT prompt to prepare for Team Refinement. Which line belongs under <b>Limits</b>?</p><div class="opts">
+            <button class="opt" type="button" data-right>Do not change any items; use only what's written in them.</button>
+            <button class="opt" type="button" data-hint="That describes the format of the answer, so it's Output.">A table: key, summary, missing information, two questions.</button>
+            <button class="opt" type="button" data-hint="That says which items to use, so it's Inputs.">Work items in space FLY with status Team Refinement.</button>
+            <button class="opt" type="button" data-hint="That makes the answer checkable, so it's Test.">Cite the key for every row and mark anything inferred.</button>
+          </div><div class="why">Limits set the scope and what Rovo must not touch. The other lines are Output, Inputs and Test.</div></div>
+        </div>
       </article>
 
       <!-- ============ RV-5 ============ -->
@@ -301,6 +407,31 @@ Test: quote the phrase from each item that convinced you.</pre>
           <strong>Search question or reading question?</strong>
           <p>JQL answers questions about <em>fields and history</em>: status, assignee, dates, changes. It can't judge <em>text quality</em>, such as “does this story have good acceptance criteria?”. Use Ask AI for the first kind and Rovo Chat (with spot-checks) for the second.</p>
         </div>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li><b>Read the JQL before the results.</b> Every condition should match your intent, with nothing extra or missing.</li>
+            <li><b>Spot-check 2–3 items</b> and find every quoted number in the source. A claim with no key or link is an opinion.</li>
+            <li>Correct results today can hide <b>wrong logic</b> that miscounts once the data changes.</li>
+            <li>JQL answers <b>field and history</b> questions. Judging text quality is a <b>reading question</b> for Rovo Chat, with spot-checks.</li>
+            <li>If you post, send or change something because of Rovo, <b>it's yours</b>.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="rv-5">
+          <div class="q"><p class="prompt">You asked Ask AI for “open FLY bugs past their due date”. It wrote <code>project = FLY AND issuetype = Bug AND statusCategory != Done AND duedate &lt; now() AND priority = High</code>. What's wrong?</p><div class="opts">
+            <button class="opt" type="button" data-right>It added a priority condition you never asked for.</button>
+            <button class="opt" type="button" data-hint="An extra condition silently drops items you asked for.">Nothing. Extra conditions only make results more precise.</button>
+            <button class="opt" type="button" data-hint="Less than now() means the due date has already passed.">The due date condition finds bugs due in the future.</button>
+            <button class="opt" type="button" data-hint="Done is the finished category. != Done keeps the open items.">It should use <code>statusCategory = Done</code> to find open bugs.</button>
+          </div><div class="why"><code>priority = High</code> quietly drops every overdue bug that isn't High. Delete it so the query matches what you asked.</div></div>
+          <div class="q"><p class="prompt">Rovo Chat tells you the team agreed to drop <code>FLY-26</code> from the sprint. You can't find that decision in any item or page. What do you conclude?</p><div class="opts">
+            <button class="opt" type="button" data-right>It's unverified: find the source or ask the team.</button>
+            <button class="opt" type="button" data-hint="Rovo only uses content you can access, so you should be able to find its source.">It must come from a restricted page, so it's probably true.</button>
+            <button class="opt" type="button" data-hint="Decisions made in meetings and never written down are a Rovo blind spot.">Rovo must have picked it up from a team meeting.</button>
+            <button class="opt" type="button" data-hint="If you act on it, the action is yours. Verify first.">Remove FLY-26 from the sprint, since Rovo says so.</button>
+          </div><div class="why">A claim with no work item key or page link is an opinion. Rovo can only use content you can open, so if you can't find a source, treat it as unverified.</div></div>
+        </div>
       </article>
 
       <!-- ============ RV-6 ============ -->
@@ -316,6 +447,30 @@ Test: quote the phrase from each item that convinced you.</pre>
         <div class="callout standard">
           <strong>Why strong Rovo habits matter here</strong>
           <p>Wider Rovo access depends on people using it well. Every verified summary, every reviewed AC set and every well-written agent request makes the case for rolling it out to everyone.</p>
+        </div>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li>Rovo uses only content <b>you can access</b>. Agents act within the permissions they're given.</li>
+            <li><b>Studio-built automations run with the builder's permissions</b>, one reason agent building is controlled.</li>
+            <li>Everyone can <b>use</b> agents. A small group of builders <b>creates</b> them, and everyone else submits a request.</li>
+            <li>A good agent request is a short spec: <b>purpose, inputs, actions, guardrails, success measure</b>.</li>
+            <li>If you wouldn't put it on a Jira ticket, <b>don't put it in a prompt</b>.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="rv-6">
+          <div class="q"><p class="prompt">You have a good idea for a release notes agent, but you're not one of the builders. What do you do?</p><div class="opts">
+            <button class="opt" type="button" data-right>Submit a short spec through the agent request process.</button>
+            <button class="opt" type="button" data-hint="Building is limited to a small group on purpose. There's a route for ideas.">Ask a Jira admin to give you building rights for a day.</button>
+            <button class="opt" type="button" data-hint="Everyone can request new agents, not only builders.">Drop the idea. Only builders can suggest new agents.</button>
+          </div><div class="why">Usage and building are separate. Anyone can use agents and request new ones with a spec: purpose, inputs, actions, guardrails and success measure.</div></div>
+          <div class="q"><p class="prompt">Why is agent building limited to a small group of builders?</p><div class="opts">
+            <button class="opt" type="button" data-right>Studio automations run with their builder's permissions.</button>
+            <button class="opt" type="button" data-hint="Studio builds agents from natural-language descriptions, not code.">Building an agent means writing code and complex JQL.</button>
+            <button class="opt" type="button" data-hint="The reason is about whose permissions an automation runs with.">Each site can only run a handful of agents at once.</button>
+            <button class="opt" type="button" data-hint="Some ideas need new agents. That's why there's a request process.">Out-of-the-box agents already cover every need.</button>
+          </div><div class="why">An automation built in Studio acts with its builder's permissions, so who builds matters. That's one reason admins grant building separately from usage.</div></div>
         </div>
       </article>
 
@@ -473,6 +628,12 @@ Test: quote the phrase from each item that convinced you.</pre>
         <div class="mission-foot"><span class="miles-tag">+500 mi</span><button class="complete-btn" type="button">Mark mission complete</button></div>
       </article>
 
+      <!-- ============ Recap ============ -->
+      <section class="recap" id="recap" data-recap>
+        <h2>Recap</h2>
+        <p class="muted">Every section's key takeaways in one place. Read them before the quiz.</p>
+      </section>
+
       <!-- ============ Quiz ============ -->
       <hr>
       <h2 id="rv-quiz">Rovo quiz</h2>
@@ -481,60 +642,60 @@ Test: quote the phrase from each item that convinced you.</pre>
         <div class="q">
           <p class="prompt">1. Which Rovo capability best fits “every time a story moves to Ready, check it against our Definition of Ready”?</p>
           <div class="opts">
-            <button class="opt" type="button">Rovo Search</button>
-            <button class="opt" type="button">A one-off Rovo Chat prompt</button>
+            <button class="opt" type="button">Rovo Search, filtered to stories in Ready</button>
+            <button class="opt" type="button">A saved Rovo Chat prompt you paste each time</button>
             <button class="opt" data-right type="button">An agent triggered by automation or a board column</button>
-            <button class="opt" type="button">The Summarize button</button>
+            <button class="opt" type="button">The Improve Story button, used on each new story</button>
           </div>
           <div class="why">Repeatable and event-triggered: an agent wired to an automation rule or a board column.</div>
         </div>
         <div class="q">
           <p class="prompt">2. In PILOT, what does the “T” ask you to include?</p>
           <div class="opts">
-            <button class="opt" type="button">The tone of voice</button>
-            <button class="opt" data-right type="button">A test: ask for sources and for uncertainty to be flagged</button>
-            <button class="opt" type="button">A time limit</button>
-            <button class="opt" type="button">The team name</button>
+            <button class="opt" type="button">Tone: how formal the answer should sound</button>
+            <button class="opt" data-right type="button">Test: ask for sources and flagged uncertainty</button>
+            <button class="opt" type="button">Timing: when you need the answer by</button>
+            <button class="opt" type="button">Team: who the answer is written for</button>
           </div>
           <div class="why">Test/verify: make the answer checkable by asking for keys, sources and flagged inferences.</div>
         </div>
         <div class="q">
           <p class="prompt">3. Ask AI added <code>"In Progress"</code> to your status condition. What's the right response?</p>
           <div class="opts">
-            <button class="opt" type="button">Ignore it, since the results look right</button>
-            <button class="opt" data-right type="button">Edit the JQL to match your workflow's real meaning before reusing it</button>
-            <button class="opt" type="button">Report a bug to Atlassian</button>
-            <button class="opt" type="button">Switch to Basic mode</button>
+            <button class="opt" type="button">Keep it: today's results are correct, so the query is fine</button>
+            <button class="opt" data-right type="button">Remove the extra status so the JQL matches your workflow</button>
+            <button class="opt" type="button">Report it to Atlassian and wait for a fix</button>
+            <button class="opt" type="button">Rerun the prompt until Ask AI drops the extra status</button>
           </div>
           <div class="why">Correct results today can hide wrong logic. Fix the query so it stays right when the data changes.</div>
         </div>
         <div class="q">
           <p class="prompt">4. Can you use JQL alone to find “stories whose acceptance criteria are vague”?</p>
           <div class="opts">
-            <button class="opt" type="button">Yes, with the <code>~</code> operator</button>
-            <button class="opt" data-right type="button">No. That's a judgement about text, so use Rovo Chat and spot-check</button>
-            <button class="opt" type="button">Yes, with <code>issueFunction</code></button>
-            <button class="opt" type="button">Only on Kanban boards</button>
+            <button class="opt" type="button">Yes. Search descriptions for “vague” with the <code>~</code> operator</button>
+            <button class="opt" data-right type="button">No. It's a reading question: use Rovo Chat, then spot-check</button>
+            <button class="opt" type="button">Yes. Ask AI can turn any question into accurate JQL</button>
+            <button class="opt" type="button">Only for stories already in the Ready status</button>
           </div>
           <div class="why">JQL is good at fields and history. Assessing quality of writing is a reading task for Rovo Chat, verified by a human.</div>
         </div>
         <div class="q">
           <p class="prompt">5. Who can create new Rovo agents at our organization today?</p>
           <div class="opts">
-            <button class="opt" type="button">Everyone with Rovo access</button>
-            <button class="opt" data-right type="button">A small group of builders. Others submit agent requests</button>
-            <button class="opt" type="button">Nobody; agents are disabled</button>
-            <button class="opt" type="button">Only Jira admins</button>
+            <button class="opt" type="button">Everyone who has Rovo turned on for their account</button>
+            <button class="opt" data-right type="button">A small group of builders; others send requests</button>
+            <button class="opt" type="button">Nobody yet: agent building is switched off for now</button>
+            <button class="opt" type="button">Only Jira admins, for the spaces they manage</button>
           </div>
           <div class="why">Admins can separate AI usage from agent building. Use the agent request process for new ideas.</div>
         </div>
         <div class="q">
           <p class="prompt">6. Rovo says <code>FLY-19</code> and <code>FLY-25</code> are duplicates. What do you do?</p>
           <div class="opts">
-            <button class="opt" type="button">Link them as duplicates immediately</button>
-            <button class="opt" type="button">Close the newer one</button>
-            <button class="opt" data-right type="button">Open both, compare the user-visible problem, and decide: duplicate, related or different</button>
-            <button class="opt" type="button">Ask Rovo again until it agrees with you</button>
+            <button class="opt" type="button">Link them as duplicates, since Rovo read both</button>
+            <button class="opt" type="button">Close the newer one and keep the older history</button>
+            <button class="opt" data-right type="button">Open both and compare the user-visible problem</button>
+            <button class="opt" type="button">Ask Rovo to double-check, then accept its answer</button>
           </div>
           <div class="why">They share a topic (gate changes) but are different defects. Rovo flags candidates, and humans decide.</div>
         </div>
@@ -551,6 +712,6 @@ Test: quote the phrase from each item that convinced you.</pre>
 
 </main>
 <div id="site-footer"></div>
-<script src="assets/js/site.js?v=2"></script>
+<script src="assets/js/site.js?v=3"></script>
 </body>
 </html>

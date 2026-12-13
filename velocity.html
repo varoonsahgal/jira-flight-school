@@ -7,7 +7,7 @@
 <meta name="description" content="Velocity Lab: The Black Box Recorder. How Jira really computes velocity, sprint reports and burndowns, six crash investigations measured on a live sandbox, a sprint simulator, a Monte Carlo release forecaster and hands-on missions for 20 pilots in parallel.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=2">
+<link rel="stylesheet" href="assets/css/site.css?v=3">
 <link rel="icon" href="assets/img/favicon.svg">
 <style>
   .bb-strip { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; margin-top: 22px; }
@@ -141,14 +141,14 @@
         <li><a href="#vl-m6">VL-M6 Leadership brief</a></li>
       </ol>
       <h4 style="margin-top:14px">Finish</h4>
-      <ol><li><a href="#checkride">Black box checkride</a></li></ol>
+      <ol><li><a href="#recap">Recap</a></li><li><a href="#checkride">Black box checkride</a></li></ol>
     </aside>
 
     <div>
       <!-- ================= BRIEFING ================= -->
       <article class="lesson" id="briefing">
         <h2><span class="lesson-code">00</span> Pre-flight briefing</h2>
-        <div class="callout captain"><strong>From the flight deck</strong>Velocity is a <b>forecasting instrument</b>, not a performance score. An altimeter that reads 2,000 feet too high isn't "optimistic". It's dangerous. Today you'll learn every way Jira's velocity reading can drift, and how to tell drift from reality.</div>
+        <div class="callout captain"><strong>From the flight deck</strong>Velocity (the story points a team completes per sprint) is a <b>forecasting instrument</b>, not a performance score. An altimeter that reads 2,000 feet too high isn't "optimistic". It's dangerous. Today you'll learn every way Jira's velocity reading can drift, and how to tell drift from reality.</div>
         <div class="grid g3" style="margin:18px 0">
           <div class="card"><div class="icon-badge">🔒</div><h3>FLY · reference</h3><p class="muted" style="margin:0">Read-only aircraft. Its first two sprints contain a real velocity anomaly we discovered by accident.</p></div>
           <div class="card"><div class="icon-badge">🧪</div><h3>Velocity Forensics</h3><p class="muted" style="margin:0">Read-only board in the Hangar space with six sprints, each engineered to show one mechanic. Shared by all 20 pilots.</p></div>
@@ -163,6 +163,29 @@
           </ul>
         </div>
         <pre data-jql data-label="My seat's work, right now">project = HGR AND labels = seat-{SEAT} ORDER BY Rank ASC</pre>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li>Velocity is a <b>forecasting instrument, not a performance score</b>. A reading that drifts is dangerous, not optimistic.</li>
+            <li><b>FLY and the Velocity Forensics board are evidence</b>: look, don't touch. No edits, transitions or comments.</li>
+            <li>You fly real sprints only on <b>your own seat board</b>, on items with <b>your seat label</b>.</li>
+            <li>Greyed-out sprint buttons mean you're missing <b>Manage Sprints</b> in the Hangar space: raise your hand.</li>
+          </ul>
+        </aside>
+
+        <div class="quick-check" data-id="vl-briefing">
+          <div class="q"><p class="prompt">During the lab you notice a typo in the summary of an item on the Velocity Forensics board. What do you do?</p><div class="opts">
+            <button class="opt" type="button" data-hint="Any edit to shared evidence changes what the other 19 pilots see. Look, don't touch.">Fix it quickly, since a typo doesn't change any numbers.</button>
+            <button class="opt" type="button" data-hint="Comments count as touching too. The evidence boards are look-only.">Add a comment on the item so the instructor spots it.</button>
+            <button class="opt" type="button" data-right>Leave the item alone and mention it to the instructor.</button>
+          </div><div class="why">The Velocity Forensics board and FLY are shared evidence for all 20 pilots: no edits, no transitions, no comments.</div></div>
+          <div class="q"><p class="prompt">You're ready to start your first sprint, but the <b>Start sprint</b> button on your seat board is greyed out. What's the likely cause?</p><div class="opts">
+            <button class="opt" type="button" data-right>You don't have the Manage Sprints permission in the Hangar space.</button>
+            <button class="opt" type="button" data-hint="Naming follows a standard, but it doesn't lock the button. Greyed-out buttons point to permissions.">The sprint name doesn't follow the team-code naming standard yet.</button>
+            <button class="opt" type="button" data-hint="Your seat board is yours alone. Nobody else should start sprints on it.">Another pilot has already started a sprint on your seat board.</button>
+          </div><div class="why">Starting and completing sprints needs Manage Sprints in the Hangar space. If the buttons are greyed out, raise your hand.</div></div>
+        </div>
       </article>
 
       <!-- ================= VL-1 ================= -->
@@ -200,20 +223,49 @@
         <div class="table-wrap"><table class="data">
           <thead><tr><th>Property</th><th>What it means for you</th></tr></thead>
           <tbody>
-            <tr><td>Board-specific</td><td>Two boards over the same space can show different velocity. The board's <b>estimation statistic</b> and <b>column mapping</b> define the numbers.</td></tr>
+            <tr><td>Board-specific</td><td>Two boards over the same space can show different velocity. The board's <b>estimation statistic</b> (the field it sums, here Story Points) and <b>column mapping</b> define the numbers.</td></tr>
             <tr><td>Last 7 sprints</td><td>The chart shows up to the seven most recent completed sprints, and its average line uses what's shown.</td></tr>
             <tr><td>Story-level only</td><td>Sub-task estimates don't appear in the velocity chart. Put points on the story.</td></tr>
             <tr><td>Snapshot at completion</td><td>Completed uses the estimate when the sprint closed. Re-estimating finished work changes history.</td></tr>
             <tr><td>Not comparable</td><td>Points are a team-local currency. Comparing Team A's 40 with Team B's 25 is comparing yen with dollars.</td></tr>
           </tbody>
         </table></div>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li><b>Commitment</b> sums the estimates of items in the sprint <b>at the stored start</b>, as they stood then. Removed items still count; later additions don't.</li>
+            <li><b>Completed</b> sums items in the board's <b>done column at sprint completion</b>, using the estimate <b>at completion</b>.</li>
+            <li>Jira stores the start <b>to the minute</b>. Anything added after that stored time, even seconds later, is <b>added after start (*)</b>.</li>
+            <li>Velocity is <b>board-specific</b> (estimation statistic and column mapping), and <b>sub-task estimates never appear</b>.</li>
+            <li>Points are a <b>team-local currency</b>. Never compare one team's velocity with another's.</li>
+          </ul>
+        </aside>
+
+        <div class="quick-check" data-id="vl-1">
+          <div class="q"><p class="prompt">A story is in the sprint at the start with <b>no estimate</b>. An hour later it's set to 5 points, then reaches Done. What does it add to each bar?</p><div class="opts">
+            <button class="opt" type="button" data-right>Commitment 0, Completed 5</button>
+            <button class="opt" type="button" data-hint="Commitment uses the estimate as it stood at the start, and it was empty then.">Commitment 5, Completed 5</button>
+            <button class="opt" type="button" data-hint="Completed uses the estimate at completion, and by then it was 5.">Commitment 0, Completed 0</button>
+          </div><div class="why">Commitment freezes estimates at the start, so an empty estimate commits 0. Completed reads the estimate at completion. Estimating after the start is one way commitment ends up tiny.</div></div>
+          <div class="q"><p class="prompt">A committed 8-point story is re-estimated <b>down</b> to 5 mid-sprint, then finished. What does it contribute?</p><div class="opts">
+            <button class="opt" type="button" data-hint="Commitment is a snapshot at the start. A later re-estimate doesn't change it.">Commitment 5, Completed 5</button>
+            <button class="opt" type="button" data-right>Commitment 8, Completed 5</button>
+            <button class="opt" type="button" data-hint="Completed uses the estimate at completion, not the one at the start.">Commitment 8, Completed 8</button>
+          </div><div class="why">Each bar uses the estimate at its own moment: commitment at the start (8), completed at completion (5). Re-estimates move the two bars apart in either direction.</div></div>
+          <div class="q"><p class="prompt">You click <b>Start sprint</b> at 14:05:50. A teammate dragged a story into the sprint at 14:05:20, <i>before</i> your click. Is it in the commitment?</p><div class="opts">
+            <button class="opt" type="button" data-hint="Jira compares with the stored start, rounded down to the minute, not with your click.">Yes, it was in the sprint before you clicked Start.</button>
+            <button class="opt" type="button" data-right>No, it's after the stored start of 14:05:00.</button>
+            <button class="opt" type="button" data-hint="Commitment doesn't depend on finishing. It's fixed at the start.">Only if it reaches the done column by the end.</button>
+          </div><div class="why">The start is stored as 14:05:00, so anything added after that gets an asterisk, even before the click. That's what happened to FLY-8 … FLY-14 in FLY's first sprint.</div></div>
+        </div>
       </article>
 
       <!-- ================= VL-2 ================= -->
       <article class="lesson" id="vl-2">
         <h2><span class="lesson-code">VL-2</span> The Sprint Report, decoded</h2>
         <div class="meta-row"><span class="chip">⏱ 20 min</span><span class="chip">Screenshot walk-through</span></div>
-        <p>The velocity chart tells you <i>that</i> something odd happened. The Sprint Report tells you <i>what</i>. Read it in four sections:</p>
+        <p>The velocity chart tells you <i>that</i> something odd happened. The Sprint Report tells you <i>what</i>. Look for these signals:</p>
         <div class="table-wrap"><table class="data">
           <thead><tr><th>Signal</th><th>Where you see it</th><th>What it means</th></tr></thead>
           <tbody>
@@ -228,12 +280,36 @@
         <figure class="shot"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>…/projects/HGR/boards/7/reports/sprint-retrospective?sprint=FOR-2026.q3.2</span></div><img src="assets/img/vf-b-scope-creep.jpg" alt="Sprint report for scenario B showing two issues marked with asterisks as added after start" loading="lazy"></div><figcaption>Scenario B: HGR-76* and HGR-78* joined after the start, so 13 points never entered commitment.</figcaption></figure>
         <figure class="shot"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>…/reports/sprint-retrospective?sprint=FOR-2026.q3.3</span></div><img src="assets/img/vf-c-reestimate.jpg" alt="Sprint report for scenario C showing Story Points 16 to 29 and per-row arrows 3 to 8 and 5 to 13" loading="lazy"></div><figcaption>Scenario C: two re-estimates inflated "completed" from 16 to 29 with no extra scope.</figcaption></figure>
         <figure class="shot"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>…/reports/sprint-retrospective?sprint=FOR-2026.q3.5</span></div><img src="assets/img/vf-e-ready-for-release.jpg" alt="Sprint report for scenario E: Completed 16, Not Completed 10 in Ready for Release, Removed 5" loading="lazy"></div><figcaption>Scenario E: three finished items in READY FOR RELEASE score zero, one removed item still sits in commitment, and the story whose points live on sub-tasks shows "-".</figcaption></figure>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li>The velocity chart tells you <b>that</b> something odd happened; the <b>Sprint Report tells you what</b>.</li>
+            <li>An <b>asterisk (*)</b> after a key means added after the start, so it's <b>not in commitment</b>.</li>
+            <li>An arrow such as <b>3 → 8</b> means re-estimated mid-sprint. The header total shows it too, e.g. 16 → 29.</li>
+            <li><b>Issues Not Completed</b> includes finished work parked in <b>Ready for Release</b>. <b>Removed</b> items still sit in commitment.</li>
+          </ul>
+        </aside>
+
+        <div class="quick-check" data-id="vl-2">
+          <div class="q"><p class="prompt">A sprint report header reads <i>Story Points (16 → 29)</i>, and no key carries an asterisk. What happened during the sprint?</p><div class="opts">
+            <button class="opt" type="button" data-hint="Late additions always carry an asterisk. None do, so no work joined after the start.">13 points of new work joined after the start.</button>
+            <button class="opt" type="button" data-right>Committed items were re-estimated upward.</button>
+            <button class="opt" type="button" data-hint="Removals are listed in their own section. They don't make the estimate total grow.">13 points were removed from the sprint mid-way.</button>
+          </div><div class="why">The arrow shows estimates changing in flight. With no asterisks, the scope stayed the same: this is scenario C, where two re-estimates (3 → 8, 5 → 13) inflated Completed.</div></div>
+          <div class="q"><p class="prompt">A teammate says: "Ready for Release items are basically done, so they'll be under Completed Issues." Where will you actually find them?</p><div class="opts">
+            <button class="opt" type="button" data-hint="Only work in the board's done column reaches Completed Issues.">Under Completed Issues, marked with an asterisk</button>
+            <button class="opt" type="button" data-hint="That section is for work done in another sprint or before this one started.">Under Completed outside of this sprint</button>
+            <button class="opt" type="button" data-right>Under Issues Not Completed, scoring zero</button>
+          </div><div class="why">Issues Not Completed holds anything not in the board's done column at completion, including Ready for Release. Scenario E lost 10 finished points this way.</div></div>
+        </div>
       </article>
 
       <!-- ================= VL-3 ================= -->
       <article class="lesson" id="vl-3">
         <h2><span class="lesson-code">VL-3</span> Burndown &amp; scope</h2>
         <div class="meta-row"><span class="chip">⏱ 15 min</span></div>
+        <p>The burndown shows, day by day, how much of the sprint's work is left. Read four things on it:</p>
         <ul>
           <li><b>Guideline</b>: the grey diagonal from total committed work to zero across the sprint's working days. It's a reference, not a target.</li>
           <li><b>Remaining values</b> (red): steps down when items reach the done column, and up when scope is added or re-estimated upward.</li>
@@ -242,6 +318,29 @@
         </ul>
         <figure class="shot"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>…/reports/sprint-retrospective?sprint=FOR-2026.q3.6</span></div><img src="assets/img/vf-f-backdated.jpg" alt="Burndown for scenario F: line at zero from Nov 15 then jumps to 20 on Nov 17; all four items marked with asterisks" loading="lazy"></div><figcaption>Scenario F, the backdated start: the sprint "began" on Nov 15, so the burndown sits at zero for two days, then jumps to 20 when the items arrive on Nov 17. Every item carries an asterisk and commitment reads 0.</figcaption></figure>
         <div class="callout danger"><strong>Accident report</strong>Editing a sprint's start date into the past, to "line it up with the calendar", turns every planned item into scope creep after the fact. The velocity chart then shows a team that "committed to nothing". Fix the dates <i>before</i> starting, never after loading.</div>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li>The <b>guideline is a reference, not a target</b>. The red line steps down at Done and <b>up when scope or estimates grow</b>.</li>
+            <li>A red line <b>climbing mid-sprint</b> is scope creep or re-estimation. Open the <b>Sprint Report</b> to see which.</li>
+            <li><b>Set the board's non-working days</b>, or every weekend looks like a stall.</li>
+            <li><b>Never backdate a sprint's start</b> after loading it: every planned item becomes added-after-start, and commitment reads 0.</li>
+          </ul>
+        </aside>
+
+        <div class="quick-check" data-id="vl-3">
+          <div class="q"><p class="prompt">Halfway through the sprint, the burndown's red line jumps <b>up</b> by 8 points. What's your next step?</p><div class="opts">
+            <button class="opt" type="button" data-right>Open the Sprint Report and look for * or → signals.</button>
+            <button class="opt" type="button" data-hint="Items reaching Done step the line down, not up.">Nothing: the red line rises whenever items reach Done.</button>
+            <button class="opt" type="button" data-hint="Non-working days show as flat hatched blocks, not as a jump.">Set the board's non-working days to remove the bump.</button>
+          </div><div class="why">A rise means scope was added (asterisks) or estimates went up (arrows). The Sprint Report tells you which.</div></div>
+          <div class="q"><p class="prompt">A burndown sits at zero for two days, then jumps to 20, and every item in the sprint report has an asterisk. What happened?</p><div class="opts">
+            <button class="opt" type="button" data-hint="Idle days keep the line flat at the committed total, not at zero.">The team didn't start work on any item for two days.</button>
+            <button class="opt" type="button" data-hint="Re-estimates show as → arrows, not asterisks on every item.">Every item was re-estimated upward after the start.</button>
+            <button class="opt" type="button" data-right>The start date was set before the items arrived.</button>
+          </div><div class="why">This is scenario F, the backdated start. Every item arrived after the recorded start, so each one is added-after-start and commitment reads 0.</div></div>
+        </div>
       </article>
 
       <!-- ================= VL-4 ================= -->
@@ -280,11 +379,40 @@
             <dt>Pilot saw</dt><dd>"The team committed to nothing and delivered 20?"</dd>
             <dt>Reality</dt><dd>The sprint was started with a start date two days in the past. Every item was added after that date, so every item is *.</dd>
             <dt>Root cause</dt><dd>The start timestamp (VL-1) preceded the load.</dd>
-            <dt>Prevention</dt><dd>Set dates correctly when you start the sprint. Never backdate after loading. Also the root cause of FLY's 5/31 and 0/29.</dd></dl></div></div>
+            <dt>Prevention</dt><dd>Set dates correctly when you start the sprint. Never backdate after loading. The same mechanism (a start timestamp before the load) caused FLY's 5/31 and 0/29.</dd></dl></div></div>
         </div>
         <pre data-jql data-label="Evidence locker: scenario E items">project = HGR AND labels = forensics AND labels = scenario-E ORDER BY key ASC</pre>
         <pre data-jql data-label="Everything in the forensics evidence locker">project = HGR AND labels = forensics ORDER BY key ASC</pre>
         <div class="callout standard"><strong>The double-count you can't see on the chart</strong>Scenario D left 18 points unfinished, and scenario E committed them again. Add up "commitment" across D and E and you get 57, but only 39 points of distinct work were ever planned. Never sum commitments across sprints to describe a quarter's plan.</div>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li>Every odd bar pair has a <b>mechanical cause</b>. Read the chart, then <b>the Sprint Report</b>, before you judge the team.</li>
+            <li><b>Completed above commitment</b> usually means <b>scope added after start</b> (B) or <b>re-estimates</b> (C), not a heroic sprint.</li>
+            <li><b>Completed far below commitment</b> can be too much WIP (D), or <b>finished work Jira doesn't credit</b>: Ready for Release, sub-task points (E).</li>
+            <li><b>Don't re-estimate committed items.</b> Split the work or create a follow-up instead.</li>
+            <li><b>Never sum commitments across sprints</b>: carried-over work is committed again and gets <b>double-counted</b>.</li>
+          </ul>
+        </aside>
+
+        <div class="quick-check" data-id="vl-4">
+          <div class="q"><p class="prompt">A director celebrates an 18 / 31 sprint: "We beat our commitment by 72%!" What should you check before anyone repeats that?</p><div class="opts">
+            <button class="opt" type="button" data-right>The Sprint Report, for items marked * (added late).</button>
+            <button class="opt" type="button" data-hint="Sub-task points never reach the chart, so they can't inflate it.">Whether sub-task points were added into Completed.</button>
+            <button class="opt" type="button" data-hint="Planning to an inflated number bakes the interruptions into next sprint's plan.">Whether next sprint's commitment should rise to 31.</button>
+          </div><div class="why">That's scenario B: 13 points of urgent work joined mid-sprint, marked *. Completed rose, but so did interruption. Check for → arrows too, since re-estimates also inflate Completed.</div></div>
+          <div class="q"><p class="prompt">A sprint shows 26 / 8. Two items finished, two were still in progress and two never started. What's the most likely root cause?</p><div class="opts">
+            <button class="opt" type="button" data-hint="A backdated start drives commitment to 0. Here commitment looks normal.">The sprint start date was backdated after loading.</button>
+            <button class="opt" type="button" data-right>Overcommitment, with too many items started at once.</button>
+            <button class="opt" type="button" data-hint="Added scope raises Completed or leaves it alone. It doesn't drag it down.">Scope was added after the sprint had already started.</button>
+          </div><div class="why">This is scenario D, the carry-over cliff: too much WIP and not enough finishing. The fix is to stop starting, start finishing, and plan to recent completed values.</div></div>
+          <div class="q"><p class="prompt">Mid-sprint, a developer wants to re-estimate a committed story from 3 to 8 because "it's bigger than we thought". What does the lab recommend?</p><div class="opts">
+            <button class="opt" type="button" data-hint="Re-estimating work in flight inflates Completed and rewrites history, as in scenario C.">Re-estimate it so velocity reflects the real size.</button>
+            <button class="opt" type="button" data-hint="Changing a finished item's estimate rewrites history too.">Wait until it's Done, then re-estimate it to 8.</button>
+            <button class="opt" type="button" data-right>Keep the 3, then split the work or add a follow-up.</button>
+          </div><div class="why">Re-estimating committed work turned 16 into 29 in scenario C with no extra scope. Splitting or creating a follow-up keeps the record honest.</div></div>
+        </div>
       </article>
 
       <!-- ================= VL-5 ================= -->
@@ -300,12 +428,35 @@
         <pre data-jql data-label="Accepted throughput last week (pattern)">project = FLY AND status CHANGED TO "Ready for Release" DURING (startOfWeek(-1), endOfWeek(-1))</pre>
         <pre data-jql data-label="The release gap: accepted but not shipped">project = FLY AND status = "Ready for Release" ORDER BY updated ASC</pre>
         <pre data-jql data-label="Your seat's parked work">project = HGR AND labels = seat-{SEAT} AND status = "Ready for Release"</pre>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li>With <b>Done = in production</b>, velocity credits only <b>shipped</b> work, so it under-reports when releases lag behind sprints.</li>
+            <li>Recommended: keep Done = in production and measure <b>accepted throughput</b> (items reaching Ready for Release) <b>separately</b>.</li>
+            <li><b>Don't change the column mapping mid-quarter</b>: it rewrites how every past sprint's chart reads.</li>
+          </ul>
+        </aside>
+
+        <div class="quick-check" data-id="vl-5">
+          <div class="q"><p class="prompt">Releases ship monthly, so velocity looks low every sprint. A lead wants to map Ready for Release into the done column next week, mid-quarter. Your advice?</p><div class="opts">
+            <button class="opt" type="button" data-hint="Remapping mid-quarter changes how every past sprint's chart reads, so you lose like-for-like.">Remap it now, so the chart shows the team's real output.</button>
+            <button class="opt" type="button" data-right>Keep the mapping and show accepted throughput separately.</button>
+            <button class="opt" type="button" data-hint="That hides the release gap instead of measuring it.">Drop Ready for Release so items move straight to Done.</button>
+          </div><div class="why">Keeping Done = in production keeps forecasts honest. Accepted throughput on the dashboard makes the team's output and the release gap visible.</div></div>
+          <div class="q"><p class="prompt">On a board where Done means <i>in production</i>, which question does velocity answer best?</p><div class="opts">
+            <button class="opt" type="button" data-right>When will customers actually have the work?</button>
+            <button class="opt" type="button" data-hint="That's accepted throughput. Shipped velocity also includes the wait for release.">How much did the team finish building?</button>
+            <button class="opt" type="button" data-hint="Velocity is a team forecast. It never measures individuals.">Which developer delivered the most points?</button>
+          </div><div class="why">Done = in production means velocity measures shipped value, so forecasts answer "when will customers have it?"</div></div>
+        </div>
       </article>
 
       <!-- ================= VL-6 ================= -->
       <article class="lesson" id="vl-6">
         <h2><span class="lesson-code">VL-6</span> Cumulative Flow &amp; Control Chart essentials</h2>
         <div class="meta-row"><span class="chip">⏱ 15 min</span></div>
+        <p>Velocity tells you how much finished. These two charts tell you how the work flowed, and where it got stuck.</p>
         <div class="grid g2">
           <div class="card"><h3>📈 Cumulative Flow Diagram</h3><ul style="padding-left:18px;margin:0">
             <li>One colored band per board column, stacked over time.</li>
@@ -322,12 +473,36 @@
         </div>
         <div class="callout tip"><strong>Pair it with JQL</strong>The Control Chart shows that items were slow. The history query shows which ones bounced. Together they turn "we feel slow" into a specific retro topic.</div>
         <pre data-jql data-label="Bounce-backs (the dots you'll see high on the control chart)">project = FLY AND status CHANGED FROM "eQE Testing" TO Development</pre>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li>In a CFD, <b>band width is WIP</b>. A <b>widening band</b> means work arrives in that column faster than it leaves.</li>
+            <li>Each Control Chart dot is one item's <b>cycle time</b>, and the <b>columns you select</b> change the answer.</li>
+            <li>Select <b>Development → PO Review</b> to measure engineering flow without the release wait.</li>
+            <li>Outliers above the band are <b>retro topics</b>. Pair them with <b>history JQL</b> to see which items bounced.</li>
+          </ul>
+        </aside>
+
+        <div class="quick-check" data-id="vl-6">
+          <div class="q"><p class="prompt">Over two weeks, the <b>Ready for eQE</b> band in the cumulative flow diagram keeps getting wider. What does that mean?</p><div class="opts">
+            <button class="opt" type="button" data-hint="A wider band means more items waiting there, not more items passing through.">eQE is speeding up, so more items pass testing each day.</button>
+            <button class="opt" type="button" data-right>Work reaches Ready for eQE faster than eQE takes it.</button>
+            <button class="opt" type="button" data-hint="Lead time is the horizontal distance across bands, and piling-up work stretches it.">Lead time is getting shorter for the whole board.</button>
+          </div><div class="why">Band width is the WIP in that column. A widening band means arrivals outpace departures: a bottleneck in front of eQE.</div></div>
+          <div class="q"><p class="prompt">A delivery manager wants engineering cycle time <b>without</b> the wait for release. Which Control Chart column selection fits?</p><div class="opts">
+            <button class="opt" type="button" data-hint="That range includes the wait in Ready for Release, the part you want out.">To Do → Done</button>
+            <button class="opt" type="button" data-right>Development → PO Review</button>
+            <button class="opt" type="button" data-hint="That measures only the release wait, the exact part you want to exclude.">Ready for Release → Done</button>
+          </div><div class="why">Development → PO Review covers building, testing and acceptance, and stops before the release queue. The Control Chart is board-specific: the columns you pick change the answer.</div></div>
+        </div>
       </article>
 
       <!-- ================= VL-7 ================= -->
       <article class="lesson" id="vl-7">
         <h2><span class="lesson-code">VL-7</span> Forecasting honestly</h2>
         <div class="meta-row"><span class="chip">⏱ 20 min</span><span class="chip">Pairs with the Release Forecaster</span></div>
+        <p>Leadership will ask "when will it be done?" Five rules keep your answer honest:</p>
         <ol>
           <li><b>Use a range, not a point.</b> Report "3–4 sprints, likely 3", not "2.88 sprints".</li>
           <li><b>Use the last 3–7 comparable sprints.</b> Drop sprints you know are broken (backdated, re-mapped), and say that you did.</li>
@@ -336,6 +511,29 @@
           <li><b>Forecast probabilistically.</b> Sampling past sprints thousands of times (Monte Carlo) gives a confidence level leadership can use: "85% confident by sprint 4".</li>
         </ol>
         <div class="callout warn"><strong>Why the average lies</strong>The forensics board averages 20.83, but its sprints range from 8 to 31. A 60-point backlog "needs 2.88 sprints" by the average, yet a couple of sprints like D would push it well beyond 3. Averages hide the bad weather. Run the forecaster below and look at the tail.</div>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li>Report <b>a range, not a point</b>: "3–4 sprints, likely 3", never "2.88 sprints".</li>
+            <li>Use the <b>last 3–7 comparable sprints</b>. Drop known-broken ones (backdated, re-mapped) <b>and say that you did</b>.</li>
+            <li><b>Adjust the next sprint for capacity</b>. Holidays and on-call change the next sprint, not the average.</li>
+            <li><b>Averages hide bad weather.</b> A Monte Carlo forecast gives a <b>confidence level</b> leadership can use.</li>
+          </ul>
+        </aside>
+
+        <div class="quick-check" data-id="vl-7">
+          <div class="q"><p class="prompt">One of your last six sprints had a backdated start, so its bars are distorted. You're forecasting the next release. What do you do with that sprint?</p><div class="opts">
+            <button class="opt" type="button" data-hint="A known-broken sprint distorts the sample. Use comparable sprints only.">Keep it: more sprints always make a better forecast.</button>
+            <button class="opt" type="button" data-right>Drop it from the sample and say that you did.</button>
+            <button class="opt" type="button" data-hint="Dropping it is right, but leadership needs to know what you left out.">Drop it quietly so the forecast looks cleaner.</button>
+          </div><div class="why">Drop sprints you know are broken, such as backdated or re-mapped ones, and say so. Hiding the exclusion makes the forecast look surer than it is.</div></div>
+          <div class="q"><p class="prompt">Your six-sprint average is 21. Next sprint, two of five engineers are on holiday. What should change?</p><div class="opts">
+            <button class="opt" type="button" data-hint="Holidays change the next sprint, not the history the average describes.">Lower the six-sprint average to reflect the holidays.</button>
+            <button class="opt" type="button" data-hint="The average can't know about upcoming absences. You have to adjust for them.">Nothing: the average already smooths out holidays.</button>
+            <button class="opt" type="button" data-right>Plan the next sprint lower and leave the average alone.</button>
+          </div><div class="why">Capacity adjustments apply to the sprint ahead. The average stays a record of what happened.</div></div>
+        </div>
       </article>
 
       <!-- ================= SIMULATOR ================= -->
@@ -368,6 +566,15 @@
             </div>
           </div>
         </div>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li>Switch on <b>Predict first</b>: commit to both numbers <b>before you look</b>, then read the line-by-line log for every miss.</li>
+            <li>The <b>measured scenarios A–F</b> replay the Velocity Forensics board exactly, so you can test a theory without touching evidence.</li>
+            <li>Change <b>one input at a time</b> (start, re-estimate, end state, sub-task) to see which rule moves which bar.</li>
+          </ul>
+        </aside>
       </article>
 
       <!-- ================= FORECASTER ================= -->
@@ -394,6 +601,15 @@
             <p id="fc-note" class="muted" style="font-size:.9rem;margin-top:8px"></p>
           </div>
         </div>
+
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li>The average gives <b>one number</b>; 10,000 re-sampled futures show <b>the spread</b> behind it.</li>
+            <li><b>Commit externally to the 85% number</b>, not to the average or the 50% line.</li>
+            <li>The <b>gold bars are the tail</b>: the bad-weather futures the average hides.</li>
+          </ul>
+        </aside>
       </article>
 
       <!-- ================= MISSIONS ================= -->
@@ -519,15 +735,20 @@
         <div class="mission-foot"><span class="miles-tag">+700 mi</span><button class="complete-btn" type="button">Mark mission complete</button></div>
       </article>
 
+      <section class="recap" id="recap" data-recap>
+        <h2>Recap</h2>
+        <p class="muted">Every lesson's key takeaways in one place. Read them before the checkride.</p>
+      </section>
+
       <!-- ================= CHECKRIDE ================= -->
       <article class="lesson" id="checkride" style="margin-top:40px">
         <h2><span class="lesson-code">✓</span> Black box checkride</h2>
         <p>Ten questions, all grounded in what we measured. 80% to pass.</p>
         <div class="quiz" data-id="vl" data-pass="80" data-miles="900">
           <div class="q"><p class="prompt">1. You click <i>Start sprint</i> at 09:00:40, then 10 seconds later drag in one more 5-point story. Is it in the commitment?</p><div class="opts">
-            <button class="opt" type="button">Yes, it was added within the same minute</button>
-            <button class="opt" data-right type="button">No, it's after the stored start timestamp, so it's marked * and excluded</button>
-            <button class="opt" type="button">Only if it reaches Done</button></div>
+            <button class="opt" type="button">Yes, because it was added in the same minute as the click</button>
+            <button class="opt" data-right type="button">No, it's after the stored start, so it's marked * and excluded</button>
+            <button class="opt" type="button">Only if it reaches the done column before completion</button></div>
             <div class="why">The start is stored at minute precision (09:00:00). Anything added after that timestamp counts as added after start.</div></div>
           <div class="q"><p class="prompt">2. A committed 3-point story is re-estimated to 8 mid-sprint and finished. What does it add to <b>Completed</b>?</p><div class="opts">
             <button class="opt" type="button">3</button><button class="opt" data-right type="button">8</button><button class="opt" type="button">0, re-estimated items are excluded</button></div>
@@ -536,22 +757,22 @@
             <button class="opt" data-right type="button">0</button><button class="opt" type="button">5</button><button class="opt" type="button">2.5, partial credit</button></div>
             <div class="why">Only items in the board's done column count. Scenario E lost 10 points this way.</div></div>
           <div class="q"><p class="prompt">4. A 5-point item in the sprint at start is removed mid-sprint. What happens?</p><div class="opts">
-            <button class="opt" type="button">It disappears from both bars</button><button class="opt" data-right type="button">It stays in Commitment and appears under "Issues Removed From Sprint"</button><button class="opt" type="button">It's added to Completed</button></div>
+            <button class="opt" type="button">It disappears from both bars, as if never planned</button><button class="opt" data-right type="button">It stays in Commitment and is listed under Issues Removed From Sprint</button><button class="opt" type="button">It's subtracted from Commitment and listed as removed</button></div>
             <div class="why">Commitment is a snapshot at the start. The removal shows in the sprint report.</div></div>
           <div class="q"><p class="prompt">5. A story with no estimate has three Done sub-tasks worth 2 + 3 + 3. What do they add to velocity?</p><div class="opts">
             <button class="opt" type="button">8</button><button class="opt" type="button">8, but only to Commitment</button><button class="opt" data-right type="button">0</button></div>
             <div class="why">Sub-task estimates aren't included in the velocity chart. The story shows "-".</div></div>
           <div class="q"><p class="prompt">6. A sprint is started with a start date two days in the past, after all items were loaded today. Commitment will be…</p><div class="opts">
-            <button class="opt" data-right type="button">0, every item looks added after start</button><button class="opt" type="button">Unchanged</button><button class="opt" type="button">Doubled</button></div>
+            <button class="opt" data-right type="button">0, every item looks added after start</button><button class="opt" type="button">Unchanged, since the items are the same</button><button class="opt" type="button">Doubled, because two extra days are counted</button></div>
             <div class="why">Scenario F: 0 / 20. The same mechanism caused FLY's 5 / 31 and 0 / 29.</div></div>
           <div class="q"><p class="prompt">7. Sprint D left 18 points unfinished, and they were committed again in sprint E. Summing commitment across D and E to describe "planned work" will…</p><div class="opts">
-            <button class="opt" type="button">Be accurate</button><button class="opt" data-right type="button">Double-count the carried 18 points</button><button class="opt" type="button">Undercount by 18 points</button></div>
+            <button class="opt" type="button">Be accurate, since each sprint is counted once</button><button class="opt" data-right type="button">Double-count the carried 18 points</button><button class="opt" type="button">Undercount by 18 points</button></div>
             <div class="why">57 committed points across D and E, but only 39 distinct points of work.</div></div>
           <div class="q"><p class="prompt">8. Two boards show the same space. One maps Ready for Release into its done column, the other doesn't. Their velocity charts will…</p><div class="opts">
-            <button class="opt" type="button">Be identical, velocity is per space</button><button class="opt" data-right type="button">Differ, velocity is board-specific (estimation statistic and column mapping)</button><button class="opt" type="button">Differ only in commitment</button></div>
-            <div class="why">The board defines what "done" means for its reports.</div></div>
+            <button class="opt" type="button">Be identical, because velocity is calculated per space</button><button class="opt" data-right type="button">Differ, because velocity is board-specific</button><button class="opt" type="button">Differ only in commitment, never in completed</button></div>
+            <div class="why">Velocity is board-specific: the estimation statistic and column mapping define what "done" means for its reports.</div></div>
           <div class="q"><p class="prompt">9. Past completed values are 21, 31, 29, 8, 16, 20, and 60 points remain. Which forecast is most honest?</p><div class="opts">
-            <button class="opt" type="button">"2.88 sprints"</button><button class="opt" type="button">"3 sprints, guaranteed"</button><button class="opt" data-right type="button">A range with confidence, e.g. "likely 3, 85% within 4"</button></div>
+            <button class="opt" type="button">"2.88 sprints", the precise average</button><button class="opt" type="button">"3 sprints", the average rounded up</button><button class="opt" data-right type="button">"Likely 3, 85% confident within 4"</button></div>
             <div class="why">Averages hide variance. A Monte Carlo forecast gives confidence levels. Run the Release Forecaster to see this team's tail.</div></div>
           <div class="q"><p class="prompt">10. Which use of velocity is legitimate?</p><div class="opts">
             <button class="opt" type="button">Ranking teams by points per sprint</button><button class="opt" type="button">Individual performance reviews</button><button class="opt" data-right type="button">Forecasting the same team's future capacity</button></div>
@@ -566,7 +787,7 @@
 
 </main>
 <div id="site-footer"></div>
-<script src="assets/js/site.js?v=2"></script>
+<script src="assets/js/site.js?v=3"></script>
 <script>
 (function () {
   "use strict";

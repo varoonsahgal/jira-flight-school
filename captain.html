@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=2">
+<link rel="stylesheet" href="assets/css/site.css?v=3">
 <link rel="icon" href="assets/img/favicon.svg">
 <style>
   .metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 16px 0 22px; }
@@ -88,6 +88,7 @@
         <li><a href="#cp-m6">CP-M6 Git demo script</a></li>
         <li><a href="#cp-m7">CP-M7 Portfolio roll-up</a></li>
         <li><a href="#capstone-pointer">Capstone: IROPS Day</a></li>
+        <li><a href="#recap">Level recap</a></li>
         <li><a href="#checkride">Captain checkride</a></li>
       </ol>
     </aside>
@@ -117,7 +118,7 @@
           <ul>
             <li>Query <em>history</em>, not just the current state, using <code>WAS</code> and <code>CHANGED</code> with their predicates.</li>
             <li>Use sprint, link and personal functions to answer planning questions in one query.</li>
-            <li>Turn JQL into four flow metrics: bounce-back rate, carry-over, aging WIP and blocked work.</li>
+            <li>Turn JQL into four flow metrics: bounce-back rate, carry-over, aging work in progress (WIP) and blocked work.</li>
             <li>Know where JQL stops and a reporting tool has to take over.</li>
           </ul>
         </div>
@@ -179,6 +180,36 @@ ORDER BY updated ASC</pre>
           <img src="assets/img/rovo-nl-jql-bounce.jpg" alt="Jira search showing a Rovo-generated JQL query for items that changed from eQE Testing to Development, returning FLY-25, FLY-21 and FLY-19" loading="lazy"></div>
           <figcaption>Rovo turned "work that failed QA and was sent back to developers" into a history query. It also quietly added <code>"In Progress"</code>, a status nobody on this team uses. Always read the JQL before you trust the count.</figcaption>
         </figure>
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li><code>WAS</code> and <code>CHANGED</code> query <b>history</b>, but only on Status, Assignee, Priority, Reporter, Resolution and Fix Version.</li>
+            <li>JQL is a <b>yes/no filter</b>: it finds items that bounced, not <b>how many times</b>. Counting events is a job for a reporting tool.</li>
+            <li>Carry-over is <code>sprint in closedSprints() AND sprint in openSprints()</code>. Aging WIP is in progress with <b>no status change for 5+ days</b>.</li>
+            <li>To track history on other fields, such as a Blocked label, <b>stamp a date with automation</b> or use eazyBI.</li>
+            <li><b>Read AI-generated JQL</b> before you trust its count. Rovo added a status this team never uses.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="cp-1">
+          <div class="q"><p class="prompt">Which items does <code>sprint in closedSprints() AND sprint in openSprints()</code> return?</p><div class="opts">
+            <button class="opt" type="button" data-right>Items from a closed sprint that are now in the active sprint.</button>
+            <button class="opt" type="button" data-hint="AND means both conditions must be true, not either one.">Every item that has been in any sprint, whether open or closed.</button>
+            <button class="opt" type="button" data-hint="Finished work doesn't move into the active sprint. This query finds unfinished work.">Items completed in the last closed sprint, before the active one began.</button>
+            <button class="opt" type="button" data-hint="That's what futureSprints() is for.">Items planned for the next sprint that haven't started yet.</button>
+          </div><div class="why">An item matches only if it belongs to a closed sprint <em>and</em> the open one: work that didn't finish and was carried over. In the sandbox that's FLY-20.</div></div>
+          <div class="q"><p class="prompt">You ask Rovo for “work that failed QA and went back to developers”. Its JQL also mentions <code>"In Progress"</code>. What do you do?</p><div class="opts">
+            <button class="opt" type="button" data-right>Remove that status, then run the query and check the results.</button>
+            <button class="opt" type="button" data-hint="A query that runs can still count the wrong things.">Run it as is. If Jira accepts the query, the count is right.</button>
+            <button class="opt" type="button" data-hint="The history query is the right tool. It just needs fixing.">Drop JQL and count bounce-backs by reading the comments instead.</button>
+            <button class="opt" type="button" data-hint="An unchecked query on a dashboard spreads the error to every reader.">Save it to the team dashboard so everyone can see the count.</button>
+          </div><div class="why">Rovo's query looked right but added a status nobody on this team uses. Read generated JQL, fix it, and only then trust the count.</div></div>
+          <div class="q"><p class="prompt">Your PO wants to know how long items stay labeled <code>Blocked</code>. Which approach actually works?</p><div class="opts">
+            <button class="opt" type="button" data-right>Automation that stamps a date when the label is added.</button>
+            <button class="opt" type="button" data-hint="Label history isn't searchable. WAS only works on a few system fields.">A filter using <code>labels WAS Blocked</code> with a <code>DURING</code> clause.</button>
+            <button class="opt" type="button" data-hint="CHANGED has the same limit: it can't read label history.">A filter using <code>labels CHANGED TO Blocked BEFORE -2d</code>.</button>
+            <button class="opt" type="button" data-hint="Any edit changes “updated”, so it can't tell you when blocking started.">The blocked filter, sorted by <code>updated</code>, read date by date.</button>
+          </div><div class="why">History operators only work on Status, Assignee, Priority, Reporter, Resolution and Fix Version. For anything else, stamp a date with automation (CP-5) or use eazyBI.</div></div>
+        </div>
       </article>
 
       <!-- ================= CP-2 ================= -->
@@ -327,6 +358,35 @@ AND statusCategory != Done AND issuetype != Epic</pre>
           <img src="assets/img/timeline.jpg" alt="Jira timeline for project FLY showing six epics across quarters with releases Mobile 5.2, Mobile 5.3, Gate Ops 1.0 and Bag Tracker Beta" loading="lazy"></div>
           <figcaption>The single-space Timeline works on any tier. Plans adds what a program needs on top: several sources, teams, capacity, scenarios, dependencies and the Initiative level.</figcaption>
         </figure>
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li>Work only in <b>your own scenario</b>, review <b>Unsaved changes</b>, then Discard. <b>Never press Save</b> in the shared plan: it writes to real FLY items.</li>
+            <li>A red capacity bar means the sprint holds <b>more points than the team can deliver</b>. Move, split or cut work; it won't shrink.</li>
+            <li>Red dependency links with <b>negative lag</b> are scheduled in the wrong order. One move can fix a red link and an overload together.</li>
+            <li><code>parent = KEY</code> goes <b>one level down</b>. <code>portfolioChildIssuesOf("KEY")</code> walks the <b>whole tree</b> below an Initiative.</li>
+            <li>JQL matches the Team field by <b>id, not name</b>: <code>Team = "Jetstream"</code> runs but quietly returns nothing.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="cp-2">
+          <div class="q"><p class="prompt">You moved FLY-31 in your <code>S{SEAT} storm</code> scenario and the plan shows <b>Unsaved changes 1</b>. A classmate says “just press Save so it sticks”. Why not?</p><div class="opts">
+            <button class="opt" type="button" data-right>Save writes the draft to the real FLY items and sprints for all 20 pilots.</button>
+            <button class="opt" type="button" data-hint="Notifications are a side issue. The problem is what Save writes to Jira.">Save is fine once you untick Send update notifications, so nobody gets emailed.</button>
+            <button class="opt" type="button" data-hint="Scenarios hold drafts. Save is the step that writes them to real work items.">Save only updates your own scenario, so it's harmless but not needed.</button>
+          </div><div class="why">Plan changes stay drafts until someone saves them. Saving would move FLY sprints and rewrite the reference data every verified answer depends on, so review Unsaved changes and Discard.</div></div>
+          <div class="q"><p class="prompt">In your storm scenario, JET-2026.q4.4 reads <b>23 / 17 points, 135%</b>, in red. What do you recommend?</p><div class="opts">
+            <button class="opt" type="button" data-right>Move FLY-31 (8) out: it clears the overload and its red link.</button>
+            <button class="opt" type="button" data-hint="The work doesn't shrink. Lower estimates only hide the overload.">Re-estimate the sprint's stories down until the total fits 17 points.</button>
+            <button class="opt" type="button" data-hint="FLY-34 is on Mobile 5.3 (15 Dec), and the next sprint starts after 10 Dec.">Move FLY-34 (5) out, since the seat map work can wait a sprint.</button>
+            <button class="opt" type="button" data-hint="23 − 5 = 18, so the sprint is still over 17.">Move FLY-32 (5), the other Bag Tracker story, to the next sprint.</button>
+          </div><div class="why">Red means the sprint holds more points than the reduced team can deliver. Moving FLY-31 drops it to 15/17 and lets FLY-31 start after its blocker, FLY-33, finishes.</div></div>
+          <div class="q"><p class="prompt">You need every epic, story and sub-task under Initiative DTP-2 in one query. Which JQL do you write?</p><div class="opts">
+            <button class="opt" type="button" data-right><code>issue in portfolioChildIssuesOf("DTP-2")</code></button>
+            <button class="opt" type="button" data-hint="parent goes down one level only: you'd get the epic and nothing below it."><code>parent = DTP-2</code></button>
+            <button class="opt" type="button" data-hint="That function comes from ScriptRunner or Data Center, not Jira Cloud Premium."><code>issueFunction in childIssuesOf("DTP-2")</code></button>
+            <button class="opt" type="button" data-hint="DTP-2's children live in FLY, not in the DTP space."><code>project = DTP AND parent = DTP-2</code></button>
+          </div><div class="why">portfolioChildIssuesOf() walks the whole hierarchy below the Initiative: 7 items here, FLY-3 and everything under it. The Initiative itself isn't included.</div></div>
+        </div>
       </article>
 
       <!-- ================= CP-3 ================= -->
@@ -379,6 +439,28 @@ END</pre>
           <strong>From the flight deck</strong>
           <p>Measure names and the transition member format vary by eazyBI version and import settings. Treat the MDX as a pattern: find the real member names in the dimension picker, then adapt. Format the result as a percentage.</p>
         </div>
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li>Read every report as <b>measures × dimensions × filters</b>: the numbers, the slices on rows and columns, and the page filters.</li>
+            <li>Turn on <b>change history</b> at import. Without it there are no transitions, no time in status and no bounce-backs.</li>
+            <li>eazyBI counts <b>every bounce</b>, including FLY-25's two, which JQL can't. Decide whether you're counting <b>events or items</b>.</li>
+            <li>Agree <b>what “done” means</b> (Done only, or Ready for Release too?) and write it in the report description.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="cp-3">
+          <div class="q"><p class="prompt">A report has Sprint on rows, a bounce-back rate in the columns, and a page filter Project = FLY. Which part is the <b>measure</b>?</p><div class="opts">
+            <button class="opt" type="button" data-right>The bounce-back rate</button>
+            <button class="opt" type="button" data-hint="Sprint slices the data into groups. That makes it a dimension.">Sprint, on the rows</button>
+            <button class="opt" type="button" data-hint="Pages filter which data the report uses. They don't hold the numbers.">The page filter Project = FLY</button>
+          </div><div class="why">Measures are the numbers (counts, sums, rates). Dimensions such as Sprint are the slices, and pages filter the data. Name each part and you know what to change when a report looks wrong.</div></div>
+          <div class="q"><p class="prompt">Your velocity report and the PO's numbers disagree. It turns out one of you counts Ready for Release as done. What would have prevented this?</p><div class="opts">
+            <button class="opt" type="button" data-right>Defining “done” up front, in the report description.</button>
+            <button class="opt" type="button" data-hint="Two definitions in one report make the numbers impossible to compare.">Showing Done for the PO and Ready for Release for everyone else.</button>
+            <button class="opt" type="button" data-hint="Built-in charts can mislead too. The gap is the definition, not the tool.">Using the built-in Velocity chart, because it always matches Jira.</button>
+            <button class="opt" type="button" data-hint="Dropping data hides the question instead of answering it.">Leaving the Ready for Release status out of the import entirely.</button>
+          </div><div class="why">A report is only as clear as its definitions. Write “done” into the report description so nobody has to guess.</div></div>
+        </div>
       </article>
 
       <!-- ================= CP-4 ================= -->
@@ -421,6 +503,30 @@ AND priority in (Highest, High)</pre>
         <div class="callout standard">
           <strong>Where this fits the template</strong>
           <p>The exit criteria for <b>Ready for Release</b> say testing is complete, the PO has approved, and every acceptance criterion is met. Zephyr provides the evidence for "testing complete": 100% of linked tests executed in the release cycle, zero failed without a linked defect, and zero open Highest or High bugs.</p>
+        </div>
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li>Trace every requirement <b>story → test case → execution → bug</b>, and be able to follow the chain in both directions.</li>
+            <li>Log the defect <b>from the failed execution</b>, so the Bug links to the test and the story automatically.</li>
+            <li>Before each release, look for stories with <b>no test</b>, tests with <b>no execution</b>, failures with <b>no Bug</b>, and open High or Highest bugs.</li>
+            <li>Zephyr is the evidence for <b>“testing complete”</b>: 100% executed, no failure without a linked Bug, no open Highest or High bugs.</li>
+            <li>Confirm <b>which Zephyr edition</b> you license first. The two editions model tests differently.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="cp-4">
+          <div class="q"><p class="prompt">Mobile 5.3: every story has a linked test and all tests were executed. Two executions failed, and only one has a linked Bug. Is “testing complete” met?</p><div class="opts">
+            <button class="opt" type="button" data-right>No. One failure has no linked Bug, so the gate isn't met.</button>
+            <button class="opt" type="button" data-hint="The gate counts failures without a linked Bug, not every failure.">No. Any failed execution blocks the release, linked or not.</button>
+            <button class="opt" type="button" data-hint="Execution is one condition. Every failure also needs a linked defect.">Yes. 100% of linked tests were executed in the cycle.</button>
+            <button class="opt" type="button" data-hint="PO approval is a separate exit criterion. It doesn't replace test evidence.">Yes, as long as the PO approves the release.</button>
+          </div><div class="why">The gate needs 100% executed, zero failures without a linked Bug, and zero open Highest or High bugs. The unlinked failure breaks the second condition.</div></div>
+          <div class="q"><p class="prompt">Which pre-release question catches a Mobile 5.3 story that nobody wrote a test for?</p><div class="opts">
+            <button class="opt" type="button" data-right>Which stories in Mobile 5.3 have no linked test case?</button>
+            <button class="opt" type="button" data-hint="That finds tests nobody ran, not stories with no test at all.">Which linked test cases have no execution in this cycle?</button>
+            <button class="opt" type="button" data-hint="That only looks at tests that exist and failed.">Which failed executions have no linked Bug yet?</button>
+            <button class="opt" type="button" data-hint="Bugs show where testing found problems, not where it never happened.">Are any linked Bugs still open at High or Highest?</button>
+          </div><div class="why">Coverage starts at the requirement. A story with no linked test never shows up in executions or bugs, so you have to ask about it directly.</div></div>
         </div>
       </article>
 
@@ -494,6 +600,35 @@ AND priority in (Highest, High)</pre>
           <strong>Governance</strong>
           <p>Admins can separate <em>using</em> AI from <em>building</em> agents. Only a small group builds agents today, with a submission process planned. Automations and agents built in Rovo Studio <b>inherit the builder's permissions</b>, and Studio-built agents consume Rovo credits per use. Name an owner for every agent, document its purpose and scope, and review its audit trail regularly.</p>
         </div>
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li>Every rule is <b>Trigger → Condition → Action</b>. Smart values such as <code>{{issue.key}}</code> put live data into the action.</li>
+            <li>Test in the sandbox, <b>read the audit log</b> after every run, and leave <b>“allow other rules to trigger this rule”</b> off to avoid loops.</li>
+            <li>The live DoR guard <b>informs, it doesn't block</b>: an unestimated Story, Task or Bug moved to Ready gets a comment.</li>
+            <li>Let agents <b>draft and check</b>. Keep a human on closing work, estimates, sprint scope, fix versions and anything customer-facing.</li>
+            <li>Studio-built agents and automations <b>inherit the builder's permissions</b>. Name an owner and review the audit trail.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="cp-5">
+          <div class="q"><p class="prompt">Someone moves an unestimated <b>Spike</b> to Ready in a practice space. What does the live DoR guard do?</p><div class="opts">
+            <button class="opt" type="button" data-right>Nothing. Its JQL condition only matches Story, Task and Bug.</button>
+            <button class="opt" type="button" data-hint="Check the rule's JQL condition: which work types does it list?">Adds the Definition of Ready comment, as it does for any item.</button>
+            <button class="opt" type="button" data-hint="This rule never blocks a move. At most it adds a comment.">Blocks the move until someone adds Story Points to the Spike.</button>
+          </div><div class="why">The condition is <code>issuetype in (Story, Task, Bug) AND "Story Points" is EMPTY</code>. A Spike fails the first part, so the rule stops before its comment action.</div></div>
+          <div class="q"><p class="prompt">Why does the Aging alert rule use a daily <b>scheduled</b> trigger instead of “field value changed”?</p><div class="opts">
+            <button class="opt" type="button" data-right>Nothing changes on aging work, so no edit would ever fire the rule.</button>
+            <button class="opt" type="button" data-hint="Timing is a bonus. Think about what event an untouched item produces.">So the comments always land before the team's morning standup.</button>
+            <button class="opt" type="button" data-hint="Conditions work with any trigger. The problem is the trigger itself.">Because a field-change trigger can't be combined with a JQL condition.</button>
+            <button class="opt" type="button" data-hint="Loops come from rules triggering rules, whatever the trigger type.">Because a scheduled rule can never start a loop with other rules.</button>
+          </div><div class="why">A field-change trigger needs an edit, and aging items get none. A scheduled trigger runs its JQL every day and finds them anyway.</div></div>
+          <div class="q"><p class="prompt">A PO wants a Rovo agent to move stories to Done once their acceptance criteria look met. What's your advice?</p><div class="opts">
+            <button class="opt" type="button" data-right>Let it check the criteria and comment; a person moves it to Done.</button>
+            <button class="opt" type="button" data-hint="Logging records the action. It doesn't stop a wrong Done feeding velocity.">Go ahead, since every agent action in Jira is logged anyway.</button>
+            <button class="opt" type="button" data-hint="Inherited permissions are a risk to govern, not a safeguard.">Go ahead, as long as a Jira admin builds the agent in Rovo Studio.</button>
+            <button class="opt" type="button" data-hint="Experimenting on Done changes the very metric you'd compare.">Try it for one sprint, then compare velocity with the sprint before.</button>
+          </div><div class="why">Closing or transitioning work that feeds velocity stays with a human. Checking a story against its criteria is a good agent job; deciding it's done isn't.</div></div>
+        </div>
       </article>
 
       <!-- ================= CP-6 ================= -->
@@ -513,6 +648,22 @@ AND priority in (Highest, High)</pre>
 # then, inside a Claude Code session:
 /mcp</pre>
         <div class="btn-row"><a class="btn btn-blue" href="mcp.html">Open the Co-Pilot Handbook →</a></div>
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li>Through MCP, Claude calls Jira tools such as JQL search and create work item <b>as you, with your permissions</b>.</li>
+            <li>Good jobs for a co-pilot: <b>triage digests, refinement prep and release notes</b>. Bulk changes are the risky ones.</li>
+            <li>AI-created or AI-transitioned work flows straight into <b>velocity, say/do ratio and cycle time</b>.</li>
+            <li>Every AI session follows the <b>Co-Pilot Protocol</b>: READ → PLAN → CONFIRM → WRITE → VERIFY → LOG.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="cp-6">
+          <div class="q"><p class="prompt">A Scrum Master wants Claude to close 30 stale stories through MCP just before sprint review. What's the real risk?</p><div class="opts">
+            <button class="opt" type="button" data-right>The closures land in velocity, say/do ratio and cycle time.</button>
+            <button class="opt" type="button" data-hint="Claude acts with your permissions. If you can close items, so can it.">None. Through MCP, Claude can read Jira but can't change anything.</button>
+            <button class="opt" type="button" data-hint="MCP calls run as you, not as a separate account.">The closures come from an anonymous AI account nobody can trace.</button>
+          </div><div class="why">MCP writes are real changes made as you. Bulk closing right before review changes the numbers the team is judged on, so it needs the full protocol.</div></div>
+        </div>
       </article>
 
       <!-- ================= CP-7 ================= -->
@@ -552,6 +703,28 @@ AND priority in (Highest, High)</pre>
         <pre data-jql data-label="Done but no commits linked (process smell)">project = FLY AND statusCategory = Done AND issuetype in (Story, Bug)
 AND development[commits].all = 0 AND resolved >= -30d</pre>
         <p class="muted">These development fields return nothing until a repo is connected to the site.</p>
+        <aside class="takeaways" aria-label="Key takeaways">
+          <h3>Key takeaways</h3>
+          <ul>
+            <li>Put the <b>work item key</b> in every branch, commit and PR title. The Development panel then links them on its own.</li>
+            <li>Smart commits need an admin to <b>enable them</b> and a committer email that <b>matches a Jira user</b>.</li>
+            <li>A transition command matches a <b>transition name</b>, with hyphens for spaces. If it isn't allowed from the current status, nothing happens.</li>
+            <li>Smart-commit transitions move work <b>as you</b> and feed cycle time. <b>Never use them to skip</b> eQE or PO Review.</li>
+            <li><code>development[…]</code> JQL fields return <b>nothing until a repo is connected</b>.</li>
+          </ul>
+        </aside>
+        <div class="quick-check" data-id="cp-7">
+          <div class="q"><p class="prompt">FLY-21's Development panel shows a developer's pull request but not their branch. What's the most likely cause?</p><div class="opts">
+            <button class="opt" type="button" data-right>The branch name doesn't include the key FLY-21.</button>
+            <button class="opt" type="button" data-hint="Smart commits run commands. Linking only needs the key in the name.">Smart commits aren't enabled for the integration.</button>
+            <button class="opt" type="button" data-hint="That stops smart-commit commands, not key-based linking.">The developer's email doesn't match a Jira user.</button>
+          </div><div class="why">Branches, commits and PRs link by the key in their name, message or title. The PR title had the key; the branch name didn't.</div></div>
+          <div class="q"><p class="prompt">A developer wants to end commits with <code>#done</code> so stories skip PO Review and close faster. What's your call?</p><div class="opts">
+            <button class="opt" type="button" data-right>No. It moves work as them, feeds cycle time and skips PO Review.</button>
+            <button class="opt" type="button" data-hint="Allowed isn't the same as right. Skipping PO Review distorts flow.">Fine, as long as Done is a valid transition from the current status.</button>
+            <button class="opt" type="button" data-hint="They move work as the committer, and that shows in history and cycle time.">Fine, because smart-commit moves don't show up in cycle time.</button>
+          </div><div class="why">Smart-commit transitions are real moves made as the committer, recorded in history and cycle time. Use them for honest steps, never to skip eQE or PO Review.</div></div>
+        </div>
       </article>
 
       <hr>
@@ -739,6 +912,11 @@ AND statusCategory != Done AND issuetype != Epic</pre>
         <a class="btn btn-primary" href="missions.html#capstone">Start the capstone →</a>
       </div>
 
+      <section class="recap" id="recap" data-recap>
+        <h2>Level recap</h2>
+        <p class="muted">Every lesson's key takeaways in one place. Read them before the checkride.</p>
+      </section>
+
       <!-- ================= Checkride ================= -->
       <h2 id="checkride">Captain checkride</h2>
       <p>Ten questions. Pass with 80% to earn your fourth stripe.</p>
@@ -750,27 +928,27 @@ AND statusCategory != Done AND issuetype != Epic</pre>
         </div><div class="why">CHANGED FROM … TO … reads the transition history. The first option only finds items currently in Development. The third fails: label history isn't searchable.</div></div>
 
         <div class="q"><p class="prompt">2. Why can't JQL tell you that FLY-25 bounced twice?</p><div class="opts">
-          <button class="opt" type="button">The history was deleted.</button>
-          <button class="opt" data-right type="button">JQL filters items (yes/no). It doesn't count events. Use a reporting tool such as eazyBI for counts.</button>
-          <button class="opt" type="button">Bugs don't record history.</button>
+          <button class="opt" type="button">Jira keeps only the most recent change to each field.</button>
+          <button class="opt" data-right type="button">JQL filters items in or out; it can't count events.</button>
+          <button class="opt" type="button">Jira doesn't record status history for the Bug work type.</button>
         </div><div class="why">JQL returns a set of work items. Counting transitions needs imported change history in a reporting tool.</div></div>
 
         <div class="q"><p class="prompt">3. Which fields support the WAS and CHANGED operators?</p><div class="opts">
           <button class="opt" type="button">Every field, including labels and story points</button>
           <button class="opt" data-right type="button">Status, Assignee, Priority, Reporter, Resolution, Fix Version</button>
-          <button class="opt" type="button">Only Status</button>
+          <button class="opt" type="button">Status, Assignee, Priority, Labels, Story Points, Sprint</button>
         </div><div class="why">History search works on a fixed set of system fields. For anything else, stamp dates with automation or use eazyBI.</div></div>
 
         <div class="q"><p class="prompt">4. In Plans, what does a scenario let you do?</p><div class="opts">
-          <button class="opt" data-right type="button">Try changes (capacity, dates, scope) without changing real work items until you save.</button>
-          <button class="opt" type="button">Automatically move all overdue items into the next sprint.</button>
-          <button class="opt" type="button">Create a copy of the Jira project.</button>
+          <button class="opt" data-right type="button">Try capacity, date and scope changes without touching real work items.</button>
+          <button class="opt" type="button">Move overdue items into the next sprint and notify their assignees.</button>
+          <button class="opt" type="button">Copy the FLY work items into a private space only you can see.</button>
         </div><div class="why">Changes in a plan stay in the plan until you review and save them to Jira. Scenarios let you compare options side by side.</div></div>
 
         <div class="q"><p class="prompt">5. The Golden Template asks for 2–3 sprints of Ready work. With capacity of 30 points per sprint, what's the minimum Ready runway?</p><div class="opts">
           <button class="opt" type="button">30 points</button>
           <button class="opt" data-right type="button">60 points</button>
-          <button class="opt" type="button">There is no relationship.</button>
+          <button class="opt" type="button">90 points</button>
         </div><div class="why">2 sprints × 30 points = 60 points of Ready work at minimum, and 90 at the top of the range.</div></div>
 
         <div class="q"><p class="prompt">6. Which eazyBI import setting is required for bounce-back and time-in-status reports?</p><div class="opts">
@@ -780,28 +958,29 @@ AND statusCategory != Done AND issuetype != Epic</pre>
         </div><div class="why">Transitions and time-in-status come from change history. Without it, you only see current values.</div></div>
 
         <div class="q"><p class="prompt">7. An eQE tester finds a failure while executing a Zephyr test. What's the best way to log the bug?</p><div class="opts">
-          <button class="opt" type="button">Create a Task with label "defect"</button>
-          <button class="opt" data-right type="button">Create the Bug from the failed execution, so it's linked to the test and the story</button>
-          <button class="opt" type="button">Add a comment on the story and move on</button>
-        </div><div class="why">Logging from the execution keeps traceability intact. The standards also say to standardize on the Bug type, not a "defect" label. See FLY-44 for the anti-pattern.</div></div>
+          <button class="opt" type="button">Create a Task labeled "defect" and link it to the story by hand</button>
+          <button class="opt" data-right type="button">Create the Bug straight from the failed Zephyr execution</button>
+          <button class="opt" type="button">Comment the failure on the story and move it back to Development</button>
+        </div><div class="why">Logging from the execution links the Bug to the test and the story automatically, so traceability stays intact. The standards also say to standardize on the Bug type, not a "defect" label. See FLY-44 for the anti-pattern.</div></div>
 
         <div class="q"><p class="prompt">8. Your scheduled automation rule edits a field, and another rule triggers on that field. What's the risk?</p><div class="opts">
-          <button class="opt" data-right type="button">A loop that burns through executions and spams the audit log</button>
-          <button class="opt" type="button">None. Rules can never trigger each other.</button>
-          <button class="opt" type="button">The project gets archived.</button>
+          <button class="opt" data-right type="button">A loop that burns through executions and floods the audit log</button>
+          <button class="opt" type="button">None. Scheduled rules always run in isolation from other rules.</button>
+          <button class="opt" type="button">The second rule is skipped, because two rules can't edit one field.</button>
         </div><div class="why">Rules can trigger other rules if you allow it. Keep that option off unless you need it, and check the audit log after every test.</div></div>
 
         <div class="q"><p class="prompt">9. What's true about automations built in Rovo Studio?</p><div class="opts">
-          <button class="opt" type="button">They run with admin permissions.</button>
-          <button class="opt" data-right type="button">They inherit the permissions of the person who built them.</button>
-          <button class="opt" type="button">They can't be audited.</button>
+          <button class="opt" type="button">They run with admin permissions, whoever built them.</button>
+          <button class="opt" data-right type="button">They run with the permissions of the person who built them.</button>
+          <button class="opt" type="button">They run with the permissions of whoever triggers them.</button>
         </div><div class="why">Studio-built automations inherit the builder's permissions. Another reason to name an owner for each one and review it.</div></div>
 
-        <div class="q"><p class="prompt">10. A smart commit <code>FLY-21 #ready-for-eqe</code> doesn't move the item. What's the most likely cause?</p><div class="opts">
-          <button class="opt" type="button">Smart commits only work on Bugs.</button>
-          <button class="opt" data-right type="button">Smart commits are disabled, the committer email doesn't match a Jira user, or the transition isn't valid from the current status.</button>
-          <button class="opt" type="button">The branch name had no key.</button>
-        </div><div class="why">Smart commits need to be enabled, a matching user, and a valid transition name for the current status. Branch names help linking, but they don't drive commands.</div></div>
+        <div class="q"><p class="prompt">10. A smart commit <code>FLY-21 #comment Cache fix #ready-for-eqe</code> adds the comment but doesn't move FLY-21. What's the most likely cause?</p><div class="opts">
+          <button class="opt" type="button">Smart commits aren't enabled for this Git integration.</button>
+          <button class="opt" type="button">The committer's email doesn't match any Jira user.</button>
+          <button class="opt" data-right type="button">The transition isn't allowed from FLY-21's current status.</button>
+          <button class="opt" type="button">The branch name didn't include the work item key FLY-21.</button>
+        </div><div class="why">The comment worked, so smart commits are enabled and the email matches a Jira user. A transition command does nothing if the name isn't allowed from the current status. Branch names help linking, but they don't drive commands.</div></div>
 
         <div class="quiz-score"><div><b>0 / 10</b> <span class="msg"></span></div><button class="btn btn-sm btn-primary retry" type="button">Retake</button></div>
       </div>
@@ -811,7 +990,7 @@ AND statusCategory != Done AND issuetype != Epic</pre>
 
 </main>
 <div id="site-footer"></div>
-<script src="assets/js/site.js?v=2"></script>
+<script src="assets/js/site.js?v=3"></script>
 <script>
   /* Jira deep links follow the sandbox site chosen in the footer */
   document.querySelectorAll("a[data-jira-path]").forEach(function (a) {

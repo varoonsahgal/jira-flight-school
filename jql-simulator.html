@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=2">
+<link rel="stylesheet" href="assets/css/site.css?v=3">
 <link rel="icon" href="assets/img/favicon.svg">
 <style>
   /* ---------- Cockpit hero instruments ---------- */
@@ -182,6 +182,37 @@
         <p style="margin:0;font-size:.9rem;color:#dbe6f7"><code style="color:#ffb81c;background:transparent">childIssuesOf()</code>, <code style="color:#ffb81c;background:transparent">linkedIssuesOf()</code>, <code style="color:#ffb81c;background:transparent">subtasksOf()</code>, <code style="color:#ffb81c;background:transparent">issueFunction in …</code> come from ScriptRunner or Data Center Advanced Roadmaps. If a blog post uses them, they won't work in plain Cloud JQL. In Cloud, use <code style="color:#7fd1ff;background:transparent">parent = KEY</code> for one level down. With Plans (Premium), <code style="color:#7fd1ff;background:transparent">issue in portfolioChildIssuesOf("KEY")</code> walks the whole hierarchy, and <b>it now works in this sandbox</b> (Premium trial): try it on the Initiatives DTP-1 to DTP-3 in challenges S13–S15.</p>
       </div>
     </div>
+
+    <aside class="takeaways" aria-label="Key takeaways">
+      <h3>Key takeaways</h3>
+      <ul>
+        <li>Sprint and version functions return <b>lists</b>: use them with <code>IN</code>, <b>never <code>=</code></b>.</li>
+        <li><b>History operators</b> (<code>WAS</code>, <code>CHANGED</code>) work only on <b>status, assignee, priority, reporter, resolution and fixVersion</b>.</li>
+        <li><code>parent = KEY</code> goes <b>one level down</b>. <code>portfolioChildIssuesOf()</code> walks <b>the whole tree</b> (Premium).</li>
+        <li><code>childIssuesOf()</code>, <code>subtasksOf()</code> and <code>issueFunction</code> are <b>not native Cloud JQL</b>. If a blog post uses them, they won't run.</li>
+        <li><code>ORDER BY</code> always goes <b>last</b>.</li>
+      </ul>
+    </aside>
+
+    <div class="quick-check" data-id="jql-cockpit">
+      <div class="q"><p class="prompt">A release manager wants FLY work planned for any release that <b>hasn't shipped yet</b>. Which clause belongs in the query?</p><div class="opts">
+        <button class="opt" type="button" data-hint="That's the opposite set: versions that have already shipped."><code>fixVersion in releasedVersions()</code></button>
+        <button class="opt" type="button" data-right><code>fixVersion in unreleasedVersions()</code></button>
+        <button class="opt" type="button" data-hint="That finds work with no release at all, not work in an unshipped one."><code>fixVersion is EMPTY</code></button>
+        <button class="opt" type="button" data-hint="That's history for one named release, not every release still to ship."><code>fixVersion WAS "Mobile 5.3"</code></button>
+      </div><div class="why"><code>unreleasedVersions()</code> returns the list of versions not yet released. Because it returns a list, it goes with <code>IN</code>.</div></div>
+      <div class="q"><p class="prompt">Which of these requests can you answer with a JQL history operator (<code>WAS</code> or <code>CHANGED</code>)?</p><div class="opts">
+        <button class="opt" type="button" data-hint="Labels don't support WAS or CHANGED.">Items that once carried the label Blocked</button>
+        <button class="opt" type="button" data-right>Items whose priority was ever Highest</button>
+        <button class="opt" type="button" data-hint="Text fields such as summary aren't on the history list.">Items whose summary once contained “defect”</button>
+        <button class="opt" type="button" data-hint="Story Points isn't on the list. History works on six fields only.">Items whose Story Points were ever 13</button>
+      </div><div class="why">Priority is one of the six history fields, so <code>priority WAS Highest</code> works. Labels, summary and Story Points aren't on the list.</div></div>
+      <div class="q"><p class="prompt">Initiative DTP-2 sits above epic FLY-3, which has stories below it. What does <code>parent = DTP-2</code> return?</p><div class="opts">
+        <button class="opt" type="button" data-hint="That's what portfolioChildIssuesOf() does. parent only goes one level down.">The epic and every story beneath it, at all levels</button>
+        <button class="opt" type="button" data-hint="Neither query returns the Initiative itself, only items below it.">DTP-2 itself, plus the epic FLY-3 under it</button>
+        <button class="opt" type="button" data-right>Only the epic FLY-3, one level down</button>
+      </div><div class="why"><code>parent</code> goes one level down, so you get the epic and nothing below it. For the whole tree, use <code>issue in portfolioChildIssuesOf("DTP-2")</code> (challenge S13).</div></div>
+    </div>
   </div>
 </section>
 
@@ -203,7 +234,7 @@
   </div>
 </section>
 
-<!-- ============================== SPOT THE BUG ============================== -->
+<!-- ============================== IMPOSSIBLE OR NOT ============================== -->
 <section id="impossible">
   <div class="wrap">
     <div class="section-head">
@@ -229,6 +260,29 @@
       <div class="card"><h3>8 · “Items that used to carry the Blocked label”</h3>
         <details class="reveal"><summary>Reveal the verdict</summary><div><p><span class="chip red">Not JQL</span> Labels don't support WAS/CHANGED. If blocked history matters, record it in a field that has history (Flagged, or a status), or stamp a date field with automation (Captain CP-M5).</p></div></details></div>
     </div>
+
+    <aside class="takeaways" aria-label="Key takeaways">
+      <h3>Key takeaways</h3>
+      <ul>
+        <li>JQL can tell <b>whether</b> a change happened, but not <b>how many times</b> or <b>for how long</b>.</li>
+        <li>Native JQL <b>can't compare one field with another</b>, and has no "all children are Done" test.</li>
+        <li>When JQL can't answer, reach for <b>automation</b> (stamp or count in a field), the <b>Control Chart</b>, the <b>Sprint Report</b> or <b>eazyBI</b>.</li>
+        <li>AI assistants write <b>confident JQL for impossible requests</b>. Knowing the limits is how you catch it.</li>
+      </ul>
+    </aside>
+
+    <div class="quick-check" data-id="jql-impossible">
+      <div class="q"><p class="prompt">An AI assistant hands you JQL for "stories that sat in PO Review for more than 5 days". It runs and returns three items. What do you conclude?</p><div class="opts">
+        <button class="opt" type="button" data-hint="Plausible results aren't proof. JQL has no idea how long an item stayed in a status.">It runs and returns items, so the query must be fine.</button>
+        <button class="opt" type="button" data-right>JQL can't measure time in status; the query is wrong.</button>
+        <button class="opt" type="button" data-hint="DURING limits when a change happened. It can't measure how long a status lasted.">Adding a DURING clause would make the result exact.</button>
+      </div><div class="why">JQL knows <i>that</i> an item was in a status and roughly <i>when</i>, not for how long. Use the Control Chart, eazyBI or a time-in-status app instead.</div></div>
+      <div class="q"><p class="prompt">Quality wants a weekly list of items that bounced from eQE Testing back to Development <b>twice or more</b>. What do you set up?</p><div class="opts">
+        <button class="opt" type="button" data-hint="That query returns FLY-25 once, even though it bounced twice.">The bounce-back history query, saved as a shared filter</button>
+        <button class="opt" type="button" data-right>An automation rule that counts bounces in a field</button>
+        <button class="opt" type="button" data-hint="History operators test whether a change happened. They can't count changes.">A CHANGED clause with a count condition such as 2 or more</button>
+      </div><div class="why">JQL can't count transitions. An automation rule that increments a <i>Bounce count</i> field lets you filter with <code>"Bounce count" &gt;= 2</code>.</div></div>
+    </div>
   </div>
 </section>
 
@@ -248,11 +302,35 @@ project = FLY AND labels != Blocked</div>
       <div class="card"><h3>5 · Function with equals</h3><div class="bug-q">project = FLY AND sprint = openSprints()</div>
         <details class="reveal"><summary>Show the fix</summary><div><p>Sprint functions return a <i>list</i> of sprints, so use <code>IN</code>.</p><pre data-jql>project = FLY AND sprint in openSprints()</pre></div></details></div>
       <div class="card"><h3>6 · Copied from Teams</h3><div class="bug-q">project = FLY AND “Story Points” = EMPTY</div>
-        <details class="reveal"><summary>Show the fix</summary><div><p>Two faults: curly "smart" quotes from a chat or doc, and <code>= EMPTY</code> instead of <code>is EMPTY</code>.</p><pre data-jql>project = FLY AND "Story Points" is EMPTY</pre></div></details></div>
+        <details class="reveal"><summary>Show the fix</summary><div><p>The fault is the curly "smart" quotes that came from a chat or doc: Jira rejects them. Retype them as straight quotes. While you're there, write <code>is EMPTY</code>: <code>= EMPTY</code> also works, but <code>is EMPTY</code> is the clearer habit.</p><pre data-jql>project = FLY AND "Story Points" is EMPTY</pre></div></details></div>
       <div class="card"><h3>7 · Bonus: the escaping OR</h3><div class="bug-q">project = FLY AND type = Bug OR labels = customer-reported</div>
         <details class="reveal"><summary>Show the fix</summary><div><p>AND binds tighter than OR, so this returns FLY bugs <b>plus</b> every customer-reported item in <i>every space you can see</i>. Parenthesize.</p><pre data-jql>project = FLY AND (type = Bug OR labels = customer-reported)</pre></div></details></div>
       <div class="card"><h3>8 · Bonus: history on the wrong field</h3><div class="bug-q">project = FLY AND labels WAS Blocked</div>
         <details class="reveal"><summary>Show the fix</summary><div><p>WAS and CHANGED only work on status, assignee, priority, reporter, resolution and fix version. For labels you need the item history, an automation rule that stamps a field, or eazyBI.</p><pre data-jql>project = FLY AND labels = Blocked</pre></div></details></div>
+    </div>
+
+    <aside class="takeaways" aria-label="Key takeaways">
+      <h3>Key takeaways</h3>
+      <ul>
+        <li><b>Quote multi-word values</b> with <b>straight quotes</b>. Curly quotes pasted from chat or documents break the query.</li>
+        <li><code>=</code> takes <b>one value</b>. Lists and sprint functions need <code>IN</code>.</li>
+        <li><b>AND binds tighter than OR.</b> Without parentheses, an OR clause can escape your project filter.</li>
+        <li><code>!=</code> <b>never matches EMPTY</b>. A query can run cleanly and still be <b>quietly wrong</b>.</li>
+      </ul>
+    </aside>
+
+    <div class="quick-check" data-id="jql-spot-the-bug">
+      <div class="q"><p class="prompt">What does <code>project = FLY AND priority = Highest OR priority = High</code> return?</p><div class="opts">
+        <button class="opt" type="button" data-hint="AND binds first, so the OR side isn't limited to FLY.">Only FLY items that are Highest or High priority</button>
+        <button class="opt" type="button" data-right>FLY's Highest items, plus High items from every space</button>
+        <button class="opt" type="button" data-hint="Repeating a field is fine. The issue is how AND and OR group.">An error, because priority appears twice in one query</button>
+      </div><div class="why">Jira reads it as <code>(project = FLY AND priority = Highest) OR priority = High</code>. Write <code>project = FLY AND priority in (Highest, High)</code> instead.</div></div>
+      <div class="q"><p class="prompt">You need open FLY work that isn't shipping in Mobile 5.3, <b>including work with no release</b>. Which query is right?</p><div class="opts">
+        <button class="opt" type="button" data-hint="!= never matches EMPTY, so work with no release silently drops out."><code>project = FLY AND statusCategory != Done AND fixVersion != "Mobile 5.3"</code></button>
+        <button class="opt" type="button" data-hint="NOT IN skips empty values, just like !=."><code>project = FLY AND statusCategory != Done AND fixVersion not in ("Mobile 5.3")</code></button>
+        <button class="opt" type="button" data-right><code>project = FLY AND statusCategory != Done AND (fixVersion != "Mobile 5.3" OR fixVersion is EMPTY)</code></button>
+        <button class="opt" type="button" data-hint="The EMPTY test is grouped with status, and != still drops items with no release."><code>project = FLY AND (statusCategory != Done OR fixVersion is EMPTY) AND fixVersion != "Mobile 5.3"</code></button>
+      </div><div class="why">Only the explicit <code>OR fixVersion is EMPTY</code>, inside parentheses, brings back items with no release. Challenge S8 shows three items that vanish without it.</div></div>
     </div>
   </div>
 </section>
@@ -288,13 +366,42 @@ project = FLY AND labels != Blocked</div>
 <pre data-jql data-label="All FLY bugs">project = FLY AND type = Bug</pre>
         <p class="muted"><b>Gadget:</b> <i>Created vs Resolved Chart</i>, last 30 days, cumulative. Red area means the backlog of bugs is growing.</p></div>
     </div>
+
+    <aside class="takeaways" aria-label="Key takeaways">
+      <h3>Key takeaways</h3>
+      <ul>
+        <li>JQL <b>finds the items</b>. Gadgets and eazyBI do the <b>dividing and charting</b>.</li>
+        <li><b>Bounce-back rate</b> = items that went from eQE Testing back to Development this month ÷ items tested this month: two saved filters.</li>
+        <li>An item can sit in <b>several sprints</b>, so <code>closedSprints()</code> AND <code>openSprints()</code> finds <b>carry-over</b>: a planning signal, not a blame list.</li>
+        <li><b>Time-relative queries change as days pass.</b> Aging WIP stays empty until work has existed for a week.</li>
+        <li>Text search <b>can't reliably find missing acceptance criteria</b>. Pair the Ready hygiene filter with a human pass or Rovo.</li>
+      </ul>
+    </aside>
+
+    <div class="quick-check" data-id="jql-metrics">
+      <div class="q"><p class="prompt">Why does <code>project = FLY AND sprint in closedSprints() AND sprint in openSprints()</code> find carry-over?</p><div class="opts">
+        <button class="opt" type="button" data-hint="Each function returns a set of sprints, not one sprint.">Together, the two functions pick the most recent sprint.</button>
+        <button class="opt" type="button" data-right>An item can be in several sprints; AND needs both kinds.</button>
+        <button class="opt" type="button" data-hint="That would be OR. AND keeps only items that match both clauses.">It returns everything in either a closed or an open sprint.</button>
+      </div><div class="why">An unfinished item keeps its closed sprint and gains the active one. Requiring both leaves only work that carried over, like FLY-20.</div></div>
+      <div class="q"><p class="prompt">You want this month's eQE bounce-back <b>rate</b> on the team dashboard. What do you build?</p><div class="opts">
+        <button class="opt" type="button" data-hint="JQL returns items. It can't divide one count by another.">One JQL query that divides bounced items by tested items</button>
+        <button class="opt" type="button" data-hint="That's only the numerator. A rate also needs the tested count.">A single bounced-this-month filter in a Filter Results gadget</button>
+        <button class="opt" type="button" data-right>Two saved filters, bounced and tested, in gadgets side by side</button>
+      </div><div class="why">Numerator and denominator are separate filters. Show both and divide in your head, or hand the same filters to eazyBI for a trend line.</div></div>
+      <div class="q"><p class="prompt">On a sandbox seeded today, the "Stuck for 7+ days" aging-WIP filter returns nothing. What does that tell you?</p><div class="opts">
+        <button class="opt" type="button" data-hint="NOT before a history clause is valid JQL. The data is simply too new.">The query is broken: NOT can't come before CHANGED.</button>
+        <button class="opt" type="button" data-right>Nothing has existed long enough to be stuck yet.</button>
+        <button class="opt" type="button" data-hint="Work can be In Progress today. It just hasn't sat still for 7 days.">The team has no work in progress at the moment.</button>
+      </div><div class="why">Time-relative queries change as days pass. Run it again a week after seeding and stale work starts to appear.</div></div>
+    </div>
     <div class="btn-row"><a class="btn btn-blue" href="first-officer.html#fo-3">Back to FO-3 JQL lesson</a><a class="btn btn-blue" href="captain.html">Advanced JQL in Level 3 →</a></div>
   </div>
 </section>
 
 </main>
 <div id="site-footer"></div>
-<script src="assets/js/site.js?v=2"></script>
+<script src="assets/js/site.js?v=3"></script>
 <script>
 (function () {
   "use strict";
