@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=3">
+<link rel="stylesheet" href="assets/css/site.css?v=4">
 <link rel="icon" href="assets/img/favicon.svg">
 <style>
   /* ---------- Cockpit hero instruments ---------- */
@@ -103,6 +103,7 @@
       <span class="eyebrow">Interactive · All levels</span>
       <h1>JQL Flight Simulator</h1>
       <p class="lede">39 challenges flown against the live FLY sandbox, from taxi to the stratosphere. Write your query, run the pre-flight check, compare it with the flight plan, then open it in Jira to see real results. Every challenge you clear climbs the altimeter.</p>
+    <div class="meta-row"><a class="chip navy slides-chip" href="slides-l2.html#jql-sim">▶ Slides</a></div>
       <div class="sim-stats">
         <div><b data-sim-done>0</b>challenges flown</div>
         <div><b data-sim-total>39</b>on the board</div>
@@ -121,6 +122,11 @@
 <section class="tight band-white" id="cockpit">
   <div class="wrap">
     <div class="section-head"><span class="eyebrow">Cockpit reference</span><h2>Every switch you'll need</h2><p class="muted">Native Jira Cloud JQL only. Fields and functions from Marketplace apps (ScriptRunner, eazyBI, Zephyr) are called out separately.</p></div>
+    <p class="one-thing"><span>Remember one thing</span>Functions that return lists go with <code>IN</code>, never with <code>=</code>.</p>
+    <div class="chat-msg" data-initials="RM" style="--c:#0f766e">
+      <p class="chat-head"><b>Release manager</b><span>Mobile 5.3 go/no-go · 09:10</span></p>
+      <p>Before the Mobile 5.3 go/no-go I need three lists I can trust: what's still open, what slipped out of the release, and what's blocked. Last time a query quietly dropped every item with no release, and nobody noticed until after the meeting. Get the JQL right, and prove it against the sandbox.</p>
+    </div>
     <div class="panel">
       <div class="grid g3">
         <div class="inst"><h4>Core fields</h4><ul>
@@ -183,6 +189,24 @@
       </div>
     </div>
 
+    <figure class="picture">
+      <figcaption class="pic-title"><span>Picture to remember</span><b>parent takes one step down; the portfolio function walks the whole tree</b></figcaption>
+      <div class="pic-stack">
+        <div style="--c:#7c4dce"><b>DTP-2 · Initiative</b><span>Baggage Transparency, the starting point (never in the results)</span></div>
+        <div class="key" style="--i:1;--c:#1a5fd6"><b>FLY-3 · Epic</b><span><code>parent = DTP-2</code> stops here: 1 item</span></div>
+        <div style="--i:2;--c:#138a5e"><b>FLY-31, FLY-32, FLY-33, FLY-40, FLY-41, FLY-48</b><span>only <code>portfolioChildIssuesOf("DTP-2")</code> reaches these: 7 items in all</span></div>
+      </div>
+      <p class="pic-cap">Need everything under an Initiative? <b>Walk the tree with the portfolio function (Premium).</b></p>
+    </figure>
+
+    <div class="quick-check solo" data-id="jql-cockpit-a">
+      <div class="q"><p class="prompt">A blog post's query uses <code>issueFunction in subtasksOf("parent = FLY-2")</code>. It fails on this site. Why?</p><div class="opts">
+        <button class="opt" type="button" data-hint="Premium adds portfolioChildIssuesOf(), not ScriptRunner functions such as subtasksOf().">Your site needs a Premium plan to run it</button>
+        <button class="opt" type="button" data-right>It's a ScriptRunner function, not native</button>
+        <button class="opt" type="button" data-hint="Quoting isn't the problem. The function comes from a Marketplace app this site doesn't have.">The inner query needs single quotes instead</button>
+      </div><div class="why"><code>subtasksOf()</code>, <code>childIssuesOf()</code> and <code>issueFunction</code> come from ScriptRunner. In plain Cloud JQL, use <code>parent = KEY</code> for one level down, or <code>portfolioChildIssuesOf()</code> with Premium for the whole tree.</div></div>
+    </div>
+
     <aside class="takeaways" aria-label="Key takeaways">
       <h3>Key takeaways</h3>
       <ul>
@@ -224,11 +248,39 @@
       <h2>Four legs to the stratosphere</h2>
       <p class="lede">Each challenge gives you a request from the line, hints that unlock one at a time, a pre-flight linter, a checker that compares your query with the flight plan, and a one-click run against the sandbox.</p>
     </div>
+    <p class="one-thing"><span>Remember one thing</span>A query is proven by its results in Jira, not by how right it looks.</p>
     <div class="callout tip"><strong>How checking works</strong>
       <p><b>Pre-flight check</b> lints your JQL for the classic mistakes. <b>Check against flight plan</b> compares your clauses with the reference solution. It's loose, so equivalent queries written differently may not match. The real test is always <b>Open my JQL in Jira</b>: if your results match the expected keys, press <b>Results match: log it</b> to bank the miles. Results marked <i>verified</i> were confirmed on the sandbox. Results marked <i>expected</i> are what the seed data should return, so confirm them with Run in Jira.</p>
     </div>
+    <figure class="picture">
+      <figcaption class="pic-title"><span>Picture to remember</span><b>Lint, compare, run, then log</b></figcaption>
+      <div class="pic-flow">
+        <div class="pic-node" style="--c:#1a5fd6"><small>Pre-flight check</small><em>1</em><span>catches the classic mistakes</span></div>
+        <div class="pic-arrow" aria-hidden="true"></div>
+        <div class="pic-node dim" style="--c:#7c4dce"><small>Check against flight plan</small><em>2</em><span>a loose clause match that can miss equivalent JQL</span></div>
+        <div class="pic-arrow" aria-hidden="true"></div>
+        <div class="pic-node key" style="--c:#138a5e"><small>Open my JQL in Jira</small><em>3</em><span>the real test: compare with the expected keys</span></div>
+        <div class="pic-arrow" aria-hidden="true"></div>
+        <div class="pic-node" style="--c:#e9a400"><small>Results match: log it</small><em>4</em><span>banks the miles</span></div>
+      </div>
+      <p class="pic-cap">A clean lint and a full match prove nothing on their own. <b>The results in Jira are the verdict.</b></p>
+    </figure>
+    <div class="quick-check solo" data-id="jql-sim-a">
+      <div class="q"><p class="prompt">The flight-plan check says 67% match, but in Jira your query returns exactly the expected keys. What do you do?</p><div class="opts">
+        <button class="opt" type="button" data-hint="The checker is loose. Equivalent JQL written differently can miss, and that's fine.">Rewrite it until the checker reaches 100%</button>
+        <button class="opt" type="button" data-right>Log it: Jira's results are the real test</button>
+        <button class="opt" type="button" data-hint="Copying the plan teaches you nothing, and your query already returns the right keys.">Show the flight plan and paste it in instead</button>
+      </div><div class="why">Check against flight plan compares clauses loosely, so equivalent queries can miss. If Jira returns the expected keys, press Results match: log it.</div></div>
+    </div>
     <div class="callout warn"><strong>Personal results vary</strong>
       <p>The sandbox was seeded by one instructor account. Anything using <code>currentUser()</code> or <code>BY</code> returns different results for you. Time-relative queries (<code>-7d</code>, <code>startOfWeek()</code>) change as days pass, too.</p>
+    </div>
+    <div class="quick-check solo" data-id="jql-sim-b">
+      <div class="q"><p class="prompt">Challenge X7 (items moved to Done by <code>currentUser()</code> this week) returns many items for the instructor and none for you. Why?</p><div class="opts">
+        <button class="opt" type="button" data-hint="You can browse FLY. The query asks what you moved, and you haven't moved anything there.">Your seat has no permission to see Done items in FLY</button>
+        <button class="opt" type="button" data-hint="Nothing resets. The instructor account closed those items; you didn't.">The sandbox resets Done items every week</button>
+        <button class="opt" type="button" data-right><code>currentUser()</code> and <code>BY</code> change with who runs it</button>
+      </div><div class="why">One instructor account seeded the sandbox, so anything with <code>currentUser()</code> or <code>BY</code> returns different results for each person who runs it.</div></div>
     </div>
     <div id="sim"></div>
   </div>
@@ -242,6 +294,7 @@
       <h2>Impossible or not?</h2>
       <p class="lede">Experts know where JQL stops. For each request, decide: <b>native JQL</b>, <b>JQL with a trick</b>, or <b>not JQL at all</b> (and what to use instead). Commit to an answer before you open the card. These are exactly the requests where an AI assistant will confidently write JQL that looks right and quietly isn't.</p>
     </div>
+    <p class="one-thing"><span>Remember one thing</span>JQL can tell you that something changed, never how often or for how long.</p>
     <div class="grid g2">
       <div class="card"><h3>1 · “Items that bounced from eQE <i>twice or more</i>”</h3>
         <details class="reveal"><summary>Reveal the verdict</summary><div><p><span class="chip red">Not JQL</span> JQL can test whether a change happened, but it can't <b>count</b> how many times. <code>status CHANGED FROM "eQE Testing" TO Development</code> returns FLY-25 once, even though it bounced twice.</p><p><b>Instead:</b> add an automation rule that increments a number field <i>Bounce count</i> on that transition, then <code>"Bounce count" &gt;= 2</code>. Or count transition events in eazyBI (Level 3, CP-3).</p></div></details></div>
@@ -259,6 +312,23 @@
         <details class="reveal"><summary>Reveal the verdict</summary><div><p><span class="chip green">Native JQL</span> <code>assignee CHANGED TO EMPTY AND statusCategory != Done</code>. That's challenge S3.</p></div></details></div>
       <div class="card"><h3>8 · “Items that used to carry the Blocked label”</h3>
         <details class="reveal"><summary>Reveal the verdict</summary><div><p><span class="chip red">Not JQL</span> Labels don't support WAS/CHANGED. If blocked history matters, record it in a field that has history (Flagged, or a status), or stamp a date field with automation (Captain CP-M5).</p></div></details></div>
+    </div>
+
+    <figure class="picture">
+      <figcaption class="pic-title"><span>Picture to remember</span><b>JQL knows that it happened, not how often or how long</b></figcaption>
+      <div class="pic-vs">
+        <div class="good"><b>JQL can answer</b><ul><li>Current values: status, labels, sprint, links, fix version</li><li>Whether status, assignee, priority, reporter, resolution or fix version changed, and roughly when</li></ul></div>
+        <div class="bad"><b>JQL can't answer</b><ul><li>How many times something changed</li><li>How long an item stayed in a status</li><li>One field compared with another</li><li>"Every child is Done"</li></ul></div>
+      </div>
+      <p class="pic-cap">For the right-hand column, reach for <b>automation, the Control Chart, the Sprint Report or eazyBI.</b></p>
+    </figure>
+
+    <div class="quick-check solo" data-id="jql-impossible-a">
+      <div class="q"><p class="prompt">A product manager wants open items whose due date was pushed back this month. Can native JQL answer that?</p><div class="opts">
+        <button class="opt" type="button" data-hint="CHANGED only works on six fields, and due date isn't one of them.">Yes: <code>duedate CHANGED DURING (startOfMonth(), now())</code></button>
+        <button class="opt" type="button" data-right>No: due date isn't one of the six history fields</button>
+        <button class="opt" type="button" data-hint="That trick works for fix version, which supports WAS. Due date doesn't.">Yes, with a trick: WAS plus a current-value check</button>
+      </div><div class="why">History operators work on status, assignee, priority, reporter, resolution and fix version only. To track due-date moves, record them with an automation rule, for example by stamping a date field.</div></div>
     </div>
 
     <aside class="takeaways" aria-label="Key takeaways">
@@ -289,6 +359,7 @@
 <section class="band-white" id="spot-the-bug">
   <div class="wrap">
     <div class="section-head"><span class="eyebrow">Maintenance hangar</span><h2>Spot the bug</h2><p class="lede">Each of these queries is broken or quietly wrong. Find the fault before you open the fix. Paste any of them into a challenge box and run the pre-flight check to see the linter catch it.</p></div>
+    <p class="one-thing"><span>Remember one thing</span>A query that runs can still be wrong: test it against a case you already know.</p>
     <div class="grid g2">
       <div class="card"><h3>1 · The unquoted status</h3><div class="bug-q">project = FLY AND status = Ready for eQE</div>
         <details class="reveal"><summary>Show the fix</summary><div><p>Multi-word values need quotes, or Jira reads "for" and "eQE" as extra keywords.</p><pre data-jql>project = FLY AND status = "Ready for eQE"</pre></div></details></div>
@@ -308,6 +379,26 @@ project = FLY AND labels != Blocked</div>
       <div class="card"><h3>8 · Bonus: history on the wrong field</h3><div class="bug-q">project = FLY AND labels WAS Blocked</div>
         <details class="reveal"><summary>Show the fix</summary><div><p>WAS and CHANGED only work on status, assignee, priority, reporter, resolution and fix version. For labels you need the item history, an automation rule that stamps a field, or eazyBI.</p><pre data-jql>project = FLY AND labels = Blocked</pre></div></details></div>
     </div>
+
+    <div class="quick-check solo" data-id="jql-spot-the-bug-a">
+      <div class="q"><p class="prompt">A teammate writes <code>project = FLY AND labels = Customer-Reported</code>. The items are labeled <code>customer-reported</code>. What happens?</p><div class="opts">
+        <button class="opt" type="button" data-hint="A common belief, but label matching ignores case: labels = LAB-01 finds lab-01.">Nothing: labels are case-sensitive in JQL</button>
+        <button class="opt" type="button" data-right>It finds them; case doesn't matter</button>
+        <button class="opt" type="button" data-hint="A hyphenated label needs no quotes, and quotes don't change how case is matched.">An error, until the label is in quotes</button>
+      </div><div class="why">JQL label matching ignores case, so <code>labels = Customer-Reported</code> finds <code>customer-reported</code>. Spelling still matters: a typo finds nothing, and no error warns you.</div></div>
+    </div>
+
+    <figure class="picture">
+      <figcaption class="pic-title"><span>Picture to remember</span><b>The EMPTY trap deletes results without a warning</b></figcaption>
+      <div class="pic-flow">
+        <div class="pic-node dim" style="--c:#d6203a"><small>!= alone</small><em>2</em><span><code>fixVersion != "Mobile 5.3"</code> finds FLY-22 and FLY-23</span></div>
+        <div class="pic-op">+</div>
+        <div class="pic-node" style="--c:#e9a400"><small>Add OR is EMPTY</small><em>3</em><span>FLY-20, FLY-28, FLY-29: no release at all</span></div>
+        <div class="pic-op">=</div>
+        <div class="pic-node key" style="--c:#138a5e"><small>The honest answer</small><em>5</em><span>challenge S8, verified on the sandbox</span></div>
+      </div>
+      <p class="pic-cap">Open, non-sub-task work in the active sprint that isn't shipping in Mobile 5.3. <b>Drop the EMPTY clause and three items vanish.</b></p>
+    </figure>
 
     <aside class="takeaways" aria-label="Key takeaways">
       <h3>Key takeaways</h3>
@@ -339,6 +430,7 @@ project = FLY AND labels != Blocked</div>
 <section id="metrics">
   <div class="wrap">
     <div class="section-head"><span class="eyebrow">Instrument panel</span><h2>Metrics you can fly with JQL</h2><p class="lede">JQL alone doesn't divide or chart over time, but saved filters plus dashboard gadgets get you surprisingly far. When you need ratios and trends, hand the same filters to eazyBI in Level 3.</p></div>
+    <p class="one-thing"><span>Remember one thing</span>Let JQL find the items, and let gadgets or eazyBI do the counting and dividing.</p>
     <div class="grid g2">
       <div class="card metric"><h3>↩ Bounce-back rate from eQE</h3>
         <p>The share of work that failed quality engineering this month. Rising means stories reach eQE half-baked.</p>
@@ -366,6 +458,26 @@ project = FLY AND labels != Blocked</div>
 <pre data-jql data-label="All FLY bugs">project = FLY AND type = Bug</pre>
         <p class="muted"><b>Gadget:</b> <i>Created vs Resolved Chart</i>, last 30 days, cumulative. Red area means the backlog of bugs is growing.</p></div>
     </div>
+
+    <div class="quick-check solo" data-id="jql-metrics-a">
+      <div class="q"><p class="prompt">The Ready hygiene filter returns FLY-31 and FLY-43. FLY-42, also in Ready, has no acceptance criteria. Why isn't it listed?</p><div class="opts">
+        <button class="opt" type="button" data-hint="It is in Ready. The filter only tests Story Points and blocking links.">FLY-42 isn't actually in the Ready status</button>
+        <button class="opt" type="button" data-right>It only tests points and blockers</button>
+        <button class="opt" type="button" data-hint="The filter has no text search, and text search can't reliably prove a section is missing anyway.">Its text search for criteria skipped FLY-42</button>
+      </div><div class="why">The filter catches what fields can show: empty Story Points and blocking links. Missing acceptance criteria need a human pass or Rovo's Improve Story.</div></div>
+    </div>
+
+    <figure class="picture">
+      <figcaption class="pic-title"><span>Picture to remember</span><b>A rate is two filters, not one query</b></figcaption>
+      <div class="pic-flow">
+        <div class="pic-node" style="--c:#d6203a"><small>Filter 1 · numerator</small><em>Bounced</em><span>changed from eQE Testing to Development this month</span></div>
+        <div class="pic-op">÷</div>
+        <div class="pic-node" style="--c:#1a5fd6"><small>Filter 2 · denominator</small><em>Tested</em><span>was in eQE Testing this month</span></div>
+        <div class="pic-op">=</div>
+        <div class="pic-node key" style="--c:#138a5e"><small>Bounce-back rate</small><em>%</em><span>two gadgets side by side, or eazyBI for a trend</span></div>
+      </div>
+      <p class="pic-cap">JQL finds the items. <b>Gadgets and eazyBI do the dividing.</b></p>
+    </figure>
 
     <aside class="takeaways" aria-label="Key takeaways">
       <h3>Key takeaways</h3>
@@ -395,13 +507,14 @@ project = FLY AND labels != Blocked</div>
         <button class="opt" type="button" data-hint="Work can be In Progress today. It just hasn't sat still for 7 days.">The team has no work in progress at the moment.</button>
       </div><div class="why">Time-relative queries change as days pass. Run it again a week after seeding and stale work starts to appear.</div></div>
     </div>
+    <a class="next-up" href="captain.html"><small>Next up · Level 3 · Captain</small><b>Advanced Operations</b><span>Your queries are flight-ready. Level 3 turns them into flow metrics, Plans, automation and eazyBI reports that leaders can steer by.</span></a>
     <div class="btn-row"><a class="btn btn-blue" href="first-officer.html#fo-3">Back to FO-3 JQL lesson</a><a class="btn btn-blue" href="captain.html">Advanced JQL in Level 3 →</a></div>
   </div>
 </section>
 
 </main>
 <div id="site-footer"></div>
-<script src="assets/js/site.js?v=3"></script>
+<script src="assets/js/site.js?v=4"></script>
 <script>
 (function () {
   "use strict";
@@ -431,7 +544,7 @@ project = FLY AND labels != Blocked</div>
       hints: ["In Jira Cloud, epic children use the <code>parent</code> field.", "<code>parent = FLY-2</code>"],
       sol: ["parent = FLY-2 AND statusCategory != Done", "project = FLY AND parent = FLY-2 AND statusCategory != Done"], exp: "FLY-21, FLY-22, FLY-23, FLY-24, FLY-25, FLY-42, FLY-47", verified: true },
     { id: "t7", leg: "taxi", title: "Accessibility backlog", q: "The accessibility champion wants everything labeled accessibility, done or not.",
-      hints: ["Labels are matched exactly and are case-sensitive in display. Use <code>labels = accessibility</code>."],
+      hints: ["A label matches as a whole label, and case doesn't matter. Use <code>labels = accessibility</code>."],
       sol: ["project = FLY AND labels = accessibility"], exp: "FLY-26, FLY-34, FLY-35, FLY-43", verified: true },
 
     // ---------- CLIMB ----------

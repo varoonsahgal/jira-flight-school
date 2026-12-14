@@ -7,7 +7,7 @@
 <meta name="description" content="Every hands-on mission in Jira Flight School in one place, plus the IROPS Day capstone scenario.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=3">
+<link rel="stylesheet" href="assets/css/site.css?v=4">
 <link rel="icon" href="assets/img/favicon.svg">
 <style>
   .filters { display:flex; flex-wrap:wrap; gap:8px; margin: 0 0 18px; }
@@ -47,6 +47,7 @@
     <div class="eyebrow">Ops center</div>
     <h1>Mission Control</h1>
     <p class="lede">Every hands-on mission in one place. Filter by level, see your progress, then take on the <b>IROPS Day</b> capstone.</p>
+    <div class="meta-row"><a class="chip navy slides-chip" href="slides-l3.html#capstone">▶ Slides</a></div>
     <div class="meta-row" style="margin-top:14px"><span class="chip gold">✈ <span data-miles-total>0</span>&nbsp;miles</span><span class="chip"><span data-count-done>0</span>&nbsp;logged</span><span class="chip navy" data-miles-tier>Ground Crew</span></div>
   </div>
 </section>
@@ -54,6 +55,11 @@
 <section>
   <div class="wrap">
     <div class="section-head"><div class="eyebrow">All missions</div><h2>Mission board</h2></div>
+    <p class="one-thing"><span>Remember one thing</span>Read in FLY, write only in your own seat.</p>
+    <div class="chat-msg" data-initials="SM" style="--c:#0f766e">
+      <p class="chat-head"><b>Jetstream Scrum Master</b><span>Team channel · 08:30</span></p>
+      <p>Every mission below runs on the same FLY data our team works from. When a debrief says <code>FLY-22</code> is blocked, you can open it and see why. Twenty of you share that data, so look as much as you like, and build only in your own seat.</p>
+    </div>
     <aside class="takeaways" aria-label="How to fly any mission">
       <h3>How to fly any mission</h3>
       <ul>
@@ -64,6 +70,26 @@
         <li>Click <b>Mark mission complete</b> on the mission's page to log it and earn miles. Progress is saved in this browser.</li>
       </ul>
     </aside>
+
+    <figure class="picture">
+      <figcaption class="pic-title"><span>Picture to remember</span><b>Read in FLY, point with the key, build in your seat</b></figcaption>
+      <div class="pic-flow">
+        <div class="pic-node" style="--c:#061a40"><small>FLY · read-only</small><em>Read</em><span>search it, query it, ask Rovo about it</span></div>
+        <div class="pic-arrow" aria-hidden="true"></div>
+        <div class="pic-node" style="--c:#1a5fd6"><small>The bridge</small><em>Key</em><span>write “FLY-21” in your description instead of adding a link</span></div>
+        <div class="pic-arrow" aria-hidden="true"></div>
+        <div class="pic-node key" style="--c:#138a5e"><small>HGR · your seat</small><em>Build</em><span>prefix <code>S{SEAT} · </code>, label <code>seat-{SEAT}</code></span></div>
+      </div>
+      <p class="pic-cap">Twenty seats share one FLY. <b>A single change there changes every classmate's answers.</b></p>
+    </figure>
+
+    <div class="quick-check solo" data-id="ms-board-a">
+      <div class="q"><p class="prompt">A debrief says an item is unassigned, but in FLY you see an assignee on it. What do you do?</p><div class="opts">
+        <button class="opt" type="button" data-hint="FLY is read-only for learners. Changing it would break every other seat's answers.">Remove the assignee so FLY matches the debrief</button>
+        <button class="opt" type="button" data-right>Trust what you see and tell the instructor</button>
+        <button class="opt" type="button" data-hint="The debrief describes the data when it was written. What you see describes it now.">Assume you misread and copy the debrief's answer</button>
+      </div><div class="why">The sandbox is shared, so things can move. Answer from what you see, and tell the instructor so the debrief can be checked.</div></div>
+    </div>
     <div class="filters" role="group" aria-label="Filter missions">
       <button type="button" data-f="all" aria-pressed="true">All</button>
       <button type="button" data-f="ground-school.html" aria-pressed="false">L1 Ground School</button>
@@ -97,6 +123,32 @@
 
 <section>
   <div class="wrap">
+    <p class="one-thing"><span>Remember one thing</span>Never press Save in Plans: your scenario is the workspace, and your screenshots are the evidence.</p>
+    <div class="chat-msg" data-initials="OC" style="--c:#d6203a">
+      <p class="chat-head"><b>Operations controller</b><span>ORD hub · 13:00</span></p>
+      <p>Ground stop at 14:00. Leadership wants the rebooking pilot (<code>FLY-4</code>) pulled forward and the gate change alerts (<code>FLY-2</code>) ready for a surge. I need a sitrep, a re-plan and a release go/no-go view within the hour, and I need FLY's numbers exactly as they are now when you're done.</p>
+    </div>
+
+    <figure class="picture">
+      <figcaption class="pic-title"><span>Picture to remember</span><b>Six stations in 60 minutes, then prove you broke nothing</b></figcaption>
+      <div class="pic-flow">
+        <div class="pic-node" style="--c:#1a5fd6"><small>S1 · 10 min</small><em>15</em><span>sitrep filter</span></div>
+        <div class="pic-arrow" aria-hidden="true"></div>
+        <div class="pic-node" style="--c:#d6203a"><small>S2 · 10 min</small><em>15</em><span>risk into a spike</span></div>
+        <div class="pic-arrow" aria-hidden="true"></div>
+        <div class="pic-node" style="--c:#e9a400"><small>S3 · 15 min</small><em>20</em><span>re-plan at 70% capacity</span></div>
+        <div class="pic-arrow" aria-hidden="true"></div>
+        <div class="pic-node" style="--c:#138a5e"><small>S4 · 10 min</small><em>15</em><span>release quality gate</span></div>
+        <div class="pic-arrow" aria-hidden="true"></div>
+        <div class="pic-node" style="--c:#7c4dce"><small>S5 · 5 min</small><em>10</em><span>automation design</span></div>
+        <div class="pic-arrow" aria-hidden="true"></div>
+        <div class="pic-node key" style="--c:#061a40"><small>S6 · 10 min</small><em>25</em><span>co-pilot briefing</span></div>
+        <div class="pic-arrow" aria-hidden="true"></div>
+        <div class="pic-node dim" style="--c:#061a40"><small>Debrief</small><em>10</em><span>metrics integrity check</span></div>
+      </div>
+      <p class="pic-cap">The big numbers are points, 110 in all. <b>The briefing is worth the most, and it only counts if every number in it checks out.</b></p>
+    </figure>
+
     <div class="callout captain"><strong>Rules of the air (20 pilots, one airspace)</strong>
       <p>Work in crews of 2 or 3. Your crew flies from its <b>lowest seat number</b>, called <b>NN</b> below. If that's you, NN is <b><span data-seat-label></span></b>, and the blocks below fill it in as <code>{SEAT}</code>.</p>
       <ul>
@@ -105,6 +157,35 @@
         <li>Mention FLY keys in descriptions instead of linking them.</li>
         <li><b>Plans is live</b> (Premium trial): your crew works only in its own scenario, <code>S{SEAT} storm</code>, and <b>nobody ever presses Save</b>.</li>
       </ul>
+    </div>
+
+    <figure class="picture">
+      <figcaption class="pic-title"><span>Picture to remember</span><b>One crew, one number: the lowest seat</b></figcaption>
+      <div class="pic-flow">
+        <div class="pic-node dim" style="--c:#1a5fd6"><small>Example crew</small><em>07 · 12 · 15</em><span>three seats flying together</span></div>
+        <div class="pic-arrow" aria-hidden="true"></div>
+        <div class="pic-node key" style="--c:#e9a400"><small>NN</small><em>07</em><span>the lowest seat flies the crew</span></div>
+        <div class="pic-arrow" aria-hidden="true"></div>
+        <div class="pic-node" style="--c:#138a5e"><small>Everything tagged</small><em>S07</em><span>labels <code>seat-07</code> and <code>irops-07</code>, scenario <code>S07 storm</code></span></div>
+      </div>
+      <p class="pic-cap">One label per crew means <b>the debrief query finds all of your crew's work, and nobody else's.</b></p>
+    </figure>
+
+    <div class="quick-check solo" data-id="ms-crew-a">
+      <div class="q"><p class="prompt">Your crew is seats 04, 09 and 17. Which crew label goes on the spike you create?</p><div class="opts">
+        <button class="opt" type="button" data-hint="The crew flies from its lowest seat number, not its highest."><code>irops-17</code></button>
+        <button class="opt" type="button" data-right><code>irops-04</code></button>
+        <button class="opt" type="button" data-hint="It's the crew's number, not the number of whoever creates the item."><code>irops-09</code>, if seat 09 creates it</button>
+        <button class="opt" type="button" data-hint="One crew, one label. The debrief query looks for a single irops label."><code>irops-04</code>, <code>irops-09</code> and <code>irops-17</code></button>
+      </div><div class="why">Your crew flies from its lowest seat, 04. Every crew item carries <code>irops-04</code>, so one query, <code>labels = irops-04</code>, finds it all.</div></div>
+    </div>
+
+    <div class="quick-check solo" data-id="ms-crew-b">
+      <div class="q"><p class="prompt">You open the Jetstream Release Plan for Station 3. What must the scenario picker show before you change anything?</p><div class="opts">
+        <button class="opt" type="button" data-hint="Baseline is shared by every crew. Copy it; never edit it.">Baseline, so you start from the real data</button>
+        <button class="opt" type="button" data-hint="Each crew works only in its own scenario, even if another one looks finished.">Any crew's storm scenario, since they're all copies</button>
+        <button class="opt" type="button" data-right>Your crew's own scenario, S{SEAT} storm</button>
+      </div><div class="why">Each crew works in its own copy of Baseline. Check the picker shows yours, then change capacity and move work there.</div></div>
     </div>
 
     <div class="quick-check" data-id="ms-irops">
@@ -132,6 +213,15 @@ ORDER BY priority DESC, duedate ASC</pre>
       <ul><li>Bonus (+3): add a second filter showing what in that set is <b>blocked or flagged</b>.</li>
       <li>Bonus (+2): use Rovo <b>Ask AI</b> to generate the same filter from plain English, then note one difference between its JQL and yours.</li>
       <li>Bonus (+2): spot the item in your sitrep that <em>regressed</em> or was <em>escalated</em> this week. Hint: FLY-26's priority history.</li></ul>
+      <p><b>Done looks like:</b> a saved filter named <code>SNN · IROPS sitrep</code> that returns the open work under both epics plus every open Risk, highest priority first.</p>
+      <details class="hint"><summary>Hint 1 · What the starter misses</summary><p><code>parent in (FLY-2, FLY-4)</code> goes down one level only. Sub-tasks sit under stories, two levels below the epics, so the starter leaves them out.</p></details>
+      <details class="hint"><summary>Hint 2 · Walking the whole tree</summary><p><a href="captain.html#cp-2-portfolio">Level 3</a> teaches a function that walks every level below an item: <code>portfolioChildIssuesOf()</code>. It needs Premium, and it works in this sandbox.</p></details>
+      <details class="hint answer"><summary>Show the answer</summary>
+        <pre data-jql data-label="One strong version">project = FLY
+AND (issue in portfolioChildIssuesOf("FLY-2") OR issue in portfolioChildIssuesOf("FLY-4") OR type = Risk)
+AND statusCategory != Done
+ORDER BY priority DESC, duedate ASC</pre>
+        <p>Run it next to the starter and compare the counts: any extra rows sit more than one level below the epics. For the blocked-or-flagged bonus, add <code>AND (Flagged = Impediment OR labels = Blocked OR issueLinkType = "is blocked by")</code>.</p></details>
     </div>
 
     <div class="station"><span class="num">STATION 2 · 10 MIN · 15 PTS</span>
@@ -143,6 +233,7 @@ ORDER BY priority DESC, duedate ASC</pre>
         <li>In the description, record the relationships you'd link in real life: <i>relates to FLY-47, blocks FLY-21</i>.</li>
         <li>Flag your spike if it needs a decision today.</li>
       </ol>
+      <p><b>Done looks like:</b> one Spike in the Hangar with all three labels, acceptance criteria, a 2-day time box and both relationships written in its description.</p>
       <details class="reveal"><summary>Debrief: what good looks like</summary><div><p>A spike has a question, a time box and a decision output, not a deliverable feature. Good acceptance criteria might be: “Measured throughput and error rate at 50k / 100k / 200k alerts”, “Recommendation: batch vs. priority queue”, “Decision recorded on the risk”. Why text instead of links? A link would show on FLY-21 for everyone and change verified answers such as <code>issueLinkType = "is blocked by"</code>. In your real space, you'd link it, then check from FLY-21's side that it says <i>is blocked by</i> your spike.</p></div></details>
     </div>
 
@@ -157,6 +248,10 @@ ORDER BY priority DESC, duedate ASC</pre>
       <li>Open <b>Unsaved changes</b>, read each <i>Current (Jira) → New</i> row, untick <b>Send update notifications</b>, then <b>Discard selected changes</b>. <b>Never press Save</b>: it would rewrite FLY's sprints for every crew.</li>
       <li>Record the re-plan (sprint, points in, points out, release risk) as a comment on your crew's spike in the Hangar.</li></ol>
       <p class="muted" style="margin-top:4px"><b>Paper fallback:</b> if the plan won't load, do the same math by hand from the numbers above and show your working in the comment.</p>
+      <p><b>Done looks like:</b> three IROPS slices in the Hangar, JET-2026.q4.4 at or under 17 points in your own scenario, screenshots of both sprints, every change discarded, and a comment on your spike with the points moved in and out.</p>
+      <details class="hint"><summary>Hint 1 · Where to start</summary><p>Check the picker says <code>S{SEAT} storm</code>, then click the JET-2026.q4.4 bar in Capacity view. At 17 you need to shed about 6 points.</p></details>
+      <details class="hint"><summary>Hint 2 · One move, two fixes</summary><p>Look on the <b>Dependencies</b> tab for a red line inside the sprint. Moving one item both fits the sprint and clears that line.</p></details>
+      <details class="hint answer"><summary>Show the answer</summary><p>Move <code>FLY-31</code> (8 points) to JET-2027.q1.1, and the sprint drops to 15/17. Then open the debrief to see where the overload lands next.</p></details>
       <details class="reveal"><summary>Debrief: the trade-offs</summary><div>
         <p><b>The numbers:</b> Baseline is 23/24 (FLY-31 8, FLY-32 5, FLY-33 3, FLY-34 5, FLY-35 2). At 17 you're 6 points over.</p>
         <p><b>The cleanest single move</b> is FLY-31 (8): the sprint drops to 15/17, and the red FLY-33 → FLY-31 link (−14d) is fixed too, because FLY-31 now follows the spike. But JET-2027.q1.1 already holds FLY-36 (13) and FLY-37 (8), so it jumps to 29/24. Moving work only moves the overload, which is exactly why you split FLY-36.</p>
@@ -183,12 +278,20 @@ ORDER BY priority DESC, duedate ASC</pre>
 AND status not in ("Ready for Release", Done)
 ORDER BY status ASC</pre>
       <p>If Zephyr is installed, also create a test cycle <code>SNN · IROPS surge</code> with at least three test cases linked to your crew's IROPS slices in the Hangar. Mention FLY-21 and FLY-25 in the test cases as the behavior under test, but don't link to them.</p>
+      <p><b>Done looks like:</b> two queries (not release-ready, open High bugs under FLY-2) with their results written down, the bonus history query if you have time, and the Zephyr cycle if Zephyr is installed.</p>
+      <details class="hint"><summary>Hint 1 · Check 2</summary><p>You need three conditions: the Bug type, priority High or Highest, and parent <code>FLY-2</code>. Then make sure the bug is still open.</p></details>
+      <details class="hint"><summary>Hint 2 · The bonus</summary><p>A query on today's fix version can't see what left. Ask the history instead: what <em>was</em> in Mobile 5.3 and isn't now?</p></details>
+      <details class="hint answer"><summary>Show the answer</summary><p>The expected keys, and the history query for what left the release, are in the debrief below.</p></details>
       <details class="reveal"><summary>Debrief: expected results</summary><div><p>Not release-ready: FLY-21, FLY-24, FLY-25, FLY-26, FLY-34, FLY-35, FLY-50. High/Highest open bugs under FLY-2: FLY-25. Left the release: FLY-23 (moved to Gate Ops 1.0), found with <code>fixVersion WAS "Mobile 5.3" AND (fixVersion != "Mobile 5.3" OR fixVersion is EMPTY)</code>.</p></div></details>
     </div>
 
     <div class="station"><span class="num">STATION 5 · 5 MIN · 10 PTS</span>
       <h3>Automate the next storm</h3>
       <p>On paper, design an automation rule for FLY: <i>When a Risk is changed to priority Highest, create a linked Spike under the same parent, flag the Risk, and notify the space lead.</i> Write the trigger, conditions, actions and smart values. If you have rights and want to build it, build it in <b>HGR</b> only, with the condition <code>labels = irops-NN</code>, and test it on one of your own tasks.</p>
+      <p><b>Done looks like:</b> the rule written out as trigger, conditions, actions and smart values, with one guardrail that stops it creating duplicate Spikes.</p>
+      <details class="hint"><summary>Hint 1 · The trigger</summary><p>The rule starts when one field changes. Which field, and to which value?</p></details>
+      <details class="hint"><summary>Hint 2 · Same parent, no duplicates</summary><p>The smart value <code>{{issue.parent.key}}</code> puts the new Spike under the Risk's parent. Then ask: what stops a second Spike if someone sets Highest again?</p></details>
+      <details class="hint answer"><summary>Show the answer</summary><p>A reference design, including the duplicate guardrail, is in the debrief below.</p></details>
       <details class="reveal"><summary>Debrief: a reference design</summary><div><p><b>Trigger:</b> Field value changed (Priority). <b>Conditions:</b> issue type = Risk; priority = Highest; project = FLY. <b>Actions:</b> Create work item (Spike) with summary <code>Spike: mitigate {{issue.summary}}</code> and parent <code>{{issue.parent.key}}</code>; Link work items (relates to trigger); Edit Flagged = Impediment; Send notification with <code>{{issue.url}}</code>. <b>Guardrail:</b> add a condition that no Spike already relates to the Risk, so re-triggering doesn't create duplicates. In a shared practice space, the crew-label condition is the guardrail that keeps 20 rules from firing on each other's work.</p></div></details>
     </div>
 
@@ -202,6 +305,7 @@ ORDER BY status ASC</pre>
         <li><input type="checkbox" id="cc4"><label for="cc4">The comment on your spike says it was AI-assisted, and your items carry the <code>ai-assisted</code> label.</label></li>
         <li><input type="checkbox" id="cc5"><label for="cc5">Nothing was transitioned, re-estimated or moved between sprints by the AI.</label></li>
       </ul>
+      <p><b>Done looks like:</b> a five-bullet update posted on your crew's spike, with all five boxes above ticked.</p>
     </div>
 
     <div class="station"><span class="num">DEBRIEF · 10 PTS</span>
@@ -220,12 +324,14 @@ ORDER BY status ASC</pre>
       <tbody></tbody>
     </table></div>
     <div class="btn-row"><button class="btn btn-sm btn-blue" id="add-crew" type="button">+ Add crew</button><button class="btn btn-sm btn-primary" id="land" type="button">🛬 Land the plane (finish)</button></div>
+
+    <a class="next-up" href="jql-simulator.html"><small>Next up · JQL Flight Simulator</small><b>Sharpen the query behind every mission</b><span>Most missions end in a query. Practice them: 39 challenges flown against the live FLY data, from taxi to the stratosphere.</span></a>
   </div>
 </section>
 
 </main>
 <div id="site-footer"></div>
-<script src="assets/js/site.js?v=3"></script>
+<script src="assets/js/site.js?v=4"></script>
 <script>
 (function () {
   const S = window.JFS.store;

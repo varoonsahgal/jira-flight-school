@@ -39,11 +39,22 @@ Hand out seat numbers 01–20 on the attendee list. Learners pick their seat in 
 - Open the plan's **Unsaved changes** dialog with *Last modified by: All* now and then, to see whose scenario is collecting drafts.
 
 ## Running the quick checks
-Every lesson now ends with **Key takeaways** and a short **Quick check** (usually two questions). They take about two minutes and tell you, before the missions, whether the idea landed.
+Each big idea is followed by a **Picture to remember** and a 30-second **inline quick check** (one question). Every lesson then ends with **Key takeaways** and a short **Quick check** (usually two questions). Together they tell you, before the missions, whether the idea landed.
+- **Use the inline checks as pulse checks.** When you reach one, read the question aloud and give the room 30 seconds before anyone clicks. If hands split, re-teach with the picture just above it.
 - **Pause after each lesson.** Give the room two minutes, then ask for a show of hands on any question that took more than one try. Re-teach that point with the lesson's screenshot.
 - **Wrong answers teach.** A wrong pick explains the misconception and lets the learner try again. Nothing is graded; first-try answers earn 10 miles each.
 - **Recap before the checkride.** Each level page has a recap that gathers every lesson's takeaways. Give learners a minute with it, then run the checkride (pass mark 80%).
 - Progress is saved in each learner's browser. The table of contents shows a quick-check meter and ticks each lesson whose checks are solved.
+
+## Present the slides
+Each level has a deck: [`slides-l1.html`](../slides-l1.html), [`slides-l2.html`](../slides-l2.html), [`slides-l3.html`](../slides-l3.html). They run in any browser, with no app or login.
+- **Move:** → or Space for the next step (fragments appear one by one, then a poll's answer is revealed), ← to go back. Click the right of a slide to advance.
+- **G** shows every slide, grouped by lesson, so you can jump anywhere. **N** opens speaker notes with the demo clicks, an elapsed-time counter and the next slide's title. **F** goes full screen.
+- **Polls:** ask for a show of hands, then press → (or click an answer) to reveal it with the reason.
+- **Handouts:** **P** prints one slide per page; choose *Save as PDF* to share a copy.
+- Link to a lesson's slides with its id, for example `slides-l1.html#gs-3`.
+
+The [cheat sheet](../cheatsheet.html) and the [study guide](../study-guide.html) (practice exam and flashcards) are for learners after class. The study guide is generated from the lesson pages: after editing lessons, run `python3 courses/_shared/build_study_guide.py .` from the workspace root.
 
 ## Reset between cohorts
 Run [`reset-seats.js`](reset-seats.js) from the browser console while signed in as an admin. It's non-destructive:

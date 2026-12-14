@@ -7,7 +7,7 @@
 <meta name="description" content="Full syllabus for Working with Jira (Digital Technology): three levels with modules, learning objectives, durations, delivery formats, prerequisites, progression, demo plan and sandbox plan.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=3">
+<link rel="stylesheet" href="assets/css/site.css?v=4">
 <link rel="icon" href="assets/img/favicon.svg">
 <style>
   .lvl-head { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:10px; }
@@ -90,6 +90,17 @@
             <tr><td>Velocity Lab</td><td>L2 (FO-4) and L3 (CP-1)</td><td>1.5 h</td><td>Live lab + self-paced</td><td>Forensics debrief + own-sprint prediction</td></tr>
           </tbody>
         </table></div>
+        <figure class="picture">
+          <figcaption class="pic-title"><span>Picture to remember</span><b>Each level ends in a checkride, and each checkride opens the next door</b></figcaption>
+          <div class="pic-flow">
+            <div class="pic-node" style="--c:#1a5fd6"><small>L1 · Ground School</small><em>Basics</em><span>everyone new to Jira. The checkride also unlocks Rovo.</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node" style="--c:#7c4dce"><small>L2 · First Officer</small><em>Standard</em><span>daily users work inside the Golden Template. Checkride plus 2 missions.</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node key" style="--c:#e9a400"><small>L3 · Captain</small><em>Operate</em><span>leads measure, plan, report and automate. Checkride plus the IROPS Day capstone.</span></div>
+          </div>
+          <p class="pic-cap">Every checkride passes at 80%, and learners spend about 30 days on an active team between L2 and L3. <b>Captain builds on real practice, not just the course.</b></p>
+        </figure>
         <div class="callout captain"><strong>Design principle</strong>Every concept ends in a hands-on mission in the live sandbox. Learners earn miles, take a checkride, and leave with saved filters, a dashboard and prompts they can reuse on Monday.</div>
         <aside class="takeaways" aria-label="The syllabus at a glance">
           <h3>The syllabus at a glance</h3>
@@ -106,6 +117,7 @@
       <article class="lesson" id="level1">
         <div class="lvl-head"><span class="lvl-badge">Level 1</span><h2 style="margin:0">Ground School: Getting to Know Jira</h2></div>
         <div class="meta-row"><span class="chip">3.5 h</span><span class="chip">Blended</span><span class="chip green">Prereq: Jira account</span><span class="chip gold">Unlocks Rovo</span></div>
+        <p>Level 1 gets everyone to the same baseline, and its checkride doubles as the Rovo readiness check.</p>
         <div class="objectives"><h4>By the end, learners can…</h4><ul>
           <li>Explain what a space, board, backlog and work item are, and find their way around Jira in under a minute.</li>
           <li>Find, create and update work correctly: good summaries, acceptance criteria, links, comments, @mentions, flags.</li>
@@ -140,6 +152,7 @@
       <article class="lesson" id="level2">
         <div class="lvl-head"><span class="lvl-badge">Level 2</span><h2 style="margin:0">First Officer: Working the Standard</h2></div>
         <div class="meta-row"><span class="chip">5 h</span><span class="chip">Live</span><span class="chip green">Prereq: L1 checkride or skip test</span></div>
+        <p>Level 2 is where teams learn to work inside the Golden Template. Most of its time is hands-on, in a sandbox shaped like the template.</p>
         <div class="objectives"><h4>By the end, learners can…</h4><ul>
           <li>Run a team on the Golden Template: hierarchy, two-board model, statuses and exit criteria, sprint naming, Definition of Ready.</li>
           <li>Facilitate refinement and sprint planning in Jira with estimates, capacity and sprint goals.</li>
@@ -164,6 +177,7 @@
       <article class="lesson" id="level3">
         <div class="lvl-head"><span class="lvl-badge">Level 3</span><h2 style="margin:0">Captain: Advanced Operations</h2></div>
         <div class="meta-row"><span class="chip">6.5 h</span><span class="chip">Live lab</span><span class="chip green">Prereq: L2 + ~30 days on a team</span><span class="chip green">Plans &amp; Initiatives live (Premium trial)</span><span class="chip red">Still needs eazyBI, Zephyr, MCP, Git</span></div>
+        <p>Level 3 is for the people who run the operation. It builds on the standard to measure flow, plan capacity, report, gate releases and automate the routine work.</p>
         <div class="objectives"><h4>By the end, learners can…</h4><ul>
           <li>Measure flow with advanced JQL (WAS, CHANGED … DURING/BY, sprint and link functions): bounce-backs, carry-over, aging WIP.</li>
           <li>Read and fly a Plan with teams, capacity, scenarios and dependencies, forecast a release, and roll delivery up to Initiatives.</li>
@@ -214,6 +228,7 @@
 
       <article class="lesson" id="demos">
         <h2><span class="lesson-code">D</span> Live demo plan</h2>
+        <p>Every demo runs on the live sandbox. The last column says what has to be in place first; “done” means it's ready today.</p>
         <div class="table-wrap"><table class="data">
           <thead><tr><th>Demo</th><th>Level</th><th>What attendees see</th><th>Sandbox state needed</th></tr></thead>
           <tbody>
@@ -241,6 +256,17 @@
           <div class="card"><h3>🛠 HGR · Hangar</h3><p><b>20 seats.</b> Each seat (01–20) has a label <code>seat-NN</code>, an epic <em>SNN · Meal Pre-order</em>, a 14-item backlog (60 points plus one unestimated item) and its own <em>Seat NN - Hangar Board</em> with its own sprints. Learners create, edit, transition and run sprints only on their seat.</p></div>
           <div class="card"><h3>🔬 Velocity Forensics</h3><p><b>Read-only board</b> in HGR with six closed sprints, each engineered to show one way the velocity chart misleads. Used in the <a href="velocity.html">Velocity Lab</a>.</p></div>
         </div>
+        <figure class="picture">
+          <figcaption class="pic-title"><span>Picture to remember</span><b>Learners read the reference spaces and write only in their own seat</b></figcaption>
+          <div class="pic-flow">
+            <div class="pic-node dim" style="--c:#061a40"><small>FLY · read only</small><em>~55</em><span>reference items behind every verified JQL answer</span></div>
+            <div class="pic-op">+</div>
+            <div class="pic-node dim" style="--c:#7c4dce"><small>DTP · read only</small><em>3</em><span>Initiatives above the FLY epics</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node key" style="--c:#138a5e"><small>HGR · write</small><em>20</em><span>seats, each with its own label, epic, backlog, board and sprints</span></div>
+          </div>
+          <p class="pic-cap">That one rule is why 20 people can work at once, <b>and why FLY, DTP and Velocity Forensics never need a reset.</b></p>
+        </figure>
         <figure class="shot"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>…/projects/FLY/boards/4</span></div><img src="assets/img/board-readiness.jpg" alt="Backlog Readiness Kanban board with New Idea, Product Refinement, Team Refinement and Ready columns" loading="lazy"></div><figcaption>Backlog Readiness board in the FLY reference space, with WIP limits on the refinement columns.</figcaption></figure>
         <div class="table-wrap"><table class="data">
           <thead><tr><th>Element</th><th>Prototype (today)</th><th>Production training site</th></tr></thead>
@@ -277,6 +303,7 @@
 
       <article class="lesson" id="asks">
         <h2><span class="lesson-code">?</span> What we need from the client team</h2>
+        <p>Each item below either unblocks a part of the program that can't run yet or makes the course match your teams' real setup.</p>
         <ol class="ask">
           <li><b>Golden Template materials</b>: the current official version, so the sandbox and job aid match exactly.</li>
           <li><b>Two permission schemes</b> on the training site: Browse-only for learners on the reference space (FLY), and Create/Edit/Transition/Comment/Link/Manage Sprints on the practice space (HGR), so 20 people can work at once without corrupting shared answers.</li>
@@ -294,6 +321,7 @@
 
       <article class="lesson" id="delivery">
         <h2><span class="lesson-code">F</span> Delivery options</h2>
+        <p>Both options cover the same content. They differ in how much practice time learners get between levels.</p>
         <div class="grid g2">
           <div class="card"><h3>Option A · Tiered (recommended)</h3><p>L1 blended (on-demand + one 2.5 h live session), L2 as two 2.5 h live sessions a week apart, L3 as a full-day lab for selected practitioners. Run separate US and India cohorts in local business hours.</p><p class="muted">Best for adoption, Rovo gating and real practice between sessions.</p></div>
           <div class="card"><h3>Option B · One-day intensive</h3><p>Keeps the original 9:00–5:00 single-day format: L1 in the morning, L2 in the afternoon, with L3 offered later as a separate advanced day.</p><p class="muted">Simpler scheduling, but less time to practice between levels.</p></div>
@@ -302,6 +330,7 @@
 
       <article class="lesson" id="success">
         <h2><span class="lesson-code">KPI</span> Measuring success</h2>
+        <p>Each signal comes from Jira data, Rovo usage or a learner survey, with targets set for 90 days after the course.</p>
         <div class="table-wrap"><table class="data">
           <thead><tr><th>Signal</th><th>How we measure it</th><th>Target (90 days)</th></tr></thead>
           <tbody>
@@ -333,6 +362,6 @@
 
 </main>
 <div id="site-footer"></div>
-<script src="assets/js/site.js?v=3"></script>
+<script src="assets/js/site.js?v=4"></script>
 </body>
 </html>

@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=3">
+<link rel="stylesheet" href="assets/css/site.css?v=4">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <style>
   .hero .wrap { position: relative; z-index: 2; }
@@ -50,8 +50,9 @@
     <span class="eyebrow">Level 1 · Beginner</span>
     <h1>Ground School: Getting to Know Jira</h1>
     <p class="lede">Every pilot starts on the ground. In this level you learn how Jira is laid out, how to find and update work without getting lost, how to read a board, and how to fly with <strong>Rovo</strong>, Atlassian's AI assistant. Pass the checkride at the end and you're cleared for Rovo.</p>
+    <div class="meta-row"><a class="chip navy slides-chip" href="slides-l1.html">▶ Slides</a></div>
     <div class="meta-row" style="margin-top:18px">
-      <span class="chip gold">⏱ ~3.5 hrs live + 1 hr self-paced</span>
+      <span class="chip gold">⏱ 3.5 hrs: 2.5 live + 1 self-paced</span>
       <span class="chip">🎓 Blended: live + on-demand</span>
       <span class="chip green">✈ 4 missions · 1 checkride</span>
       <span class="chip navy">Prereq: a Jira account</span>
@@ -91,6 +92,11 @@
         <p>Good morning, and welcome aboard. Today's flight takes you from “What's a space?” to working with confidence in your team's board. There's no need to memorize anything. Know where things are, know what the words mean, and know when to ask Rovo for help. Seatbacks up, laptops open. Let's go.</p>
       </div>
 
+      <div class="chat-msg" data-initials="SM" style="--c:#0f766e">
+        <p class="chat-head"><b>Jetstream Scrum Master</b><span>Team channel · 08:05</span></p>
+        <p>Welcome to the team. One card on our sprint board is yellow right now, and new joiners usually can't say which one, what's blocking it, or where that's written down. By the end of Ground School you'll answer all three without asking anyone, and you'll write a story in your own seat that nobody has to ask you about.</p>
+      </div>
+
       <div class="callout captain">
         <strong>20 pilots, one airspace</strong>
         <p>Pick your seat in the top bar (you're on <b><span data-seat-label></span></b>). <b>FLY is read-only</b>: read it, search it, run JQL and Rovo on it, but never create, edit, move, link, flag or comment there. Everything you build goes in <b>your seat on the Hangar</b> (<a data-seat-board>open my seat board ↗</a>): summary prefix <code>S{SEAT} · </code>, label <code>seat-{SEAT}</code>. Never touch another seat.</p>
@@ -117,8 +123,30 @@
             <li>Find any work item with search and a handful of keyboard shortcuts.</li>
           </ul>
         </div>
+        <p class="one-thing"><span>Remember one thing</span>Know the key? Press <kbd>/</kbd> and type it. Don't hunt for work on boards.</p>
 
+        <p>Most time lost in Jira goes on looking for things. This lesson gets you to any space, board or work item in a few seconds.</p>
         <p>A <strong>space</strong> (older Jira screens and docs say <em>project</em>) is the hangar where a team's work lives. Each space has a short <strong>key</strong>, and every work item in it is numbered with that key. Our training space is <strong>Flight Deck Digital (Training)</strong>, key <code>FLY</code>, so its work items are <code>FLY-1</code>, <code>FLY-2</code> and so on. If you know the key, you know where the work lives.</p>
+
+        <figure class="picture">
+          <figcaption class="pic-title"><span>Picture to remember</span><b>A key is the space key plus a number</b></figcaption>
+          <div class="pic-flow">
+            <div class="pic-node" style="--c:#1a5fd6"><small>Space key</small><em>FLY</em><span>Flight Deck Digital (Training), the read-only reference space</span></div>
+            <div class="pic-op">+</div>
+            <div class="pic-node" style="--c:#7c4dce"><small>Number</small><em>25</em><span>a running count inside that space</span></div>
+            <div class="pic-op">=</div>
+            <div class="pic-node key" style="--c:#138a5e"><small>Work item key</small><em>FLY-25</em><span>Duplicate gate change alerts</span></div>
+          </div>
+          <p class="pic-cap">Every space works the same way. <b>The key tells you where an item lives before you open it.</b></p>
+        </figure>
+
+        <div class="quick-check solo" data-id="gs-1-a">
+          <div class="q"><p class="prompt">You create a story in your Hangar seat with the summary “S{SEAT} · As a keyboard user…”. What will its key start with?</p><div class="opts">
+            <button class="opt" type="button" data-hint="The seat prefix is part of the summary you type. The key comes from the space."><code>S{SEAT}-</code></button>
+            <button class="opt" type="button" data-hint="The story may be about FLY work, but it lives in the Hangar, and the key follows the space."><code>FLY-</code></button>
+            <button class="opt" type="button" data-right><code>HGR-</code></button>
+          </div><div class="why">The key always comes from the space the item lives in. Your seat is in the Hangar (HGR), so your items get HGR keys. The S{SEAT} prefix only marks your summary.</div></div>
+        </div>
 
         <figure class="shot">
           <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>varoonsahgaltraining.atlassian.net/jira/software/c/projects/FLY/boards/3</span></div>
@@ -162,6 +190,14 @@
           <p>Press <kbd>?</kbd> once and skim the list. Shortcuts change now and then, and the <kbd>?</kbd> panel is always right for your site. Learn three and you'll save minutes every day.</p>
         </div>
 
+        <div class="quick-check solo" data-id="gs-1-b">
+          <div class="q"><p class="prompt">You press <kbd>c</kbd> to create an item, but the letter “c” appears in a comment box instead. Why?</p><div class="opts">
+            <button class="opt" type="button" data-hint="Global shortcuts work across Jira. The key went somewhere else first.">The <kbd>c</kbd> shortcut only works on the Board tab</button>
+            <button class="opt" type="button" data-right>Your cursor was in a text box, so it typed a letter</button>
+            <button class="opt" type="button" data-hint="If shortcuts were off, nothing would happen. Here the key landed in a field.">Keyboard shortcuts are switched off on the training site</button>
+          </div><div class="why">Shortcuts only fire when you're not typing in a text box. Click an empty part of the page first, then press the key.</div></div>
+        </div>
+
         <aside class="takeaways" aria-label="Key takeaways">
           <h3>Key takeaways</h3>
           <ul>
@@ -185,6 +221,7 @@
             <button class="opt" type="button" data-hint="Summary is a health snapshot: statuses, activity and workload, not epic dates.">Summary</button>
           </div><div class="why">Timeline shows epics on a calendar, with releases and sprints across the top. It's built for “when is this landing?” conversations.</div></div>
         </div>
+        <p class="muted">You can now get to any item in seconds. Next, open one up and learn what each part of it means.</p>
       </article>
 
       <!-- ================= GS-2 ================= -->
@@ -200,7 +237,9 @@
             <li>Explain the three status categories and why they matter for reports.</li>
           </ul>
         </div>
+        <p class="one-thing"><span>Remember one thing</span>If it's broken, log a Bug. A Task with a “defect” label is invisible to every bug report.</p>
 
+        <p>Reports, filters and boards count work by its type, its parent and its status. Get those three right and your team's numbers mean something.</p>
         <p>Think of the hierarchy as a flight schedule. An <strong>Initiative</strong> is the route network. An <strong>Epic</strong> is a single route. <strong>Stories, Tasks, Bugs and Spikes</strong> are the flights. <strong>Sub-tasks</strong> are the pre-flight checklist items.</p>
 
         <div class="hier" role="list">
@@ -226,6 +265,23 @@
           <p><code>FLY-44</code> “Defect: login spinner never stops on slow 3G” was logged as a <em>Task</em> with a <code>defect</code> label. That hides it from every report and filter that looks for Bugs. The standard is simple: if it's broken, it's a <strong>Bug</strong>.</p>
         </div>
 
+        <figure class="picture">
+          <figcaption class="pic-title"><span>Picture to remember</span><b>The work type decides who can find the work</b></figcaption>
+          <div class="pic-vs">
+            <div class="bad"><b>Task + label “defect”</b><p><code>FLY-44</code> Defect: login spinner never stops on slow 3G</p><ul><li>Missed by every filter on <code>issuetype = Bug</code></li><li>Missing from bug counts and bug reports</li><li>Found only by people who know the label</li></ul></div>
+            <div class="good"><b>Bug</b><p><code>FLY-25</code> Duplicate gate change alerts</p><ul><li>Counted in every bug filter and report</li><li>Seen whenever the team reviews its bugs</li><li>Nobody needs to know a label</li></ul></div>
+          </div>
+          <p class="pic-cap">Choosing the type takes one click when you create the item. <b>Broken means Bug.</b></p>
+        </figure>
+
+        <div class="quick-check solo" data-id="gs-2-a">
+          <div class="q"><p class="prompt">Your team's “open bugs” gadget shows 3, but everyone knows of 4 broken things. What's the likeliest gap?</p><div class="opts">
+            <button class="opt" type="button" data-hint="Bug filters go by work type, not by estimates.">The gadget only counts bugs that have story points</button>
+            <button class="opt" type="button" data-right>One was logged as a Task with a “defect” label</button>
+            <button class="opt" type="button" data-hint="An open-bugs filter doesn't check the assignee unless someone adds that condition.">One of the bugs isn't assigned to anyone yet</button>
+          </div><div class="why">Filters and reports count by work type. A defect logged as a Task, like <code>FLY-44</code>, stays out of every Bug count until someone changes its type to Bug.</div></div>
+        </div>
+
         <h3>The fields that matter most</h3>
         <div class="grid g3">
           <div class="card"><h4>Summary</h4><p>The one-line title. Make it searchable and specific.</p></div>
@@ -240,13 +296,27 @@
         </div>
 
         <h3>Status categories: the three colors</h3>
-        <p>Teams can have many statuses, but Jira groups every status into one of three <strong>categories</strong>. Reports, filters and progress bars all rely on these.</p>
-        <div class="flow" aria-label="Status categories">
-          <span class="st todo">To Do (grey)</span><span class="arr">→</span>
-          <span class="st prog">In Progress (blue)</span><span class="arr">→</span>
-          <span class="st done">Done (green)</span>
+        <p>Teams can have many statuses, but Jira groups every status into one of three <strong>categories</strong>. Reports, filters and progress bars all rely on these. In our sandbox, eleven statuses fall into the three.</p>
+        <figure class="picture">
+          <figcaption class="pic-title"><span>Picture to remember</span><b>Eleven statuses, three colors</b></figcaption>
+          <div class="pic-flow">
+            <div class="pic-node" style="--c:#061a40"><small>To Do · grey</small><em>5</em><span>New Idea, Product Refinement, Team Refinement, Ready, To Do</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node" style="--c:#1a5fd6"><small>In Progress · blue</small><em>5</em><span>Development, Ready for eQE, eQE Testing, PO Review, Ready for Release</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node key" style="--c:#138a5e"><small>Done · green</small><em>1</em><span>Done</span></div>
+          </div>
+          <p class="pic-cap">Reports count the color, not the status name. <b>Until an item reaches Done, it counts as unfinished.</b></p>
+        </figure>
+        <p><strong>eQE</strong> is engineering quality engineering, the testing stage. <strong>PO</strong> is the product owner.</p>
+
+        <div class="quick-check solo" data-id="gs-2-b">
+          <div class="q"><p class="prompt"><code>FLY-36</code> is in <em>Team Refinement</em>, and the team is actively discussing how to split it. Which status category is it in?</p><div class="opts">
+            <button class="opt" type="button" data-right>To Do (grey)</button>
+            <button class="opt" type="button" data-hint="Talking about work isn't delivering it. Blue starts at Development.">In Progress (blue)</button>
+            <button class="opt" type="button" data-hint="Every status sits in one of the three categories, with no exceptions.">None yet: it gets a category once it's Ready</button>
+          </div><div class="why">Refinement happens before delivery starts, so those statuses are grey. Reports count FLY-36 as not started, however lively the discussion.</div></div>
         </div>
-        <p>In our sandbox, <em>New Idea, Product Refinement, Team Refinement, Ready</em> and <em>To Do</em> are grey. <em>Development, Ready for eQE, eQE Testing, PO Review</em> and <em>Ready for Release</em> are blue. <em>Done</em> is green. (<strong>eQE</strong> is engineering quality engineering, the testing stage. <strong>PO</strong> is the product owner.)</p>
 
         <aside class="takeaways" aria-label="Key takeaways">
           <h3>Key takeaways</h3>
@@ -277,6 +347,7 @@
             <button class="opt" type="button" data-hint="Labels are free-form tags. Releases have a field of their own.">Labels</button>
           </div><div class="why">Fix versions holds the release the work ships in. Sprint only tells you which time-box the team planned it into.</div></div>
         </div>
+        <p class="muted">You can read any work item. Next, create and update your own, so the next person can read yours just as easily.</p>
       </article>
 
       <!-- ================= GS-3 ================= -->
@@ -291,9 +362,18 @@
             <li>Move an item through its workflow and know what each move signals.</li>
           </ul>
         </div>
+        <p class="one-thing"><span>Remember one thing</span>Write every item so someone could pick it up tomorrow without messaging you.</p>
+
+        <p>Most of your Jira day is three moves: find work, create it and update it. Do them well and your team stops chasing you for context.</p>
 
         <h3>Create: write it right the first time</h3>
-        <p>Press <kbd>c</kbd> or click <strong>+ Create</strong>. Choose the space, the work type and a summary, then fill in the description. The test of a good item: <em>could someone pick this up tomorrow without messaging you?</em></p>
+        <ol>
+          <li>Press <kbd>c</kbd> or click <strong>+ Create</strong>.</li>
+          <li>Choose the space and the work type.</li>
+          <li>Write a summary that names the user and the outcome.</li>
+          <li>Fill in the description: context first, then acceptance criteria.</li>
+        </ol>
+        <p>The test of a good item: <em>could someone pick this up tomorrow without messaging you?</em></p>
 
         <div class="bad-good">
           <div class="bad"><h4>✗ Turbulent</h4>
@@ -314,6 +394,26 @@
           <p>A good story is <b>I</b>ndependent, <b>N</b>egotiable, <b>V</b>aluable, <b>E</b>stimable, <b>S</b>mall and <b>T</b>estable. Acceptance criteria take care of the “Testable” part. If you can't write them, the story isn't ready.</p>
         </div>
 
+        <figure class="picture">
+          <figcaption class="pic-title"><span>Picture to remember</span><b>A usable item answers who, what and how we'll test it</b></figcaption>
+          <div class="pic-flow">
+            <div class="pic-node" style="--c:#1a5fd6"><small>User</small><em>Who?</em><span>a screen-reader user</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node" style="--c:#7c4dce"><small>Outcome</small><em>What?</em><span>each seat announces row, letter and price</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node key" style="--c:#138a5e"><small>Acceptance criteria</small><em>3</em><span>testable bullets, checked with VoiceOver and TalkBack</span></div>
+          </div>
+          <p class="pic-cap">“seat map fix” answers none of the three. <b>An empty box means the item isn't ready.</b></p>
+        </figure>
+
+        <div class="quick-check solo" data-id="gs-3-a">
+          <div class="q"><p class="prompt">You're writing a story, but you can't think of a single acceptance criterion for it. What does that tell you?</p><div class="opts">
+            <button class="opt" type="button" data-hint="Testers check against criteria. They can't decide what done means for you.">Leave them blank; the tester will write them later</button>
+            <button class="opt" type="button" data-right>It isn't ready yet: agree what done means first</button>
+            <button class="opt" type="button" data-hint="A placeholder can't be tested, so it hides the gap instead of fixing it.">Add “works as expected” so the field isn't empty</button>
+          </div><div class="why">Acceptance criteria are the T in INVEST. If you can't write them, nobody knows what done looks like yet, so the story isn't ready.</div></div>
+        </div>
+
         <h3>Update: the six everyday moves</h3>
         <div class="table-wrap"><table class="data">
           <thead><tr><th>Move</th><th>How</th><th>Why it matters</th></tr></thead>
@@ -332,6 +432,28 @@
           <img src="assets/img/fly-22-flag-link.jpg" alt="Work item FLY-22 As a gate agent, I can see which passengers received the gate change alert: red flag beside the status, label Blocked, a Linked work items row showing is blocked by FLY-24, and a comment explaining the blocker" loading="lazy"></div>
           <figcaption>Two of the six moves on one item: the red <b>flag</b> next to the status, and the <b>is blocked by</b> link to FLY-24 under <i>Linked work items</i>. The comment says why, so nobody has to ask.</figcaption>
         </figure>
+
+        <figure class="picture">
+          <figcaption class="pic-title"><span>Picture to remember</span><b>A blocker anyone can read has three parts</b></figcaption>
+          <div class="pic-flow">
+            <div class="pic-node" style="--c:#e9a400"><small>Flag</small><em>Stop</em><span>the card turns yellow: something is in the way</span></div>
+            <div class="pic-op">+</div>
+            <div class="pic-node" style="--c:#1a5fd6"><small>Link</small><em>What</em><span><code>FLY-24</code> blocks <code>FLY-22</code></span></div>
+            <div class="pic-op">+</div>
+            <div class="pic-node" style="--c:#7c4dce"><small>Comment</small><em>Why</em><span>delivery receipts are needed first</span></div>
+            <div class="pic-op">=</div>
+            <div class="pic-node key" style="--c:#138a5e"><small>Result</small><em>✓</em><span>nobody has to ask</span></div>
+          </div>
+          <p class="pic-cap"><code>FLY-22</code> has all three. <b>A flag on its own says “stuck” but not on what.</b></p>
+        </figure>
+
+        <div class="quick-check solo" data-id="gs-3-b">
+          <div class="q"><p class="prompt">You flag your story because it's waiting on another team. At standup someone asks, “Waiting on what?” What did you skip?</p><div class="opts">
+            <button class="opt" type="button" data-hint="Watching only sends updates to you. Nobody else learns what you're waiting on.">Watching the story so you get every update on it</button>
+            <button class="opt" type="button" data-hint="Priority says how urgent it is, not what's in the way.">Raising its priority so the other team acts sooner</button>
+            <button class="opt" type="button" data-right>Linking the blocking item and adding a comment</button>
+          </div><div class="why">The flag says something is in the way. The link names the blocking item and the comment says why, so nobody has to ask.</div></div>
+        </div>
 
         <figure class="shot">
           <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>varoonsahgaltraining.atlassian.net/browse/FLY-25</span></div>
@@ -383,6 +505,7 @@ ORDER BY priority DESC</pre>
             <button class="opt" type="button" data-hint="A clearer summary helps, but there's still no user, outcome or test.">Can you retitle it “Login fix” so it's easier to find?</button>
           </div><div class="why">The item fails the “pick it up tomorrow” test. It needs a user, an outcome and acceptance criteria a tester can check.</div></div>
         </div>
+        <p class="muted">Your items are clear and up to date. Next, see where they show up every day: the team's board and backlog.</p>
       </article>
 
       <!-- ================= GS-4 ================= -->
@@ -398,6 +521,9 @@ ORDER BY priority DESC</pre>
             <li>Diagnose the classic problem: “my ticket disappeared from the board”.</li>
           </ul>
         </div>
+        <p class="one-thing"><span>Remember one thing</span>Missing from the board isn't deleted. Check the board filter, the column mapping, the sprint and any quick filter.</p>
+
+        <p>The board is where your team meets every morning. If you can read it at a glance, standup gets shorter and blockers get seen.</p>
 
         <div class="split">
           <div class="vs"><h4>🏃 Scrum board</h4><p>Work is planned into fixed-length <strong>sprints</strong>, usually two weeks. The board shows only the active sprint. Planning happens in the Backlog.</p><p class="muted">Best for: delivery teams with a regular cadence. Example: <em>Jetstream - Sprint Board</em>.</p></div>
@@ -417,6 +543,14 @@ ORDER BY priority DESC</pre>
           <li>The <b>work type icon</b> and <b>key</b>, the <b>story points</b> bubble, a <b>priority</b> arrow and the <b>assignee</b> avatar.</li>
           <li>A red <b>flag</b> icon and yellow background mean there's an impediment.</li>
         </ul>
+
+        <div class="quick-check solo" data-id="gs-4-a">
+          <div class="q"><p class="prompt">On the sprint board, one card has a yellow background and a red flag. What does that tell you?</p><div class="opts">
+            <button class="opt" type="button" data-hint="On this board, yellow with a red flag means a flag, not a date.">It's overdue: its due date has already passed</button>
+            <button class="opt" type="button" data-right>Someone raised an impediment on it</button>
+            <button class="opt" type="button" data-hint="The work type shows as a small icon next to the key, not as the card's color.">It's a Bug, so it gets a warning color</button>
+          </div><div class="why">A flag turns the card yellow and marks an impediment. Open it, read its links and comments, and raise it at standup.</div></div>
+        </div>
 
         <h3>Noise-cancelling headphones: quick filters &amp; swimlanes</h3>
         <p>A busy board is hard to read. Two tools help you see only what matters:</p>
@@ -440,6 +574,30 @@ ORDER BY priority DESC</pre>
             <li><b>Not in the active sprint.</b> Scrum boards only show the current sprint. Check the Backlog.</li>
             <li><b>A quick filter is on.</b> Look for a highlighted filter or avatar.</li>
           </ol>
+        </div>
+
+        <figure class="picture">
+          <figcaption class="pic-title"><span>Picture to remember</span><b>An item passes four gates before it shows on the board</b></figcaption>
+          <div class="pic-flow">
+            <div class="pic-node" style="--c:#061a40"><small>Board filter</small><em>Type?</em><span>is this kind of work on the board at all?</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node" style="--c:#1a5fd6"><small>Columns</small><em>Status?</em><span>is its status mapped to a column?</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node" style="--c:#7c4dce"><small>Sprint</small><em>Active?</em><span>Scrum boards show the current sprint only</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node" style="--c:#e9a400"><small>Quick filter</small><em>On?</em><span>a highlighted filter or avatar hides the rest</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node key" style="--c:#138a5e"><small>Board</small><em>✓</em><span>the card appears</span></div>
+          </div>
+          <p class="pic-cap">A “vanished” ticket failed one gate. <b>Find which one before you assume it's gone.</b></p>
+        </figure>
+
+        <div class="quick-check solo" data-id="gs-4-b">
+          <div class="q"><p class="prompt">A Risk sits in the active sprint, in <em>To Do</em>, with no quick filter on. Why isn't it on Jetstream - Sprint Board?</p><div class="opts">
+            <button class="opt" type="button" data-hint="To Do has its own column on the Sprint Board, so the status is mapped.">The column mapping: To Do has no column</button>
+            <button class="opt" type="button" data-hint="It's already in the active sprint, so the sprint gate is open.">The sprint: Risks belong outside sprints</button>
+            <button class="opt" type="button" data-right>The board filter: it leaves out Risks</button>
+          </div><div class="why">The Sprint Board's saved filter excludes the Risk work type, so a Risk never reaches the columns, whatever its status or sprint.</div></div>
         </div>
 
         <aside class="takeaways" aria-label="Key takeaways">
@@ -471,6 +629,7 @@ ORDER BY priority DESC</pre>
             <button class="opt" type="button" data-hint="Possible in general, but it vanished right after the status change.">Someone turned on a quick filter at the top of the board.</button>
           </div><div class="why">On our Sprint Board, Team Refinement has no column, by design. The story still exists and lives on the Backlog Readiness board.</div></div>
         </div>
+        <p class="muted">You can read the board. Next, bring in a co-pilot: Rovo can summarize, improve and search this same work for you.</p>
       </article>
 
       <!-- ================= GS-5 ================= -->
@@ -486,6 +645,7 @@ ORDER BY priority DESC</pre>
             <li>Verify AI output before you rely on it, every time.</li>
           </ul>
         </div>
+        <p class="one-thing"><span>Remember one thing</span>Trust, but cross-check: read the JQL and open the source before you repeat anything Rovo says.</p>
 
         <div class="callout rovo">
           <strong>Why this lesson matters</strong>
@@ -511,9 +671,30 @@ ORDER BY priority DESC</pre>
         </table></div>
         <p>See the full decision guide in the <a href="rovo.html#rv-2">Rovo Flight Manual</a>.</p>
 
+        <figure class="picture">
+          <figcaption class="pic-title"><span>Picture to remember</span><b>Pick the instrument by how often the job happens</b></figcaption>
+          <div class="pic-flow">
+            <div class="pic-node" style="--c:#1a5fd6"><small>Search</small><em>Find</em><span>“Where is the IROPS discussion?”</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node" style="--c:#7c4dce"><small>Chat</small><em>Once</em><span>“Summarize FLY-36 for my manager.”</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node key" style="--c:#138a5e"><small>Agent</small><em>Every time</em><span>“Check each new story for acceptance criteria.”</span></div>
+          </div>
+          <p class="pic-cap">If you'd paste the same instructions every week, <b>that job wants an agent.</b></p>
+        </figure>
+
+        <div class="quick-check solo" data-id="gs-5-a">
+          <div class="q"><p class="prompt">Every new bug should get a triage comment, with the same checks each time, as soon as it's created. Which fits?</p><div class="opts">
+            <button class="opt" type="button" data-hint="Chat suits one-off work. This repeats on every bug, and it depends on someone remembering.">Rovo Chat, run by whoever is on triage duty</button>
+            <button class="opt" type="button" data-right>An agent, triggered when a bug is created</button>
+            <button class="opt" type="button" data-hint="Search finds the new bugs, but it doesn't check them or comment.">Rovo Search, saved as a filter of new bugs</button>
+          </div><div class="why">Same task, same instructions, started by an event: that's an agent triggered by automation. Chat is for one-off questions and drafts.</div></div>
+        </div>
+
         <div class="callout standard">
           <strong>How agents work at our organization</strong>
           <p>Anyone with Rovo can <em>use</em> available agents. <em>Creating</em> agents is limited to a small group of builders today. If you have an idea for an agent, write it up and send it through your team's agent request process. Mission <a href="rovo.html#rv-m4">RV-M4</a> shows you how to write a strong request.</p>
+          <p><b>On the training site</b>, Rovo agents aren't switched on yet. Search, Ask AI, Summarize and the Improve actions work, and they're all this level needs.</p>
         </div>
 
         <h3>Rovo inside Jira: three moves to know on day one</h3>
@@ -535,11 +716,38 @@ ORDER BY priority DESC</pre>
           <figcaption>Plain English in, JQL out: <code>project = "FLY" AND issuetype = "Story" AND status = "Ready" AND cf[10036] IS EMPTY</code>. The result is <code>FLY-43</code>, a story marked Ready that nobody has estimated.</figcaption>
         </figure>
 
+        <div class="quick-check solo" data-id="gs-5-b">
+          <div class="q"><p class="prompt">You asked for stories with “no story points”. Ask AI wrote <code>cf[10036] IS EMPTY</code>. Is that condition right?</p><div class="opts">
+            <button class="opt" type="button" data-hint="An unfamiliar name isn't a wrong field. Find out what cf[10036] is before you reject it.">No. It checks a field you never asked about</button>
+            <button class="opt" type="button" data-right>Yes. cf[10036] is Story Points by its ID</button>
+            <button class="opt" type="button" data-hint="IS EMPTY means the field has no value, which is what you asked for.">No. IS EMPTY finds stories that have points</button>
+          </div><div class="why">Jira sometimes names a custom field by its ID. Here <code>cf[10036]</code> is Story Points, so the condition matches your question. Reading the JQL means checking what each part means, not how familiar it looks.</div></div>
+        </div>
+
+        <div class="chat-msg" data-initials="EM" style="--c:#7c4dce">
+          <p class="chat-head"><b>Engineering manager</b><span>Direct message · 16:20</span></p>
+          <p>Rovo's summary of <code>FLY-36</code> looks great, and I'd like to quote it to my director. Before I do: which parts did you check against the comments, and did it leave anything out?</p>
+        </div>
+
         <h3>What Rovo is great at, and where it slips</h3>
         <div class="split">
           <div class="vs"><h4>✅ Strong</h4><ul><li>Summarizing long threads and history</li><li>First drafts of stories, acceptance criteria and release notes</li><li>Turning questions into searches</li><li>Finding related or duplicate work</li><li>Explaining unfamiliar terms in your docs</li></ul></div>
           <div class="vs"><h4>⚠️ Watch out</h4><ul><li>It can sound confident and still be wrong</li><li>It can't see what <em>you</em> can't see (permissions apply)</li><li>Generated JQL may include extra conditions or miss edge cases</li><li>It doesn't know team decisions that were never written down</li><li>It's not a substitute for the team agreeing on estimates</li></ul></div>
         </div>
+
+        <figure class="picture">
+          <figcaption class="pic-title"><span>Picture to remember</span><b>Two checks stand between a Rovo answer and your name on it</b></figcaption>
+          <div class="pic-flow">
+            <div class="pic-node dim" style="--c:#7c4dce"><small>Rovo answers</small><em>Draft</em><span>a summary, a list or a JQL query</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node" style="--c:#1a5fd6"><small>Check 1</small><em>Read</em><span>every JQL condition, or every claim in the summary</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node" style="--c:#e9a400"><small>Check 2</small><em>Open</em><span>2–3 source items and find the facts yourself</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node key" style="--c:#138a5e"><small>Now</small><em>Use it</em><span>share it, post it or act on it</span></div>
+          </div>
+          <p class="pic-cap">Rovo's footer says <em>Uses AI. Verify results.</em> <b>These two checks are what “verify” means.</b></p>
+        </figure>
 
         <div class="callout captain">
           <strong>From the flight deck: trust, but cross-check</strong>
@@ -576,6 +784,7 @@ ORDER BY priority DESC</pre>
             <button class="opt" type="button" data-hint="A one-off search doesn't need a repeatable specialist.">A new Rovo agent built for the job</button>
           </div><div class="why">Ask AI turns plain English into JQL and runs it. Read the JQL it wrote before you trust the list.</div></div>
         </div>
+        <p class="muted">You can fly with a co-pilot. One short lesson left: the words of the standard template your team's boards follow.</p>
       </article>
 
       <!-- ================= GS-6 ================= -->
@@ -590,6 +799,7 @@ ORDER BY priority DESC</pre>
             <li>Decode a sprint name like <code>JET-2026.q4.3</code>.</li>
           </ul>
         </div>
+        <p class="one-thing"><span>Remember one thing</span>Refine on the Kanban board until it's Ready; only Ready work crosses to the sprint board.</p>
 
         <p>Your organization's standard template, which we call <strong>the Golden Template</strong>, gives every team the same structure. When you move teams, the board looks familiar and the reports mean the same thing. Today we only learn the words. Level 2 teaches you to run it.</p>
 
@@ -599,6 +809,26 @@ ORDER BY priority DESC</pre>
             <div class="flow"><span class="st todo">New Idea</span><span class="arr">→</span><span class="st todo">Product Refinement</span><span class="arr">→</span><span class="st todo">Team Refinement</span><span class="arr">→</span><span class="st todo">Ready</span></div></div>
           <div class="vs"><h4>🚀 Sprint Execution (Scrum)</h4><p>Committed work is delivered inside the active sprint.</p>
             <div class="flow"><span class="st todo">To Do</span><span class="arr">→</span><span class="st prog">Development</span><span class="arr">→</span><span class="st prog">Ready for eQE</span><span class="arr">→</span><span class="st prog">eQE Testing</span><span class="arr">→</span><span class="st prog">PO Review</span><span class="arr">→</span><span class="st prog">Ready for Release</span><span class="arr">→</span><span class="st done">Done</span></div></div>
+        </div>
+
+        <figure class="picture">
+          <figcaption class="pic-title"><span>Picture to remember</span><b>Ready work is the bridge between the two boards</b></figcaption>
+          <div class="pic-flow">
+            <div class="pic-node" style="--c:#7c4dce"><small>Backlog Readiness · Kanban</small><em>4</em><span>statuses, from New Idea to Ready</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node key" style="--c:#e9a400"><small>Ready buffer</small><em>2–3</em><span>sprints of Ready work, always waiting</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node" style="--c:#1a5fd6"><small>Sprint Execution · Scrum</small><em>7</em><span>statuses, from To Do to Done</span></div>
+          </div>
+          <p class="pic-cap">If the middle box runs dry, <b>sprint planning has nothing safe to pull in.</b></p>
+        </figure>
+
+        <div class="quick-check solo" data-id="gs-6-a">
+          <div class="q"><p class="prompt">A story reaches <em>Ready</em> on the Backlog Readiness board. What happens to it next?</p><div class="opts">
+            <button class="opt" type="button" data-hint="Development is a Sprint Execution status. Readiness work stops at Ready.">It moves on to Development on the same Kanban board</button>
+            <button class="opt" type="button" data-hint="Ready is a grey To Do status. Nothing has been built yet.">It counts as finished work in the team's reports</button>
+            <button class="opt" type="button" data-right>Sprint planning can pull it into a sprint</button>
+          </div><div class="why">Ready work waits in the buffer until the team commits to it in sprint planning. Then it's delivered on the Sprint Execution board.</div></div>
         </div>
 
         <figure class="shot">
@@ -646,6 +876,7 @@ ORDER BY priority DESC</pre>
             <button class="opt" type="button" data-hint="Ideas still need refining. The target is a buffer, not everything.">No. Every idea in the space should be Ready.</button>
           </div><div class="why">The Backlog Readiness board aims to always hold 2–3 sprints of Ready work, so refinement needs attention now.</div></div>
         </div>
+        <p class="muted">That's every Ground School lesson. Now fly them: the missions below put each one to work in the live sandbox.</p>
       </article>
 
       <hr>
@@ -666,6 +897,10 @@ ORDER BY priority DESC</pre>
             <li>On the Sprint Board, find the yellow card. What's its key, and what is <em>blocking</em> it?</li>
             <li>Open the <strong>Timeline</strong> tab. Which epic starts the latest?</li>
           </ol>
+          <p><b>Done looks like:</b> seven written answers, and both boards listed under <em>Starred</em> in your sidebar.</p>
+          <details class="hint"><summary>Hint 1 · Where to find the sprint goal</summary><p>Step 3 points you to the Backlog. Open the <em>Backlog</em> tab and look at the active sprint's header: the goal sits with the sprint name.</p></details>
+          <details class="hint"><summary>Hint 2 · What's blocking the yellow card</summary><p>Open the yellow card and scroll to <em>Linked work items</em>. The <em>is blocked by</em> row names the blocker, and the comment says why.</p></details>
+          <details class="hint answer"><summary>Show the answer</summary><p>The yellow card is <code>FLY-22</code>, blocked by <code>FLY-24</code>. Check your other six answers against the debrief below.</p></details>
           <details class="reveal"><summary>Show debrief</summary><div>
             <ol>
               <li><code>FLY</code></li>
@@ -697,6 +932,10 @@ ORDER BY priority DESC</pre>
             <li>Create it, then check it appears in your <a data-seat-board>seat board ↗</a> backlog. Add a comment on <em>your own</em> story that @mentions your neighbor and asks them to review the acceptance criteria.</li>
             <li>Swap with that neighbor. Score their story against INVEST and reply in a comment <em>on their story</em> with one improvement. Comments are the only thing you add to another seat.</li>
           </ol>
+          <p><b>Done looks like:</b> one story in your seat backlog with the <code>S{SEAT} · </code> prefix, the label <code>seat-{SEAT}</code>, a parent epic, at least three testable criteria and no story points, plus one review comment on your neighbor's story.</p>
+          <details class="hint"><summary>Hint 1 · Can't find Parent or Labels?</summary><p>Fill in what the Create dialog shows and create the story. Then open it and set <strong>Parent</strong> and <strong>Labels</strong> on the item itself.</p></details>
+          <details class="hint"><summary>Hint 2 · Is each criterion testable?</summary><p>Read each bullet and ask: could a tester answer yes or no? “Tab moves focus to the next seat” passes. “Easy to use” doesn't.</p></details>
+          <details class="hint answer"><summary>Show the answer</summary><p>A model story, and a query that finds yours, are in the debrief below.</p></details>
           <details class="reveal"><summary>Show debrief</summary><div>
             <p>A strong answer looks like this:</p>
             <ul>
@@ -725,6 +964,10 @@ ORDER BY priority DESC</pre>
             <li>Click <strong>Group</strong> and group by assignee. Which items in the sprint have <em>no assignee</em>? Is that a problem mid-sprint?</li>
             <li>Find the item that was carried over from an earlier sprint. (Hint: open each Development card and check its <em>Sprint</em> field for more than one sprint.)</li>
           </ol>
+          <p><b>Done looks like:</b> a six-line standup report, one line per question, each naming at least one key.</p>
+          <details class="hint"><summary>Hint 1 · Finding the unassigned items</summary><p>After you group by assignee, look for the group with no person's name on it. Count the sub-tasks too.</p></details>
+          <details class="hint"><summary>Hint 2 · Finding the carry-over</summary><p>Step 6 narrows it to Development cards. Open each one and read its <em>Sprint</em> field: one lists two sprints.</p></details>
+          <details class="hint answer"><summary>Show the answer</summary><p>The carry-over is <code>FLY-20</code>, in JET-2026.q4.2 and JET-2026.q4.3. The unassigned list and the other answers are in the debrief below.</p></details>
           <details class="reveal"><summary>Show debrief</summary><div>
             <ol>
               <li><code>FLY-21</code> “As a traveler, I get a push notification when my gate changes”, 8 points.</li>
@@ -751,6 +994,10 @@ ORDER BY priority DESC</pre>
             <li><b>Leg 3: Improve.</b> Open the story you created in GS-M2 on your seat (never a FLY item) and click <em>Improve Story</em>. Accept only the suggestions you agree with, and edit the rest.</li>
             <li>Write one sentence in a comment on your story: “Rovo suggested X; I kept / changed it because Y.”</li>
           </ol>
+          <p><b>Done looks like:</b> a note for each leg on what Rovo got right and what you had to check, and the one-sentence comment on your own story.</p>
+          <details class="hint"><summary>Hint 1 · Reading the generated JQL</summary><p>Line up each phrase of your question with one condition in the JQL. Anything left over on either side is a gap or an extra.</p></details>
+          <details class="hint"><summary>Hint 2 · The acceptance criteria question</summary><p>Is “has acceptance criteria” a field Jira stores, like status or Story Points? Or does someone have to read the description to judge it?</p></details>
+          <details class="hint answer"><summary>Show the answer</summary><p>JQL can't judge text, so Ask AI can't answer it reliably. Rovo Chat may point you to <code>FLY-42</code> as a lead to check. Full notes for every leg are in the debrief below.</p></details>
           <details class="reveal"><summary>Show debrief</summary><div>
             <ul>
               <li><b>Leg 1:</b> Summaries are good at the gist (next step: split the story; risk: slow rebooking API) but can drop specific numbers and who said what. If the number matters for your decision, read the source.</li>
@@ -830,7 +1077,7 @@ ORDER BY priority DESC</pre>
           <p class="prompt">6. Ask AI turned your question into JQL. What should you do before you share the results?</p>
           <div class="opts">
             <button class="opt" type="button">Nothing, as long as the number of results looks about right</button>
-            <button class="opt" data-right type="button">Read the JQL and check each condition matches your question</button>
+            <button class="opt" data-right type="button">Check every condition in the JQL against your question</button>
             <button class="opt" type="button">Run it two more times and check the results don't change</button>
             <button class="opt" type="button">Ask a teammate whether the list of results looks familiar</button>
           </div>
@@ -840,7 +1087,7 @@ ORDER BY priority DESC</pre>
           <p class="prompt">7. Can Rovo show you a Confluence page you don't have permission to view?</p>
           <div class="opts">
             <button class="opt" type="button">Yes. Rovo has admin access to all content</button>
-            <button class="opt" data-right type="button">No. Rovo respects your existing permissions</button>
+            <button class="opt" data-right type="button">No. Rovo uses only what you can open</button>
             <button class="opt" type="button">Yes, if a Jira item you can see links to it</button>
             <button class="opt" type="button">Only in Rovo Chat, not in Rovo Search</button>
           </div>
@@ -851,7 +1098,7 @@ ORDER BY priority DESC</pre>
           <div class="opts">
             <button class="opt" type="button">Work item keys such as FLY-36 and FLY-25</button>
             <button class="opt" type="button">The name and date of an upcoming release</button>
-            <button class="opt" data-right type="button">A password, API token or customer's personal data</button>
+            <button class="opt" data-right type="button">A password, token or customer personal data</button>
             <button class="opt" type="button">Your sprint name and the goal for that sprint</button>
           </div>
           <div class="why">Treat prompts like any shared workspace. Secrets and personal data never go in.</div>
@@ -861,23 +1108,25 @@ ORDER BY priority DESC</pre>
           <div class="opts">
             <button class="opt" data-right type="button">On the Backlog Readiness Kanban board</button>
             <button class="opt" type="button">On the Sprint Execution Scrum board</button>
-            <button class="opt" type="button">In a dashboard</button>
-            <button class="opt" type="button">In the release page</button>
+            <button class="opt" type="button">In a dashboard built for the product owner</button>
+            <button class="opt" type="button">On the release page for the next version</button>
           </div>
           <div class="why">Two boards: Kanban for readiness (New Idea → Product Refinement → Team Refinement → Ready), Scrum for delivery inside the sprint.</div>
         </div>
         <div class="q">
           <p class="prompt">10. What does the sprint name <code>JET-2026.q4.3</code> mean?</p>
           <div class="opts">
-            <button class="opt" type="button">Jetstream's 3rd release in 2026</button>
+            <button class="opt" type="button">Jetstream's third release, planned for Q4 2026</button>
             <button class="opt" data-right type="button">Team JET, year 2026, quarter 4, sprint 3</button>
-            <button class="opt" type="button">The 2026th sprint of team JET</button>
-            <button class="opt" type="button">Epic JET, story 4, sub-task 3</button>
+            <button class="opt" type="button">The 2026th sprint team JET has ever run</button>
+            <button class="opt" type="button">Epic JET, story 4, sub-task 3 in year 2026</button>
           </div>
           <div class="why">Format: &lt;TeamCode&gt;-&lt;Year&gt;.q&lt;Quarter&gt;.&lt;Sprint&gt;.</div>
         </div>
         <div class="quiz-score"><div><b>0 / 10</b> <span class="msg"></span></div><button class="btn btn-sm btn-primary retry" type="button">Retake checkride</button></div>
       </div>
+
+      <a class="next-up" href="rovo.html"><small>Next up · Rovo Flight Manual</small><b>Fly further with your AI co-pilot</b><span>Passing the checkride is the gate for Rovo. Next, learn when to use chat or an agent, write PILOT prompts, and verify every answer.</span></a>
 
       <div class="next-flight">
         <div><span class="eyebrow" style="color:var(--beacon)">Next flight</span><h3>Level 2 · First Officer</h3><p style="margin:0">The Golden Template in depth, JQL, dashboards, Rovo in the flow of work, and Zephyr.</p></div>
@@ -889,6 +1138,6 @@ ORDER BY priority DESC</pre>
 
 </main>
 <div id="site-footer"></div>
-<script src="assets/js/site.js?v=3"></script>
+<script src="assets/js/site.js?v=4"></script>
 </body>
 </html>

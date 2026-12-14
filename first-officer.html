@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=3">
+<link rel="stylesheet" href="assets/css/site.css?v=4">
 <link rel="icon" href="assets/img/favicon.svg">
 <style>
   .status-table td:first-child { white-space: nowrap; font-weight: 700; }
@@ -39,6 +39,7 @@
     <span class="eyebrow">Level 2 · Intermediate</span>
     <h1>First Officer: Working the Standard</h1>
     <p class="lede">You can find and update work. Now you'll fly the team's standard: the Golden Template's two-board model and workflow, real refinement and sprint planning, JQL you write yourself, dashboards that answer real questions, and test management with Zephyr.</p>
+    <div class="meta-row"><a class="chip navy slides-chip" href="slides-l2.html">▶ Slides</a></div>
     <div class="meta-row" style="margin-top:16px">
       <span class="chip navy">⏱ ~5 hours live</span>
       <span class="chip gold">Prereq: Level 1 checkride ≥ 80%</span>
@@ -81,6 +82,11 @@
     <p>Pick your seat in the top bar (you're on <b><span data-seat-label></span></b>). <b>FLY is read-only</b>: read it, search it, report on it and run Rovo on it, but never create, edit, move, link, flag or comment there. Everything you build goes in <b>your seat on the Hangar</b> (<a data-seat-board>open my seat board ↗</a>): summary prefix <code>S{SEAT} · </code>, label <code>seat-{SEAT}</code>. Filters, boards and dashboards you create get the <code>S{SEAT}</code> prefix too. Never touch another seat.</p>
   </div>
 
+  <div class="chat-msg" data-initials="SM" style="--c:#0f766e">
+    <p class="chat-head"><b>Scrum Master</b><span>Jetstream · 08:30</span></p>
+    <p>Welcome to Jetstream. We plan JET-2026.q4.4 next, with 24 points of capacity. The product owner says the Ready column holds "two clean sprints", and leadership wants to know whether Mobile 5.3 can ship on 15 Dec. By the end of this level you'll be able to check all three yourself.</p>
+  </div>
+
   <article class="lesson" id="fo-1">
     <h2><span class="lesson-code">FO-1</span> The Golden Template in depth</h2>
     <div class="meta-row"><span class="chip">45 min</span><span class="chip">Live demo + discussion</span><span class="chip gold">Backbone of Level 2</span></div>
@@ -93,6 +99,7 @@
         <li>Name a sprint correctly, and apply a Definition of Ready.</li>
       </ul>
     </div>
+    <p class="one-thing"><span>Remember one thing</span>A status is a promise: work moves on only when that status's exit criteria are true.</p>
 
     <div class="callout standard"><strong>Why this lesson anchors Level 2</strong>
       <p>The Golden Template is your organization's standard way to set up a Jira space. When every team uses the same hierarchy, statuses and naming, cross-team reporting works, people can move between teams without relearning Jira, and AI tools like Rovo and Claude get consistent data. Level 1 previews the vocabulary. Level 2 teaches you to operate it. Level 3 builds metrics on top of it.</p>
@@ -118,12 +125,31 @@
       <p>Some teams log problems as a Task with a <code>defect</code> label, or in a custom "Defect" field. Those items vanish from bug dashboards and cross-team quality metrics. The sandbox has one on purpose: <b>FLY-44 "Defect: login spinner never stops on slow 3G"</b> is a Task. You'll catch it in the JQL Simulator.</p>
     </div>
 
+    <figure class="picture">
+      <figcaption class="pic-title"><span>Picture to remember</span><b>Size decides the level; the job decides the type</b></figcaption>
+      <div class="pic-stack">
+        <div style="--c:#7c4dce"><b>Initiative · DTP-1</b><span>an outcome across several epics and quarters, rolled up in Plans</span></div>
+        <div style="--i:1;--c:#1a5fd6"><b>Epic · FLY-2</b><span>one capability over several sprints, with a start and a due date</span></div>
+        <div class="key" style="--i:2;--c:#138a5e"><b>Story · Task · Bug · Spike · Risk · Improvement</b><span>the everyday work; a story fits in one sprint and carries the points</span></div>
+        <div style="--i:3;--c:#e9a400"><b>Sub-task</b><span>one person's slice of a story or task, with no points</span></div>
+      </div>
+      <p class="pic-cap">Too big for one sprint? It belongs a level up, or it needs splitting. Something broken? <b>It's a Bug, whatever the summary says.</b></p>
+    </figure>
+
+    <div class="quick-check solo" data-id="fo-1-a">
+      <div class="q"><p class="prompt">Seat-map changes for travelers will take about five sprints across iOS and Android. Which work type holds them?</p><div class="opts">
+        <button class="opt" type="button" data-right>An Epic, with stories under it</button>
+        <button class="opt" type="button" data-hint="A Story fits in one sprint. Five sprints of work is a capability, so it sits a level up.">A Story, split into sub-tasks per platform</button>
+        <button class="opt" type="button" data-hint="Initiatives span several epics and quarters. One capability over a few sprints is an Epic.">An Initiative, since it spans several sprints</button>
+      </div><div class="why">An Epic is a body of work that delivers one capability over several sprints, like FLY-2. The stories under it each fit in one sprint, and Initiatives sit above several epics.</div></div>
+    </div>
+
     <h3>2. Two boards, one space</h3>
-    <p>The standard asks Scrum teams to keep <b>two boards</b> on the same space. Each board is just a saved filter plus a column layout. Same data, different lens.</p>
+    <p>The standard asks Scrum teams to keep <b>two boards</b> on the same space. Each board is just a saved filter plus a column layout. Same data, different lens. In the delivery columns, <b>eQE</b> means quality engineering: the people who test each story against its acceptance criteria.</p>
     <div class="two-boards">
       <div class="vs kanban"><h4>Backlog Readiness · Kanban</h4>
         <p><b>Purpose:</b> move ideas through discovery and refinement until they're truly ready.</p>
-        <ul><li>No sprint. Work flows continuously.</li><li>Columns: New Idea → Product Refinement → Team Refinement → Ready</li><li>WIP limits keep refinement focused (sandbox: 10 / 15)</li><li><b>Goal:</b> always hold <b>2–3 sprints of Ready work</b></li></ul></div>
+        <ul><li>No sprint. Work flows continuously.</li><li>Columns: New Idea → Product Refinement → Team Refinement → Ready</li><li>WIP (work-in-progress) limits keep refinement focused (sandbox: 10 / 15)</li><li><b>Goal:</b> always hold <b>2–3 sprints of Ready work</b></li></ul></div>
       <div class="vs"><h4>Sprint Execution · Scrum</h4>
         <p><b>Purpose:</b> deliver what the team committed to in the active sprint.</p>
         <ul><li>Tied to an active sprint the Scrum Master starts and ends</li><li>Columns: To Do → Development → Ready for eQE → eQE Testing → PO Review → Ready for Release → Done</li><li><b>Goal:</b> meet the sprint goal and finish committed work</li></ul></div>
@@ -132,7 +158,7 @@
     <figure class="shot"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>varoonsahgaltraining.atlassian.net/jira/software/c/projects/FLY/boards/3</span></div><img src="assets/img/board-sprint.jpg" alt="Jetstream Sprint Board showing the active sprint JET-2026.q4.3 across the Golden Template columns" loading="lazy"></div><figcaption>The Sprint Execution board for active sprint JET-2026.q4.3. FLY-22 is highlighted because it's flagged as an impediment.</figcaption></figure>
 
     <h3>3. The workflow: purpose and exit criteria</h3>
-    <p>A status tells everyone what's happening and what has to be true before the work moves on. Read the right-hand column as a contract. (<b>eQE</b> is quality engineering: the people who test each story against its acceptance criteria.)</p>
+    <p>A status tells everyone what's happening and what has to be true before the work moves on. Read the right-hand column as a contract.</p>
     <div class="flow" aria-label="Refinement workflow">
       <span class="st todo">New Idea</span><span class="arr">→</span><span class="st todo">Product Refinement</span><span class="arr">→</span><span class="st todo">Team Refinement</span><span class="arr">→</span><span class="st todo">Ready</span>
     </div>
@@ -160,6 +186,28 @@
     </div>
     <figure class="shot"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>varoonsahgaltraining.atlassian.net/browse/FLY-25</span></div><img src="assets/img/item-comments.jpg" alt="FLY-25 comment thread showing eQE failures and developer fixes" loading="lazy"></div><figcaption>FLY-25's history: Dev → eQE fail → Dev → eQE pass → PO Review. Comments carry the "why".</figcaption></figure>
 
+    <figure class="picture">
+      <figcaption class="pic-title"><span>Picture to remember</span><b>Two gates, one way back</b></figcaption>
+      <div class="pic-flow">
+        <div class="pic-node" style="--c:#1a5fd6"><small>Development</small><em>Build</em><span>reviewed, unit-tested, then queued in Ready for eQE</span></div>
+        <div class="pic-arrow" aria-hidden="true"></div>
+        <div class="pic-node key" style="--c:#e9a400"><small>eQE Testing</small><em>Pass?</em><span>fail → back to Development</span></div>
+        <div class="pic-arrow" aria-hidden="true"></div>
+        <div class="pic-node key" style="--c:#7c4dce"><small>PO Review</small><em>Accept?</em><span>not accepted → back to Development</span></div>
+        <div class="pic-arrow" aria-hidden="true"></div>
+        <div class="pic-node" style="--c:#138a5e"><small>Ready for Release</small><em>Ship</em><span>accepted, waiting to deploy</span></div>
+      </div>
+      <p class="pic-cap">A "no" at either gate sends the story back to Development. <b>FLY-25 went round the eQE loop twice</b> before it passed.</p>
+    </figure>
+
+    <div class="quick-check solo" data-id="fo-1-b">
+      <div class="q"><p class="prompt">eQE passes a story, but in PO Review the product owner says it misses the business need. Where does the story go?</p><div class="opts">
+        <button class="opt" type="button" data-hint="eQE already passed it. The gap is in business expectations, and closing it is development work.">Back to eQE Testing for another test run</button>
+        <button class="opt" type="button" data-right>Back to Development, with the PO's feedback</button>
+        <button class="opt" type="button" data-hint="Ready for Release means accepted. A product owner who says no hasn't accepted it.">On to Ready for Release, with a follow-up story</button>
+      </div><div class="why">PO Review has two exits: accepted moves on to Ready for Release, not accepted goes back to Development with feedback. The status table's right-hand column is the contract.</div></div>
+    </div>
+
     <h3>4. Board filters, quick filters and swimlanes</h3>
     <p>A board shows what its <b>filter</b> returns. The standard pattern scopes a sprint board to one team's committed work:</p>
 <pre data-jql data-label="Standard sprint board filter (Jetstream team)">-- The Team field is matched by the team's id, not its name.
@@ -180,7 +228,7 @@ ORDER BY Rank ASC</pre>
         <tr><td>Waiting on PO</td><td><code>status = "PO Review"</code></td></tr>
       </tbody>
     </table></div>
-    <p><b>Swimlanes by query</b> put blocked work at the top of the board so stand-up starts with it. Add a lane named "🚧 Blocked" with <code>labels = Blocked OR Flagged = Impediment</code>, and let everything else fall into the default lane. For larger initiatives, swimlanes by epic work well too.</p>
+    <p><b>Swimlanes</b> are horizontal rows across the board. <b>Swimlanes by query</b> put blocked work at the top of the board so stand-up starts with it. Add a lane named "🚧 Blocked" with <code>labels = Blocked OR Flagged = Impediment</code>, and let everything else fall into the default lane. For larger initiatives, swimlanes by epic work well too.</p>
 
     <h3>5. Sprint naming</h3>
     <p>Format: <code>&lt;TeamCode&gt;-&lt;Year&gt;.q&lt;Quarter&gt;.&lt;Sprint&gt;</code>. The sandbox team code is <b>JET</b>, so the active sprint is <b>JET-2026.q4.3</b>: team Jetstream, fiscal year 2026, quarter 4, third sprint.</p>
@@ -226,6 +274,7 @@ ORDER BY Rank ASC</pre>
         <button class="opt" type="button" data-right>The Team field matches the team's id, not its name.</button>
       </div><div class="why"><code>Team = "Jetstream"</code> is valid JQL but quietly returns nothing. Use the team's id, copied from its profile URL or from the clause basic search writes for you.</div></div>
     </div>
+    <p class="muted">Next, FO-2 takes the work sitting in Ready and turns it into a sprint plan the team can keep.</p>
   </article>
 
   <!-- ============================== FO-2 ============================== -->
@@ -236,6 +285,8 @@ ORDER BY Rank ASC</pre>
       <li>Choose an estimation approach and run planning poker.</li>
       <li>Plan a sprint against capacity with a clear sprint goal.</li>
       <li>Handle carry-over honestly.</li></ul></div>
+    <p class="one-thing"><span>Remember one thing</span>Plan from what the team finished, not from what it hopes to finish.</p>
+    <p>Refinement and planning decide what the team promises. Estimate together, plan from evidence, and the sprint goal still holds when surprises arrive.</p>
 
     <h3>Estimation approaches</h3>
     <div class="table-wrap"><table class="data">
@@ -250,16 +301,59 @@ ORDER BY Rank ASC</pre>
     <p>The planning poker deck. Points measure <b>size: complexity, volume, uncertainty</b>, not hours. Compare against a reference story everyone agrees is a "3".</p>
     <div class="fib" aria-label="Planning poker cards"><span>1</span><span>2</span><span>3</span><span>5</span><span>8</span><span>13</span><span>20</span><span class="q">?</span><span class="q">☕</span></div>
     <div class="callout tip"><strong>Planning poker in four moves</strong>
-      <p>1) PO reads the story and acceptance criteria. 2) Everyone votes privately. 3) Highest and lowest voters explain. 4) Re-vote once. Still split? Take the higher number or split the story. Anything at 13 or above should usually be split. The sandbox's <b>FLY-36</b> (13 points) has a comment suggesting exactly that.</p>
+      <ol style="margin:6px 0 8px;padding-left:20px">
+        <li>The PO (product owner) reads the story and its acceptance criteria.</li>
+        <li>Everyone votes privately.</li>
+        <li>The highest and lowest voters explain their reasoning.</li>
+        <li>Everyone re-votes once. Still split? Take the higher number or split the story.</li>
+      </ol>
+      <p>Anything at 13 or above should usually be split. The sandbox's <b>FLY-36</b> (13 points) has a comment suggesting exactly that.</p>
+    </div>
+
+    <figure class="picture">
+      <figcaption class="pic-title"><span>Picture to remember</span><b>Points size the work, not the worker</b></figcaption>
+      <div class="pic-vs">
+        <div class="bad"><b>Hours</b><ul><li>"How long will it take <i>me</i>?"</li><li>Different for every person who might pick it up</li></ul></div>
+        <div class="good"><b>Story points</b><ul><li>"How big is it next to our reference 3?"</li><li>Complexity, volume and uncertainty</li><li>One size, whoever builds it</li></ul></div>
+      </div>
+      <p class="pic-cap">Disagreement in poker is information: <b>the outliers explain, then everyone re-votes once.</b></p>
+    </figure>
+
+    <div class="quick-check solo" data-id="fo-2-a">
+      <div class="q"><p class="prompt">A senior developer says a story is "2 hours, so it's a 1". A newer teammate says "2 days". What settles it?</p><div class="opts">
+        <button class="opt" type="button" data-hint="Points measure size, not hours. Hours change with whoever picks the story up.">Convert the average of their hours into points</button>
+        <button class="opt" type="button" data-hint="Points size the work for the whole team, whoever ends up building it.">Go with the senior, who will probably build it</button>
+        <button class="opt" type="button" data-right>Size it against the team's reference 3</button>
+      </div><div class="why">Points measure size (complexity, volume, uncertainty), not anyone's hours. Comparing with a story everyone agrees is a 3 gives one team size, whoever does the work.</div></div>
     </div>
 
     <h3>Capacity basics</h3>
     <p>Start from <b>average velocity over the last 3 sprints</b>, then adjust for availability. If the team averages 30 points and one of five engineers is out for half the sprint, plan about 27. Leave room for unplanned work. If production support usually eats about 10%, plan about 24.</p>
+    <figure class="picture">
+      <figcaption class="pic-title"><span>Picture to remember</span><b>Capacity starts from history, then shrinks</b></figcaption>
+      <div class="pic-flow">
+        <div class="pic-node" style="--c:#1a5fd6"><small>Average velocity</small><em>30</em><span>last 3 sprints</span></div>
+        <div class="pic-op">−</div>
+        <div class="pic-node dim" style="--c:#e9a400"><small>Who's away</small><em>3</em><span>1 of 5 engineers out for half the sprint</span></div>
+        <div class="pic-op">−</div>
+        <div class="pic-node dim" style="--c:#d6203a"><small>Unplanned work</small><em>3</em><span>production support, about 10%</span></div>
+        <div class="pic-op">=</div>
+        <div class="pic-node key" style="--c:#138a5e"><small>Plan</small><em>24</em><span>the points you commit to</span></div>
+      </div>
+      <p class="pic-cap">Plan to the right-hand box, <b>never to your best sprint.</b></p>
+    </figure>
 <pre data-jql data-label="What's committed to the next sprint?">project = FLY AND sprint in futureSprints() AND sprint = "JET-2026.q4.4"
 ORDER BY Rank ASC</pre>
 
     <h3>Sprint goals</h3>
     <p>A goal is one sentence describing the <b>outcome</b>, not a list of tickets. The sandbox's active sprint goal is <i>"Gate change push alerts end-to-end in staging."</i> When scope has to change mid-sprint, protect the goal and drop the work that doesn't serve it.</p>
+    <div class="quick-check solo" data-id="fo-2-b">
+      <div class="q"><p class="prompt">Mid-sprint, an urgent 3-point fix must come in and the team is full. The goal is gate change push alerts. What leaves?</p><div class="opts">
+        <button class="opt" type="button" data-hint="Dropping goal work to protect the ticket count sacrifices the one outcome you promised.">The biggest push-alert story still open</button>
+        <button class="opt" type="button" data-right>Work that doesn't serve the goal</button>
+        <button class="opt" type="button" data-hint="Adding without removing overloads a full team, and the goal is what slips.">Nothing: the fix just shows as scope added</button>
+      </div><div class="why">When scope must change, protect the goal and drop the work that doesn't serve it. The goal is the outcome; the ticket list is only today's plan for reaching it.</div></div>
+    </div>
 
     <h3>Carry-over</h3>
     <p>Unfinished work at sprint end returns to the backlog or moves to the next sprint. Don't "close and recreate" it to make the chart look better. Carry-over is data. <b>FLY-20</b> has carried over from q4.2 into q4.3. JQL can find every case:</p>
@@ -294,6 +388,7 @@ ORDER BY Rank ASC</pre>
         <button class="opt" type="button" data-right>Move the same story to the next sprint or the backlog.</button>
       </div><div class="why">Carry-over is data: it shows planning accuracy. Moving the real item keeps its history and lets JQL find it later.</div></div>
     </div>
+    <p class="muted">Next, FO-3 gives you the JQL to check plans like this yourself: what's Ready, what's unestimated and what carried over.</p>
   </article>
 
   <!-- ============================== FO-3 ============================== -->
@@ -304,6 +399,8 @@ ORDER BY Rank ASC</pre>
       <li>Write queries with fields, operators, functions and ordering.</li>
       <li>Avoid the classic EMPTY and quoting traps.</li>
       <li>Save, share and subscribe to filters.</li></ul></div>
+    <p class="one-thing"><span>Remember one thing</span>Blank fields never match <code>!=</code> or <code>NOT IN</code>, so add <code>OR field is EMPTY</code> when you need them.</p>
+    <p>JQL is how you ask Jira a precise question. Every board, filter and dashboard in this level runs on it, so a small mistake here quietly breaks everything built on top.</p>
 
     <h3>The shape of every query</h3>
     <p><code>field operator value</code>, joined with <code>AND</code> / <code>OR</code>, optionally followed by <code>ORDER BY</code>. Use parentheses whenever you mix AND and OR.</p>
@@ -312,11 +409,19 @@ ORDER BY Rank ASC</pre>
       <tbody>
         <tr><td><code>=</code> / <code>!=</code></td><td><code>type = Bug</code></td><td>One value only</td></tr>
         <tr><td><code>IN</code> / <code>NOT IN</code></td><td><code>status in ("PO Review", "Ready for Release")</code></td><td>Lists. Quote multi-word values.</td></tr>
-        <tr><td><code>~</code> / <code>!~</code></td><td><code>summary ~ "boarding pass"</code></td><td>Text search with stemming, so it's fuzzy</td></tr>
+        <tr><td><code>~</code> / <code>!~</code></td><td><code>summary ~ "boarding pass"</code></td><td>Text search with stemming (it matches word forms such as pass and passes), so it's fuzzy</td></tr>
         <tr><td><code>IS EMPTY</code> / <code>IS NOT EMPTY</code></td><td><code>"Story Points" is EMPTY</code></td><td><code>= EMPTY</code> works too; <code>is EMPTY</code> reads more clearly</td></tr>
         <tr><td><code>&gt;</code> <code>&lt;</code> <code>&gt;=</code> <code>&lt;=</code></td><td><code>created &gt;= -7d</code></td><td>Relative dates: <code>-7d</code>, <code>-2w</code>, <code>-1h</code></td></tr>
       </tbody>
     </table></div>
+
+    <div class="quick-check solo" data-id="fo-3-a">
+      <div class="q"><p class="prompt">On a Monday morning you run <code>created &gt;= -7d</code> and <code>created &gt;= startOfWeek()</code>. Which returns more items?</p><div class="opts">
+        <button class="opt" type="button" data-right><code>-7d</code>: it reaches back a full seven days</button>
+        <button class="opt" type="button" data-hint="startOfWeek() begins at the start of the current week, which on a Monday has barely begun."><code>startOfWeek()</code>: it covers the whole week</button>
+        <button class="opt" type="button" data-hint="-7d counts back seven days from now, into last week. startOfWeek() stops at this week's start.">Neither: on a Monday they return the same items</button>
+      </div><div class="why">Relative dates count back from now, so <code>-7d</code> always spans seven days. <code>startOfWeek()</code> resets at the start of the current week, so early in the week it covers very little.</div></div>
+    </div>
 
     <h3>Runnable examples (try each one)</h3>
 <pre data-jql data-label="My open work, most urgent first">project = FLY AND assignee = currentUser() AND statusCategory != Done
@@ -334,6 +439,23 @@ project = FLY AND assignee in membersOf("jira-software-users") AND statusCategor
 
     <div class="callout danger"><strong>The EMPTY trap</strong>
       <p><code>labels != Blocked</code> does <b>not</b> return items that have no labels at all. Empty values never match <code>!=</code> or <code>NOT IN</code>. Write it as <code>(labels != Blocked OR labels is EMPTY)</code>.</p>
+    </div>
+
+    <figure class="picture">
+      <figcaption class="pic-title"><span>Picture to remember</span><b>"Not Blocked" means two groups: other labels, and no labels</b></figcaption>
+      <div class="pic-vs">
+        <div class="bad"><b>Looks right</b><p><code>labels != Blocked</code></p><ul><li>Finds items with other labels</li><li>Silently drops every item with <b>no labels at all</b></li></ul></div>
+        <div class="good"><b>Is right</b><p><code>(labels != Blocked OR labels is EMPTY)</code></p><ul><li>Finds items with other labels</li><li>And the unlabeled ones, most of FLY's backlog</li></ul></div>
+      </div>
+      <p class="pic-cap">An empty field never equals anything, so it never "doesn't equal" anything either. <b>Ask for the blanks out loud.</b></p>
+    </figure>
+
+    <div class="quick-check solo" data-id="fo-3-b">
+      <div class="q"><p class="prompt">An "everyone else's work" filter uses <code>assignee != currentUser()</code>. Unassigned items are missing from it. Why?</p><div class="opts">
+        <button class="opt" type="button" data-hint="currentUser() works in any query. The missing items have no assignee at all."><code>currentUser()</code> only works in a saved filter</button>
+        <button class="opt" type="button" data-right><code>!=</code> never matches an empty field</button>
+        <button class="opt" type="button" data-hint="NOT IN skips empty values too. You need OR assignee is EMPTY.">The query needs <code>NOT IN</code> instead of <code>!=</code></button>
+      </div><div class="why">Empty values never match <code>!=</code> or <code>NOT IN</code>. Ask for the blanks explicitly: <code>(assignee != currentUser() OR assignee is EMPTY)</code>.</div></div>
     </div>
     <div class="callout warn"><strong>Quote multi-word values</strong>
       <p><code>status = Ready for eQE</code> fails. <code>status = "Ready for eQE"</code> works. Custom fields with spaces need quotes too: <code>"Story Points"</code>. You can also use the ID: <code>cf[10036]</code>.</p>
@@ -374,6 +496,7 @@ project = FLY AND assignee in membersOf("jira-software-users") AND statusCategor
         <button class="opt" type="button" data-right>Share the saved filter with the space or their group.</button>
       </div><div class="why">Gadgets show what the viewer's access allows. If the filter isn't shared with them, the gadget shows nothing.</div></div>
     </div>
+    <p class="muted">Next, FO-4 puts saved filters to work in reports and dashboards that answer the questions people actually ask.</p>
   </article>
 
   <!-- ============================== FO-4 ============================== -->
@@ -385,6 +508,8 @@ project = FLY AND assignee in membersOf("jira-software-users") AND statusCategor
       <li>Read velocity and burndown critically.</li>
       <li>Build a dashboard from saved filters and gadgets.</li>
       <li>Read a finished team dashboard and say what each gadget is telling you.</li></ul></div>
+    <p class="one-thing"><span>Remember one thing</span>Build the filter first: a dashboard is only as honest as the JQL behind it.</p>
+    <p>Reports and dashboards are how people outside the team see your work. Pick the wrong report, or build on a sloppy filter, and you'll answer the wrong question with confidence.</p>
 
     <div class="table-wrap"><table class="data">
       <thead><tr><th>Report</th><th>Answers the question…</th><th>Watch out for</th></tr></thead>
@@ -397,6 +522,26 @@ project = FLY AND assignee in membersOf("jira-software-users") AND statusCategor
         <tr><td>Control / cycle time</td><td>How long does work take from start to done?</td><td>Outliers matter more than the average</td></tr>
       </tbody>
     </table></div>
+
+    <figure class="picture">
+      <figcaption class="pic-title"><span>Picture to remember</span><b>Start from the question, then pick the report</b></figcaption>
+      <div class="pic-stack">
+        <div style="--c:#1a5fd6"><b>Burndown</b><span>Are we on track to finish this sprint?</span></div>
+        <div style="--c:#138a5e"><b>Velocity</b><span>How much do we usually finish? (the input to capacity)</span></div>
+        <div style="--c:#7c4dce"><b>Release burndown</b><span>How many sprints until this version is done?</span></div>
+        <div style="--c:#e9a400"><b>Cumulative flow</b><span>Where is work piling up?</span></div>
+        <div style="--c:#d6203a"><b>Control chart</b><span>How long does work take from start to done?</span></div>
+      </div>
+      <p class="pic-cap">The sprint report fills in the detail: <b>what finished, what was added and what got pushed out.</b></p>
+    </figure>
+
+    <div class="quick-check solo" data-id="fo-4-a">
+      <div class="q"><p class="prompt">Leadership asks how many more sprints Mobile 5.3 needs. Which report answers that, and what must be true first?</p><div class="opts">
+        <button class="opt" type="button" data-hint="Velocity says what you usually finish, not which work belongs to Mobile 5.3. The release report tracks the version itself.">Velocity chart: divide what's left by the average</button>
+        <button class="opt" type="button" data-right>Release burndown, once fix versions are set</button>
+        <button class="opt" type="button" data-hint="The sprint report covers one sprint, not a version that spans several.">Sprint report for the active sprint</button>
+      </div><div class="why">The release burndown forecasts how many sprints a version needs, but only if fix versions are set consistently. Work with no fix version is invisible to it.</div></div>
+    </div>
 
     <figure class="shot"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>varoonsahgaltraining.atlassian.net/jira/software/c/projects/FLY/boards/3/reports/velocity</span></div><img src="assets/img/velocity.jpg" alt="Velocity report showing JET-2026.q4.1 commitment 5 completed 31 and JET-2026.q4.2 commitment 0 completed 29, average 30" loading="lazy"></div><figcaption>The sandbox velocity chart. Something is off with "commitment". You'll investigate it in mission FO-M5, then go deeper in the <a href="velocity.html">Velocity Lab</a>.</figcaption></figure>
     <div class="callout tip"><strong>Go deeper: the Velocity Lab</strong><p>Velocity is the most misread chart in Jira. The <a href="velocity.html">Velocity Lab</a> takes it apart with six engineered sprints on the read-only <em>Velocity Forensics</em> board: scope creep, mid-sprint re-estimates, carry-over, the "Ready for Release isn't Done" trap, sub-task points and a backdated start date. Then you run your own sprints on your seat board and predict the chart before you open it.</p></div>
@@ -425,6 +570,13 @@ project = FLY AND assignee in membersOf("jira-software-users") AND statusCategor
         <tr><td><b>Average time in status</b></td><td>Where does work wait longest?</td><td>Pair it with the bounce-back chart: many visits <em>and</em> long waits in the same status is your bottleneck.</td></tr>
       </tbody>
     </table></div>
+    <div class="quick-check solo" data-id="fo-4-b">
+      <div class="q"><p class="prompt">In the status × epic gadget, one row is FLY-21, a story, not an epic. Why is it there?</p><div class="opts">
+        <button class="opt" type="button" data-hint="It's still a story. The gadget groups sprint work by parent, whatever the parent's type.">It was converted to an epic during the sprint</button>
+        <button class="opt" type="button" data-hint="Flagged items have their own Impediments gadget. This table groups sprint work by parent.">The gadget gives every flagged item its own row</button>
+        <button class="opt" type="button" data-right>Its sub-tasks are in the sprint too</button>
+      </div><div class="why">The gadget groups sprint work by parent. A sub-task's parent is its story, so FLY-21 appears as a row next to the epics.</div></div>
+    </div>
     <figure class="shot"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>varoonsahgaltraining.atlassian.net/jira/dashboards/10001</span></div><img src="assets/img/jfs-dashboard-gadgets.jpg" alt="Lower half of the JFS Jetstream Flight Deck: an Average number of times in status line chart labeled bounce-back signal, and a Mobile 5.3 release gate list of seven items led by FLY-50, FLY-26 and FLY-21" loading="lazy"></div><figcaption>Lower half. Left: <b>Average number of times in status</b>, the bounce-back signal, which only counts resolved items from the last 30 days. Right: <b>Mobile 5.3 release gate</b>, seven items, led by the FLY-50 crash on names with an apostrophe.</figcaption></figure>
     <div class="callout captain"><strong>From the flight deck</strong><p>Read the gadget footers. "Average number of times in status" says it covers <em>resolved</em> items from the past 30 days, so a story that's bouncing right now won't show until it's done. A chart is only as honest as its small print.</p></div>
     <p>The filters behind the gadgets are below. Run any of them, then open the gadget and compare. They should match.</p>
@@ -476,6 +628,7 @@ ORDER BY priority DESC</pre>
         <button class="opt" type="button" data-hint="It isn't limited to bugs. Read the footer for what it really counts.">The gadget only counts Bugs, and this item is a Story.</button>
       </div><div class="why">The footer says it covers resolved items from the past 30 days, so work that's bouncing right now appears only once it's done.</div></div>
     </div>
+    <p class="muted">Next, FO-5 brings Rovo into the same routine: drafting the JQL and tidying the stories behind these dashboards.</p>
   </article>
 
   <!-- ============================== FO-5 ============================== -->
@@ -485,10 +638,37 @@ ORDER BY priority DESC</pre>
     <div class="objectives"><h4>Objectives</h4><ul>
       <li>Use AI search to draft JQL, then verify it.</li>
       <li>Summarize long work items and improve story quality with Rovo.</li></ul></div>
+    <p class="one-thing"><span>Remember one thing</span>Rovo drafts, you decide: read the JQL and edit the suggestions before you trust them.</p>
     <p>At Level 2 you use Rovo <i>inside</i> the standard: to draft JQL, summarize threads before refinement, and tighten stories before they reach Ready. The full playbook, including chat vs agents, prompt patterns and governance, is on the <a href="rovo.html">Rovo page</a>.</p>
     <figure class="shot"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>varoonsahgaltraining.atlassian.net/issues</span></div><img src="assets/img/rovo-nl-jql-ready.jpg" alt="Jira AI search turning a plain-English question into JQL with cf[10036] IS EMPTY" loading="lazy"></div><figcaption>Plain English in, JQL out. Here it correctly found FLY-43, the Ready story with no points. Note the "Uses AI. Verify results." line.</figcaption></figure>
     <div class="callout rovo"><strong>Three Rovo habits for refinement</strong>
-      <p><b>1.</b> Before Team Refinement, click <b>Summarize</b> on any item with a long comment thread. <b>2.</b> Use <b>Improve Story</b> to suggest missing acceptance criteria, then edit the suggestions yourself. <b>3.</b> Ask AI search for hygiene lists ("Ready stories with no points") and <b>read the generated JQL</b> before you trust the results.</p>
+      <ol style="margin:6px 0 0;padding-left:20px">
+        <li>Before Team Refinement, click <b>Summarize</b> on any item with a long comment thread.</li>
+        <li>Use <b>Improve Story</b> to suggest missing acceptance criteria, then edit the suggestions yourself.</li>
+        <li>Ask AI search for hygiene lists ("Ready stories with no points") and <b>read the generated JQL</b> before you trust the results.</li>
+      </ol>
+    </div>
+
+    <figure class="picture">
+      <figcaption class="pic-title"><span>Picture to remember</span><b>Rovo drafts, you decide</b></figcaption>
+      <div class="pic-flow">
+        <div class="pic-node" style="--c:#7c4dce"><small>Step 1 · you</small><em>Ask</em><span>"Ready stories with no points"</span></div>
+        <div class="pic-arrow" aria-hidden="true"></div>
+        <div class="pic-node" style="--c:#1a5fd6"><small>Step 2 · Rovo</small><em>Draft</em><span>JQL such as <code>cf[10036] IS EMPTY</code>, a summary, or acceptance criteria</span></div>
+        <div class="pic-arrow" aria-hidden="true"></div>
+        <div class="pic-node key" style="--c:#e9a400"><small>Step 3 · you</small><em>Check</em><span>read the query, the summary, each criterion</span></div>
+        <div class="pic-arrow" aria-hidden="true"></div>
+        <div class="pic-node" style="--c:#138a5e"><small>Step 4 · you</small><em>Use</em><span>here: FLY-43, the Ready story with no points</span></div>
+      </div>
+      <p class="pic-cap">Step 3 is the one the screen reminds you about: <b>"Uses AI. Verify results."</b></p>
+    </figure>
+
+    <div class="quick-check solo" data-id="fo-5-a">
+      <div class="q"><p class="prompt">Improve Story suggests four acceptance criteria for a story that had none. What's your next step?</p><div class="opts">
+        <button class="opt" type="button" data-hint="Rovo only knows what's written down. Business rules nobody recorded can't appear in its suggestions.">Accept them all; Rovo has read the whole item</button>
+        <button class="opt" type="button" data-right>Edit each one until eQE could test it</button>
+        <button class="opt" type="button" data-hint="Criteria tick one Definition of Ready box. They still need your edit, an estimate and known dependencies.">Move the story to Ready, since it now has criteria</button>
+      </div><div class="why">Improve Story drafts; you decide. The Definition of Ready asks for acceptance criteria eQE can test, so edit each suggestion until it is, then carry on with refinement.</div></div>
     </div>
 
     <aside class="takeaways" aria-label="Key takeaways">
@@ -512,6 +692,7 @@ ORDER BY priority DESC</pre>
         <button class="opt" type="button" data-hint="Comments are the item's history. Summarize them; don't remove them.">Ask the PO to delete old comments so the thread is shorter.</button>
       </div><div class="why">Summarize is built for long threads: everyone arrives at refinement knowing the story so far.</div></div>
     </div>
+    <p class="muted">Next, FO-6 follows the story into testing, where Zephyr ties acceptance criteria to test results.</p>
   </article>
 
   <!-- ============================== FO-6 ============================== -->
@@ -522,6 +703,8 @@ ORDER BY priority DESC</pre>
       <li>Explain test cases, test cycles and executions.</li>
       <li>Link tests to stories for traceability.</li>
       <li>Raise a Bug from a failed test step.</li></ul></div>
+    <p class="one-thing"><span>Remember one thing</span>Raise a failed test's Bug from the execution, so story, test and bug stay linked.</p>
+    <p>Testing is where acceptance criteria meet reality. Zephyr records which tests cover each story and what happened when they ran, so a bounce-back arrives with evidence attached.</p>
     <div class="callout warn"><strong>Before class</strong>
       <p>Zephyr (by SmartBear) is a <b>Marketplace app</b>, not built-in Jira. Your instance must have it installed and you need a Zephyr license seat. Menu names and screens differ slightly between editions and versions, so the instructor will show the exact path in your instance.</p>
     </div>
@@ -534,6 +717,28 @@ ORDER BY priority DESC</pre>
         <tr><td>Traceability / coverage</td><td>Links between stories ↔ tests ↔ executions ↔ bugs</td><td>FLY-21 is covered by 3 tests, 1 failing</td></tr>
       </tbody>
     </table></div>
+
+    <figure class="picture">
+      <figcaption class="pic-title"><span>Picture to remember</span><b>Traceability is a chain: break one link and coverage lies</b></figcaption>
+      <div class="pic-flow">
+        <div class="pic-node" style="--c:#1a5fd6"><small>Story</small><em>FLY-21</em><span>its acceptance criteria</span></div>
+        <div class="pic-arrow" aria-hidden="true"></div>
+        <div class="pic-node" style="--c:#7c4dce"><small>Test cases</small><em>3</em><span>each quotes a criterion</span></div>
+        <div class="pic-arrow" aria-hidden="true"></div>
+        <div class="pic-node" style="--c:#e9a400"><small>Executions</small><em>1 fail</em><span>one run of a case, one result</span></div>
+        <div class="pic-arrow" aria-hidden="true"></div>
+        <div class="pic-node key" style="--c:#d6203a"><small>Bug</small><em>Linked</em><span>raised from the failed execution</span></div>
+      </div>
+      <p class="pic-cap">Raise the Bug anywhere else and <b>the path from story to failure is gone.</b></p>
+    </figure>
+
+    <div class="quick-check solo" data-id="fo-6-a">
+      <div class="q"><p class="prompt">The eQE lead runs one test case on an iOS device and an Android device in the same cycle. How many executions?</p><div class="opts">
+        <button class="opt" type="button" data-hint="Each execution is one run with one result. Two runs means two executions.">One execution that records two results</button>
+        <button class="opt" type="button" data-right>Two executions of the same case</button>
+        <button class="opt" type="button" data-hint="The steps and expected results are the same, so it's one reusable case run twice.">Two test cases, one for each device</button>
+      </div><div class="why">A test case is the reusable steps; an execution is one run of it in a cycle, with one result. Two devices means two runs, so two executions.</div></div>
+    </div>
     <h3>How it maps to the workflow</h3>
     <div class="flow">
       <span class="st prog">Development</span><span class="arr">→ tests written alongside →</span><span class="st prog">Ready for eQE</span><span class="arr">→ cycle executed in →</span><span class="st prog">eQE Testing</span><span class="arr">→ all pass →</span><span class="st prog">PO Review</span>
@@ -562,6 +767,7 @@ ORDER BY priority DESC</pre>
         <button class="opt" type="button" data-right>Back to Development, with the linked Bug</button>
       </div><div class="why">A failed test sends the story back to Development, with the Bug raised from the execution. That bounce-back is the quality signal you'll measure in Level 3.</div></div>
     </div>
+    <p class="muted">That's the last lesson. The missions below put all six to work on the live sandbox.</p>
   </article>
 
   <hr>
@@ -584,6 +790,10 @@ ORDER BY priority DESC</pre>
         <li>Add quick filters: My items (<code>assignee = currentUser()</code>), Impediments (<code>Flagged = Impediment</code>), Blocked (<code>labels = Blocked</code>), Bugs (<code>type = Bug</code>) and Unestimated (<code>"Story Points" is EMPTY</code>). Add a "🚧 Blocked" swimlane by query.</li>
         <li>Write down your team's next sprint name for quarter 4, but <b>don't create or start sprints on this practice board</b>. It shares items with your seat board, and sprints belong to the <a href="velocity.html">Velocity Lab</a>.</li>
       </ol>
+      <p><b>Done looks like:</b> two boards located in HGR (or the same spec on paper). The Kanban board shows only FLY's four refinement columns, with WIP limits. The Scrum board shows only your <code>seat-{SEAT}</code> items, with five quick filters and a Blocked swimlane. Your next sprint name is written down.</p>
+      <details class="hint"><summary>Hint 1 · Where to start</summary><p>Save each filter from the search page first, then share it with the HGR space. When you create a board, choose to build it from an existing saved filter and set its location to Hangar (Student Practice).</p></details>
+      <details class="hint"><summary>Hint 2 · Columns and limits</summary><p>Columns, WIP limits, quick filters and swimlanes all live in the board's settings (open the ••• menu on the board). A status you don't map to a column sits in Unmapped and is invisible on the board.</p></details>
+      <details class="hint answer"><summary>Show the answer</summary><p>Readiness board: New Idea | Product Refinement | Team Refinement | Ready, with every delivery status left unmapped and Max limits of 10 and 15. Sprint board: To Do | In Progress | Ready for Release | Done. The Debrief below explains each check, including why a board can show no work items.</p></details>
       <details class="reveal"><summary>Debrief</summary><div>
         <p>Checks: (1) Unmapped statuses are invisible on a board. If a Ready item disappears from sprint planning, Ready isn't mapped on the Scrum board. (2) The Kanban board must <i>not</i> include delivery statuses, or it becomes a second sprint board. (3) Sprint name example for seat 07: <code>S07-2026.q4.1</code>. (4) Boards inherit the filter's sharing. If a teammate sees "no work items", share the filter. (5) A board located in one space can show items from another, and dragging a card changes the <em>real</em> item. That's why FLY is Browse-only for students.</p>
         <p>Bonus: why might a Team-field filter (<code>Team = "S{SEAT} Team"</code>) be better than a component or label? It survives re-orgs, shows in Plans, and the standard uses it. One catch: in JQL the Team field takes the team's <b>id</b>, not its name, so <code>Team = "S{SEAT} Team"</code> runs without an error and returns nothing.</p>
@@ -604,6 +814,10 @@ ORDER BY priority DESC</pre>
 <pre data-jql data-label="Ready items with an unresolved blocker">project = FLY AND status = Ready AND issueLinkType = "is blocked by"</pre></li>
         <li>For each failing item, write the refinement action: who does what before it can be Ready again. Post your three actions as one comment on <b>your seat epic</b> (<em>S{SEAT} · Meal Pre-order</em>), not on the FLY items.</li>
       </ol>
+      <p><b>Done looks like:</b> one comment on your seat epic naming each item that isn't really Ready, with the refinement action and who owns it.</p>
+      <details class="hint"><summary>Hint 1 · Start with the queries</summary><p>Run the two JQL checks in step 3 first. Each one finds a suspect in seconds.</p></details>
+      <details class="hint"><summary>Hint 2 · The one JQL can't find</summary><p>The third suspect has points and no blocker. Open the remaining Ready items one by one and look for an acceptance criteria section in each description.</p></details>
+      <details class="hint answer"><summary>Show the answer</summary><p>Three items: FLY-43 (no points), FLY-31 (blocked by an unfinished spike) and FLY-42 (no acceptance criteria). The Debrief gives the refinement action for each.</p></details>
       <details class="reveal"><summary>Debrief: the three suspects</summary><div>
         <p><b>FLY-42</b> (audit log of gate changes): 5 points, but <b>no acceptance criteria</b>. Text search can't reliably find a missing section, which is why the DoR is a human checklist. Action: PO adds AC, then it goes back through Team Refinement.</p>
         <p><b>FLY-43</b> (dynamic type / large fonts): has AC but <b>no Story Points</b>. Action: estimate in the next Team Refinement.</p>
@@ -624,6 +838,10 @@ ORDER BY priority DESC</pre>
         <li>Note the dependency: <b>FLY-33</b> (spike) blocks <b>FLY-31</b>.</li>
         <li>Write a one-sentence sprint goal, list your committed items with points, and list what you deferred and why. Post it as a comment on your seat epic. <b>Don't move FLY items between sprints</b>: 19 classmates are planning the same sprint.</li>
       </ol>
+      <p><b>Done looks like:</b> a comment on your seat epic with a one-sentence goal, your committed items with points (24 or fewer in total), and what you deferred and why.</p>
+      <details class="hint"><summary>Hint 1 · Add it up</summary><p>Total the points already in JET-2026.q4.4 and compare them with 24. Fitting isn't the whole question, so read what the urgent-work query returns.</p></details>
+      <details class="hint"><summary>Hint 2 · Read the results</summary><p>An item that is Highest priority, customer-reported and already overdue outranks a nice-to-have. Then ask what happens to FLY-31 if spike FLY-33 lands late.</p></details>
+      <details class="hint answer"><summary>Show the answer</summary><p>Bring FLY-50 in, schedule FLY-33 first, and either keep FLY-31 with the risk said out loud or defer it until the spike answers. The Debrief shows two defensible plans with totals.</p></details>
       <details class="reveal"><summary>Debrief: one defensible plan (there are others)</summary><div>
         <p>The sprint holds FLY-31 (8), FLY-32 (5), FLY-33 (3), FLY-34 (5) and FLY-35 (2) = <b>23 points</b>. It fits, but two things should change the plan:</p>
         <ul>
@@ -653,6 +871,10 @@ ORDER BY priority DESC</pre>
 <pre data-jql data-label="F4 · Blocked or flagged in the release">project = FLY AND fixVersion = "Mobile 5.3" AND (labels = Blocked OR Flagged = Impediment OR issueLinkType = "is blocked by")</pre></li>
         <li>Share the dashboard with the space, then view it in a private window, or ask a peer, to confirm the gadgets render.</li>
       </ol>
+      <p><b>Done looks like:</b> a dashboard named <i>S{SEAT} · Mobile 5.3 readiness</i>, shared with the space, with four gadgets on four shared <code>S{SEAT} ·</code> filters, and a peer who can open it and see data.</p>
+      <details class="hint"><summary>Hint 1 · Filters first</summary><p>Save and share all four filters before you add any gadget. A gadget can only show a filter its viewer is allowed to see.</p></details>
+      <details class="hint"><summary>Hint 2 · Check your numbers</summary><p>Run F2, then open the <b>Mobile 5.3 release gate</b> gadget on the reference <a href="#fo-4-tour">JFS · Jetstream Flight Deck</a>. Both should list the same keys.</p></details>
+      <details class="hint answer"><summary>Show the answer</summary><p>F1 returns 8 items, F2 returns 7, F3 returns 3 and F4 returns 1 (FLY-21). The Debrief lists the keys and the questions to ask next.</p></details>
       <details class="reveal"><summary>Debrief</summary><div>
         <p>Expected today: F1 = FLY-21, 24, 25, 26, 27, 34, 35, 50; F2 = FLY-21, 24, 25, 26, 34, 35, 50; F3 = FLY-25, 27, 50; F4 = FLY-21 (blocked by FLY-17). Notice what's <b>not</b> there: <b>FLY-23</b> was in Mobile 5.3 until the PO moved it to Gate Ops 1.0 (read its comment). A scope gadget can't show what left the release. You need history JQL for that (Simulator challenge S2: <code>fixVersion WAS "Mobile 5.3" AND (fixVersion != "Mobile 5.3" OR fixVersion is EMPTY)</code>). Also note that FLY-26 was escalated to Highest during the release. Then compare your F2 with the <b>Mobile 5.3 release gate</b> gadget on the reference <a href="#fo-4-tour">JFS · Jetstream Flight Deck</a>: the same seven keys.</p>
         <p>Ask whether anything that should be in the release is missing. <b>FLY-50</b> (crash) is tagged Mobile 5.3, but its duplicate <b>FLY-51</b> has no fix version. Release scope is only as good as the fix-version discipline. Second question: does F2 include sub-tasks? Sub-tasks don't inherit fix versions, so add <code>OR parent in (…)</code> logic or rely on parent status.</p>
@@ -670,6 +892,10 @@ ORDER BY priority DESC</pre>
         <li>List at least three things that could make <i>commitment</i> look this low.</li>
         <li>Write the two-sentence note you'd send the director.</li>
       </ol>
+      <p><b>Done looks like:</b> at least three possible causes, and a two-sentence note that names the likely cause and the number to plan with.</p>
+      <details class="hint"><summary>Hint 1 · Where to look</summary><p>In the sprint report, an asterisk (*) after a key means it joined after the sprint started. Count them in JET-2026.q4.1 and find the one key without one.</p></details>
+      <details class="hint"><summary>Hint 2 · The rule</summary><p>Commitment adds up the estimates of items that were in the sprint at the moment it started. Compare the sprint's start time with when the items were added.</p></details>
+      <details class="hint answer"><summary>Show the answer</summary><p>Only FLY-7 (5 points) was in the sprint before the stored start, so commitment counted 5. The Debrief explains the minute-precision cause and gives a sample note.</p></details>
       <details class="reveal"><summary>Debrief</summary><div>
         <p>Commitment = the estimate of work in the sprint <b>at the moment it started</b>. It looks tiny when: (1) items were added to the sprint <b>after</b> it started; (2) story points were filled in <b>after</b> start, so the at-start estimate was empty; (3) the board's estimation field differs from the field the team fills in; (4) sprints were started before planning was finished. <b>Verified cause in this sandbox:</b> the sprint report for JET-2026.q4.1 shows a start of 18:20:00. Jira stores sprint start at minute precision, and the seed script added the items a few seconds <em>after</em> 18:20:00, in the same minute. Every item except FLY-7 got an asterisk (added after start), so commitment counted only FLY-7's 5 points. In q4.2, all of them did, so commitment was 0. The <a href="velocity.html">Velocity Lab</a> reproduces this on purpose (Scenario F, the backdated start) along with five other traps.</p>
         <p>Sample note: <i>"The 6× gap is a data artifact. Work was added to the sprints seconds after they started, so Jira counts it as scope added and commitment is understated. Completed is about 30 points per sprint, and that's the number to plan with."</i> The habit: finish planning, then start the sprint.</p>
@@ -689,6 +915,10 @@ ORDER BY priority DESC</pre>
         <li>In Zephyr: link each test case to <em>your seat story</em>, add them to a cycle <code>S{SEAT} · Mobile 5.3 – eQE</code>, and execute one.</li>
         <li>Fail one step on purpose and raise a <b>Bug</b> from the execution, in HGR, with label <code>seat-{SEAT}</code>. Confirm it's linked to your seat story, not to FLY-21.</li>
       </ol>
+      <p><b>Done looks like:</b> three test cases linked to your seat story, a cycle <code>S{SEAT} · Mobile 5.3 – eQE</code> with at least one execution, and a Bug in HGR raised from a failed step and linked to your seat story. Without Zephyr: the three test cases written in the Debrief's table format.</p>
+      <details class="hint"><summary>Hint 1 · Where to look</summary><p>FLY-21's comments describe the Android failure that caused the bounce. One of your tests must recreate those exact conditions.</p></details>
+      <details class="hint"><summary>Hint 2 · Shape of a test</summary><p>Write each test as name, precondition, steps and expected result, and quote the acceptance criterion it covers.</p></details>
+      <details class="hint answer"><summary>Show the answer</summary><p>Cover alert latency, the old → new gate text on a backgrounded Android app, and duplicate alerts. The Debrief has all three written out.</p></details>
       <details class="reveal"><summary>Debrief: example test cases</summary><div>
         <div class="table-wrap"><table class="data">
           <thead><tr><th>Test</th><th>Steps</th><th>Expected</th></tr></thead>
@@ -716,13 +946,13 @@ ORDER BY priority DESC</pre>
   <div class="quiz" data-id="fo" data-pass="80" data-miles="800">
     <div class="q"><p class="prompt">1. What is the Backlog Readiness Kanban board's goal?</p><div class="opts">
       <button class="opt" type="button">Track the active sprint's progress for stand-up</button>
-      <button class="opt" data-right type="button">Keep roughly 2–3 sprints of Ready work at all times</button>
+      <button class="opt" data-right type="button">Keep 2–3 sprints of Ready work at all times</button>
       <button class="opt" type="button">Replace the sprint board for Scrum teams entirely</button></div>
       <div class="why">The readiness board feeds sprint planning. It holds no sprint and covers refinement statuses only.</div></div>
     <div class="q"><p class="prompt">2. eQE Testing fails. Where does the work go?</p><div class="opts">
-      <button class="opt" type="button">PO Review, with a note</button>
+      <button class="opt" type="button">On to PO Review, with a note for the product owner</button>
       <button class="opt" data-right type="button">Back to Development, with feedback</button>
-      <button class="opt" type="button">Done, and a new Bug is created</button></div>
+      <button class="opt" type="button">To Done, with a new Bug raised for the failure</button></div>
       <div class="why">Fail → Development. That transition is the bounce-back signal you'll measure in Level 3.</div></div>
     <div class="q"><p class="prompt">3. Which sprint name follows the standard?</p><div class="opts">
       <button class="opt" type="button">Jetstream Sprint 14</button>
@@ -731,41 +961,43 @@ ORDER BY priority DESC</pre>
       <div class="why">&lt;TeamCode&gt;-&lt;Year&gt;.q&lt;Quarter&gt;.&lt;Sprint&gt;.</div></div>
     <div class="q"><p class="prompt">4. A tester logs a problem as a Task with label "defect". What's wrong?</p><div class="opts">
       <button class="opt" type="button">Nothing, as long as the label is spelled consistently</button>
-      <button class="opt" data-right type="button">It should be a Bug, or bug dashboards and quality metrics miss it</button>
+      <button class="opt" data-right type="button">It should be a Bug, or quality metrics miss it</button>
       <button class="opt" type="button">It should be a Sub-task of the story where it was found</button></div>
       <div class="why">The standard is to use the Bug work type, not custom Defect types or labels.</div></div>
     <div class="q"><p class="prompt">5. Which query returns FLY items that are not labeled Blocked, <i>including</i> items with no labels?</p><div class="opts">
       <button class="opt" type="button"><code>project = FLY AND labels != Blocked</code></button>
-      <button class="opt" type="button"><code>project = FLY AND labels NOT IN (Blocked)</code></button>
+      <button class="opt" type="button"><code>project = FLY AND labels != Blocked AND labels is not EMPTY</code></button>
       <button class="opt" data-right type="button"><code>project = FLY AND (labels != Blocked OR labels is EMPTY)</code></button></div>
-      <div class="why">Empty values never match != or NOT IN. You have to add the EMPTY case explicitly.</div></div>
+      <div class="why">Empty values never match <code>!=</code> or <code>NOT IN</code>, and <code>is not EMPTY</code> removes them on purpose. Add the EMPTY case with OR, inside parentheses.</div></div>
     <div class="q"><p class="prompt">6. Why might a velocity chart show tiny commitment but large completed numbers?</p><div class="opts">
-      <button class="opt" data-right type="button">Work or estimates were added after the sprint started</button>
+      <button class="opt" data-right type="button">Work or points were added after the start</button>
       <button class="opt" type="button">The team works much faster than it plans</button>
-      <button class="opt" type="button">Sub-task estimates were added to Completed</button></div>
+      <button class="opt" type="button">Sub-task estimates were added into the Completed bar</button></div>
       <div class="why">Commitment is measured at sprint start. Late additions count as completed but not committed.</div></div>
     <div class="q"><p class="prompt">7. Which is the correct JQL for the "Ready for eQE" status?</p><div class="opts">
       <button class="opt" type="button"><code>status = Ready for eQE</code></button>
       <button class="opt" data-right type="button"><code>status = "Ready for eQE"</code></button>
-      <button class="opt" type="button"><code>status ~ Ready for eQE</code></button></div>
-      <div class="why">Multi-word values need quotes.</div></div>
+      <button class="opt" type="button"><code>status in (Ready for eQE)</code></button></div>
+      <div class="why">Multi-word values need quotes, whether you use <code>=</code> or <code>IN</code>.</div></div>
     <div class="q"><p class="prompt">8. Which report best reveals a bottleneck in Ready for eQE?</p><div class="opts">
-      <button class="opt" type="button">Velocity chart</button>
+      <button class="opt" type="button">Velocity chart for the last three sprints</button>
       <button class="opt" data-right type="button">Cumulative flow diagram</button>
-      <button class="opt" type="button">Sprint report</button></div>
+      <button class="opt" type="button">Sprint report for the active sprint</button></div>
       <div class="why">A widening band in the CFD shows work piling up in that status.</div></div>
     <div class="q"><p class="prompt">9. A story is estimated with AC, but it's blocked by an unfinished spike. Under a strict Definition of Ready, it is…</p><div class="opts">
       <button class="opt" type="button">Ready, because it has an estimate and acceptance criteria</button>
-      <button class="opt" data-right type="button">Not Ready until the spike is done or the dependency is planned</button>
+      <button class="opt" data-right type="button">Not Ready until the spike is done or planned first</button>
       <button class="opt" type="button">A Risk, so convert it to the Risk work type</button></div>
       <div class="why">Unresolved dependencies make the estimate and solution uncertain. That's FLY-31 and FLY-33 in the sandbox.</div></div>
     <div class="q"><p class="prompt">10. In Zephyr, where should you raise a Bug for a failed test step?</p><div class="opts">
-      <button class="opt" data-right type="button">From the test execution, so it's linked to the test and the story</button>
+      <button class="opt" data-right type="button">From the test execution, so the links are automatic</button>
       <button class="opt" type="button">As a comment on the story, so the developer sees it</button>
       <button class="opt" type="button">In the eQE lead's spreadsheet, then copied into Jira</button></div>
       <div class="why">Raising from the execution keeps traceability (story ↔ test ↔ execution ↔ bug) intact.</div></div>
     <div class="quiz-score"><div><b>0 / 10</b> <span class="msg"></span></div><button class="btn btn-sm btn-primary retry" type="button">Retake</button></div>
   </div>
+
+  <a class="next-up" href="velocity.html"><small>Next up · Velocity Lab</small><b>The Black Box Recorder</b><span>FLY's chart says the team committed 5 and delivered 31. Learn exactly how Jira counts, then fly your own sprints and predict the chart before you open it.</span></a>
 
   <div class="cta-band" style="margin-top:40px">
     <div><h3>Cleared for Captain training ✈</h3><p style="margin:0">Next up: advanced JQL and flow metrics, Plans, eazyBI, Zephyr at scale, automation and Rovo agents, Claude + MCP, and Git.</p></div>
@@ -777,7 +1009,7 @@ ORDER BY priority DESC</pre>
 
 </main>
 <div id="site-footer"></div>
-<script src="assets/js/site.js?v=3"></script>
+<script src="assets/js/site.js?v=4"></script>
 <script>
   /* Jira deep links follow the sandbox site chosen in the footer */
   document.querySelectorAll("a[data-jira-path]").forEach(function (a) {

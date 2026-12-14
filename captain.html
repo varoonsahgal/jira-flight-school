@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=3">
+<link rel="stylesheet" href="assets/css/site.css?v=4">
 <link rel="icon" href="assets/img/favicon.svg">
 <style>
   .metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 16px 0 22px; }
@@ -53,6 +53,7 @@
     <span class="eyebrow">Level 3 · Captain</span>
     <h1>Advanced Operations</h1>
     <p class="lede">You can already fly the aircraft. Now you'll run the operation: measure flow with JQL, plan capacity across teams, build real reports, keep quality traceable, automate the routine work, and bring AI co-pilots on board safely.</p>
+    <div class="meta-row"><a class="chip navy slides-chip" href="slides-l3.html">▶ Slides</a></div>
     <div class="meta-row" style="margin-top:18px">
       <span class="chip navy">Full day · ~7 hours live</span>
       <span class="chip gold">Prereq: First Officer checkride (80%+)</span>
@@ -109,6 +110,11 @@
         <p>Pick your seat in the top bar (you're on <b><span data-seat-label></span></b>). <b>FLY is read-only</b>: query it, report on it, plan against it in scenarios, but never create, edit, move, link, flag or comment there. Everything you build goes in <b>your seat on the Hangar</b> (<a data-seat-board>open my seat board ↗</a>): summary prefix <code>S{SEAT} · </code>, label <code>seat-{SEAT}</code>. Filters, dashboards, Plans scenarios and automation rules you create start with <code>S{SEAT}</code>, and rules are scoped to your seat label. In Plans you work only in your own scenario and never press Save. Never touch another seat.</p>
       </div>
 
+      <div class="chat-msg" data-initials="PO" style="--c:#0f766e">
+        <p class="chat-head"><b>Product Owner</b><span>Jetstream · 08:05</span></p>
+        <p>Mobile 5.3 is due on 15 Dec, a storm is in the forecast, and leadership wants to know if we'll make it. The board can't tell me what's stuck, what keeps bouncing back from eQE, or what slipped out of the last sprint. By the end of today I need numbers I can defend and a plan that survives losing people to the storm.</p>
+      </div>
+
       <!-- ================= CP-1 ================= -->
       <article class="lesson" id="cp-1">
         <h2><span class="lesson-code">CP-1</span> Advanced JQL &amp; flow metrics</h2>
@@ -122,8 +128,10 @@
             <li>Know where JQL stops and a reporting tool has to take over.</li>
           </ul>
         </div>
+        <p class="one-thing"><span>Remember one thing</span>Use JQL to find the items; use a reporting tool to count the events.</p>
+        <p>Status tells you where work is today. Flow metrics tell you how it's moving: what keeps failing, what slips, what's stuck. That's the evidence a Captain brings to planning and retros.</p>
 
-        <h3>History operators: the time machine</h3>
+        <h3>History operators: ask where work has been</h3>
         <p>Most people only query where work <em>is</em>. Captains also ask where work has <em>been</em>. Jira keeps a change history, and two operators read it:</p>
         <div class="table-wrap"><table class="data">
           <tr><th>Operator</th><th>Asks</th><th>Predicates you can add</th></tr>
@@ -140,6 +148,16 @@ project = FLY AND status CHANGED FROM "eQE Testing" TO "Development"
 ORDER BY priority DESC</pre>
         <p class="muted">Sandbox answer: <b>FLY-19, FLY-21, FLY-25</b>. FLY-25 bounced <em>twice</em>, but JQL can't count how many times. It's a yes/no filter, and counting is a job for eazyBI.</p>
 
+        <figure class="picture">
+          <figcaption class="pic-title"><span>Picture to remember</span><b>JQL finds items; a report counts events</b></figcaption>
+          <div class="pic-flow">
+            <div class="pic-node" style="--c:#1a5fd6"><small>JQL · items</small><em>3</em><span>FLY-19, FLY-21 and FLY-25 each bounced at least once</span></div>
+            <div class="pic-op">≠</div>
+            <div class="pic-node key" style="--c:#7c4dce"><small>eazyBI · events</small><em>4</em><span>FLY-25 bounced twice, so it counts twice</span></div>
+          </div>
+          <p class="pic-cap">Same history, two honest answers. <b>Decide which one your metric needs before you show it to anyone.</b></p>
+        </figure>
+
         <pre data-jql data-label="Bounce-backs in the last 14 days, by a specific tester">project = FLY
 AND status CHANGED FROM "eQE Testing" TO "Development" AFTER -14d
 -- add: BY "account-id-or-name" to scope to one tester
@@ -147,7 +165,15 @@ ORDER BY updated DESC</pre>
 
         <pre data-jql data-label="What was in eQE Testing at any point during the last two weeks">project = FLY AND status WAS "eQE Testing" DURING (startOfDay(-14d), now())</pre>
 
-        <h3>Sprint, link and personal functions</h3>
+        <div class="quick-check solo" data-id="cp-1-a">
+          <div class="q"><p class="prompt">You want every item that sat in eQE Testing at any time last week, even if it has moved on. Which clause?</p><div class="opts">
+            <button class="opt" type="button" data-right><code>status WAS "eQE Testing" DURING (startOfDay(-7d), now())</code></button>
+            <button class="opt" type="button" data-hint="= only checks where items are now. Anything that has moved on is missed."><code>status = "eQE Testing"</code></button>
+            <button class="opt" type="button" data-hint="CHANGED TO finds items that entered during the week and misses ones already there when it began."><code>status CHANGED TO "eQE Testing" DURING (startOfDay(-7d), now())</code></button>
+          </div><div class="why">WAS … DURING asks whether the field held that value at any point in the window. That includes items already there when the week began and items that have since moved on.</div></div>
+        </div>
+
+        <h3>Sprint, link and personal functions: one query per planning question</h3>
         <pre data-jql data-label="Carry-over: in a closed sprint AND the active sprint">project = FLY AND sprint in closedSprints() AND sprint in openSprints()</pre>
         <p class="muted">Sandbox answer: <b>FLY-20</b>, the rest-rule warning story that slipped out of JET-2026.q4.2.</p>
 
@@ -171,6 +197,26 @@ AND status not in ("Ready", "To Do")</pre>
 AND statusCategory = "In Progress"
 AND NOT status CHANGED AFTER -5d
 ORDER BY updated ASC</pre>
+
+        <figure class="picture">
+          <figcaption class="pic-title"><span>Picture to remember</span><b>Four questions a PO asks, four queries that answer them</b></figcaption>
+          <div class="pic-flow">
+            <div class="pic-node" style="--c:#d6203a"><small>Bouncing?</small><em>3</em><span>failed eQE at least once: FLY-19, FLY-21, FLY-25</span></div>
+            <div class="pic-node" style="--c:#e9a400"><small>Slipping?</small><em>1</em><span>carried over from a closed sprint: FLY-20</span></div>
+            <div class="pic-node" style="--c:#7c4dce"><small>Stuck?</small><em>5 d</em><span>in progress with no status change for 5+ days</span></div>
+            <div class="pic-node" style="--c:#1a5fd6"><small>Blocked?</small><em>Now</em><span>flagged or labeled Blocked; measuring how long needs automation</span></div>
+          </div>
+          <p class="pic-cap">Each answer is a list of items you can open. <b>None of them counts events: that's the line where JQL stops.</b></p>
+        </figure>
+
+        <div class="quick-check solo" data-id="cp-1-b">
+          <div class="q"><p class="prompt">A story has sat in Development for 9 days. Yesterday someone fixed a typo in its description. Does Aging WIP catch it?</p><div class="opts">
+            <button class="opt" type="button" data-right>Yes. The query looks at status changes, not edits.</button>
+            <button class="opt" type="button" data-hint="That's the trap with sorting by updated. This query reads status history only.">No. Any edit resets the clock, so it looks active again.</button>
+            <button class="opt" type="button" data-hint="Flagged belongs to the Blocked metric. Aging WIP needs no flag.">Only if someone has also flagged it as an impediment.</button>
+          </div><div class="why"><code>NOT status CHANGED AFTER -5d</code> only reads status history. A typo fix changes <em>updated</em>, not the status, so the story still counts as aging.</div></div>
+        </div>
+
         <div class="callout tip">
           <strong>Make it a habit</strong>
           <p>Save each metric query as a filter named with the team code (e.g. <code>JET · Bounce-backs 14d</code>) and put them on a dashboard with the <em>Filter Results</em> and <em>Two Dimensional Filter Statistics</em> gadgets. You'll build exactly this in <a href="#cp-m1">CP-M1</a>. For 20 graded challenges, fly the <a href="jql-simulator.html">JQL Simulator</a>.</p>
@@ -210,6 +256,7 @@ ORDER BY updated ASC</pre>
             <button class="opt" type="button" data-hint="Any edit changes “updated”, so it can't tell you when blocking started.">The blocked filter, sorted by <code>updated</code>, read date by date.</button>
           </div><div class="why">History operators only work on Status, Assignee, Priority, Reporter, Resolution and Fix Version. For anything else, stamp a date with automation (CP-5) or use eazyBI.</div></div>
         </div>
+        <p class="muted">Next, CP-2 points these numbers forward: a plan shows whether the coming sprints can hold the work, and what breaks when people are pulled away.</p>
       </article>
 
       <!-- ================= CP-2 ================= -->
@@ -226,6 +273,8 @@ ORDER BY updated ASC</pre>
             <li>Roll delivery up to Initiatives and query the whole tree with <code>portfolioChildIssuesOf()</code>.</li>
           </ul>
         </div>
+        <p class="one-thing"><span>Remember one thing</span>A plan is a draft until someone saves it: read Unsaved changes before anything reaches Jira.</p>
+        <p>Velocity tells you what a team did. A plan tells you whether the next sprints can hold what's been promised, and what breaks when people are pulled away.</p>
 
         <div class="callout standard">
           <strong>Your plan is already on the stand</strong>
@@ -235,11 +284,12 @@ ORDER BY updated ASC</pre>
         <div class="callout danger">
           <strong>The one rule in Plans: never press Save</strong>
           <p>All 20 pilots share one plan. Everything you change stays a <em>draft</em> in the plan until someone saves it, and saving writes to the real FLY work items for everyone. So in this course:</p>
-          <ul>
+          <ol>
             <li>Work only in <b>your own scenario</b>, <code>S{SEAT} storm</code>, created as a copy of Baseline. Never edit Baseline.</li>
-            <li>Open <b>Unsaved changes</b> to review what you did, untick <b>Send update notifications</b>, then press <b>Discard</b>.</li>
-            <li><b>Never press Save.</b> It would move FLY sprints and rewrite the reference data that every verified answer depends on. The instructor deletes crew scenarios after class.</li>
-          </ul>
+            <li>When you're done, open <b>Unsaved changes</b> to review what you did.</li>
+            <li>Untick <b>Send update notifications</b>, then press <b>Discard</b>.</li>
+          </ol>
+          <p><b>Never press Save.</b> It would move FLY sprints and rewrite the reference data that every verified answer depends on. The instructor deletes crew scenarios after class.</p>
         </div>
 
         <h3>The pre-flight: how the Jetstream Release Plan is built</h3>
@@ -261,6 +311,20 @@ ORDER BY updated ASC</pre>
           <figcaption>Even team setup is a draft. This dialog came from configuring two practice teams: each row shows <b>Current (Jira) → New</b> for iteration length, velocity and issue source. Notice <b>Send update notifications</b> is ticked by default. Untick it in training, or every watcher gets an email.</figcaption>
         </figure>
 
+        <figure class="picture">
+          <figcaption class="pic-title"><span>Picture to remember</span><b>Every plan change is a draft until someone saves it</b></figcaption>
+          <div class="pic-flow">
+            <div class="pic-node" style="--c:#1a5fd6"><small>Scenario</small><em>Copy</em><span><code>S{SEAT} storm</code>, a copy of Baseline</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node" style="--c:#7c4dce"><small>Review</small><em>Drafts</em><span>Unsaved changes: Current (Jira) → New</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node key" style="--c:#138a5e"><small>In class</small><em>Discard</em><span>notifications unticked first</span></div>
+            <div class="pic-op">not</div>
+            <div class="pic-node dim" style="--c:#d6203a"><small>Save</small><em>Never</em><span>writes to the real FLY items for all 20 pilots</span></div>
+          </div>
+          <p class="pic-cap">On a real team you save once stakeholders agree. <b>In class, every scenario ends in Discard.</b></p>
+        </figure>
+
         <div class="callout warn">
           <strong>Gotcha we hit while building it: the Team field in JQL</strong>
           <p><code>Team = "Swap Squad"</code> is valid JQL, and it returns <b>nothing</b>. The Atlassian Team field is matched by the team's <b>id</b>, not its name. Find the id at the end of the team's profile URL, or pick the team in basic search and switch to JQL to see the clause Jira writes.</p>
@@ -268,6 +332,14 @@ ORDER BY updated ASC</pre>
         <pre data-jql data-label="Team field, the way JQL wants it (Jetstream's id)">-- Team = "Jetstream" would quietly return nothing
 project = FLY AND Team = d34deb10-a7d1-4776-8f7e-428d488ef44b
 ORDER BY Rank ASC</pre>
+
+        <div class="quick-check solo" data-id="cp-2-a">
+          <div class="q"><p class="prompt">Your filter <code>project = FLY AND Team = "Jetstream"</code> runs without an error and returns 0 items. Why?</p><div class="opts">
+            <button class="opt" type="button" data-right>JQL matches the Team field by id, not by name.</button>
+            <button class="opt" type="button" data-hint="Every FLY item has Team = Jetstream. The way the query names the team is the problem.">No FLY item has a team set, so nothing can match.</button>
+            <button class="opt" type="button" data-hint="Team works in JQL. It just wants the team's id.">The Team field only works in Plans, never in JQL.</button>
+          </div><div class="why">Atlassian teams are matched by id. Copy the id from the end of the team's profile URL, or pick the team in basic search and switch to JQL to see the clause Jira writes.</div></div>
+        </div>
 
         <h3>Fly the plan</h3>
         <div class="table-wrap"><table class="data">
@@ -297,7 +369,11 @@ ORDER BY Rank ASC</pre>
         </table></div>
 
         <h4 style="margin-top:26px">2 · The storm: same work, 30% less crew</h4>
-        <p>A storm pulls Jetstream people onto operations support. Capacity for JET-2026.q4.4 drops by 30%: 24 × 0.7 ≈ <b>17 points</b>. The work doesn't shrink.</p>
+        <div class="chat-msg" data-initials="OD" style="--c:#7c4dce">
+          <p class="chat-head"><b>Operations duty manager</b><span>Hub control · 05:50</span></p>
+          <p>Winter storm warning for the hub. I need Jetstream people on operations support during JET-2026.q4.4. Plan on losing about 30% of the team for that sprint.</p>
+        </div>
+        <p>Capacity for JET-2026.q4.4 drops by 30%: 24 × 0.7 ≈ <b>17 points</b>. The work doesn't shrink.</p>
         <div class="cap-compare" aria-label="Sprint load before and after the storm">
           <div class="cap-card"><div class="cap-l">Baseline · JET-2026.q4.4</div><div class="cap-n">23 / 24 <small>96%</small></div><div class="cap-track"><i style="width:96%"></i></div><p>One point of slack. Tight, but plannable.</p></div>
           <div class="cap-card over"><div class="cap-l">Storm scenario · same sprint</div><div class="cap-n">23 / 17 <small>135%</small></div><div class="cap-track"><i style="width:100%"></i></div><p><b>6 points over.</b> Something has to move, split or be cut.</p></div>
@@ -314,7 +390,16 @@ ORDER BY Rank ASC</pre>
           <img src="assets/img/fly-plan-dependencies.jpg" alt="Plans Dependencies view: FLY-18 blocks FLY-17 (0d), FLY-17 blocks FLY-21 (0d), and in red FLY-24 blocks FLY-22 (-10d) and FLY-33 blocks FLY-31 (-14d)" loading="lazy"></div>
           <figcaption>Grey links are healthy: FLY-18 → FLY-17 → FLY-21 run in order (0d). Red links have negative lag. <b>FLY-24 blocks FLY-22 (−10d)</b> and <b>FLY-33 blocks FLY-31 (−14d)</b>: both pairs share the same dates, so the blocked item is planned to finish while its blocker is still in flight.</figcaption>
         </figure>
-        <p>FLY-33 and FLY-31 both run 27 Nov – 10 Dec. FLY-31 can't really start until the spike answers its question, so the −14d is the whole sprint. That's useful in the storm: moving FLY-31 (8 points) out of JET-2026.q4.4 cuts the overload <em>and</em> fixes the red link in one move.</p>
+        <p><b>Lag</b> is the gap between a blocker finishing and the item it blocks starting. A negative lag means the blocked item is planned to start before its blocker ends. FLY-33 and FLY-31 both run 27 Nov – 10 Dec. FLY-31 can't really start until the spike answers its question, so the −14d is the whole sprint.</p>
+        <p>That's useful in the storm: moving FLY-31 (8 points) out of JET-2026.q4.4 cuts the overload <em>and</em> fixes the red link in one move.</p>
+
+        <div class="quick-check solo" data-id="cp-2-b">
+          <div class="q"><p class="prompt">In the Dependencies view, FLY-18 blocks FLY-17 shows <b>0d</b> in grey. What does that tell you?</p><div class="opts">
+            <button class="opt" type="button" data-right>In order: FLY-17 is planned after its blocker.</button>
+            <button class="opt" type="button" data-hint="0d is the healthy case. Trouble shows as red, with negative lag.">A problem: zero days leaves no time to test the fix.</button>
+            <button class="opt" type="button" data-hint="Grey means healthy. The plan compared the dates and found them in order.">Unknown: grey links don't have dates to compare yet.</button>
+          </div><div class="why">Lag compares when the blocker ends with when the blocked item starts. 0d in grey means the pair runs in order. Red with a negative lag means the blocked item is planned too early.</div></div>
+        </div>
 
         <h3 id="cp-2-portfolio">Above the epic: Initiatives and the DTP portfolio</h3>
         <p>Premium adds hierarchy levels above Epic. The sandbox now has one: <b>Initiative</b>, configured once for the whole site under <em>Settings → Work items → Work type hierarchy</em>. The Initiatives live in their own space, <b>DTP · Digital Portfolio (Training)</b>, and parent the FLY epics.</p>
@@ -337,6 +422,16 @@ ORDER BY Rank ASC</pre>
 
         <h4>Query the whole tree: <code>portfolioChildIssuesOf()</code></h4>
         <p><code>parent = KEY</code> goes down <b>one</b> level. <code>issue in portfolioChildIssuesOf("KEY")</code> walks the <b>whole</b> hierarchy below it: epics, stories, sub-tasks. It needs Premium, and it works in this sandbox.</p>
+        <figure class="picture">
+          <figcaption class="pic-title"><span>Picture to remember</span><b>One level with parent, the whole tree with portfolioChildIssuesOf()</b></figcaption>
+          <div class="pic-stack">
+            <div style="--c:#7c4dce"><b>DTP-1 · Initiative</b><span>Day-of-Travel Self-Service, in the DTP space. Not included in its own results.</span></div>
+            <div class="key" style="--i:1;--c:#1a5fd6"><b>FLY-1, FLY-2, FLY-4, FLY-6 · Epics</b><span><code>parent = DTP-1</code> stops here: 4 items</span></div>
+            <div style="--i:2;--c:#138a5e"><b>Stories, bugs, risks</b><span>reached only by <code>portfolioChildIssuesOf("DTP-1")</code></span></div>
+            <div style="--i:3;--c:#e9a400"><b>Sub-tasks</b><span>FLY-53 and FLY-54 are still in the tree</span></div>
+          </div>
+          <p class="pic-cap">Open delivery work under DTP-1, everything below the epics that isn't Done: <b>21 items</b>.</p>
+        </figure>
         <pre data-jql data-label="Everything under Baggage Transparency">issue in portfolioChildIssuesOf("DTP-2")</pre>
         <p class="muted">Sandbox answer (7): <b>FLY-3</b> (the epic), FLY-31, FLY-32, FLY-33, FLY-40, FLY-41, FLY-48. Note that the Initiative itself isn't included.</p>
         <pre data-jql data-label="Direct children only (one level down)">parent = DTP-1</pre>
@@ -387,6 +482,7 @@ AND statusCategory != Done AND issuetype != Epic</pre>
             <button class="opt" type="button" data-hint="DTP-2's children live in FLY, not in the DTP space."><code>project = DTP AND parent = DTP-2</code></button>
           </div><div class="why">portfolioChildIssuesOf() walks the whole hierarchy below the Initiative: 7 items here, FLY-3 and everything under it. The Initiative itself isn't included.</div></div>
         </div>
+        <p class="muted">Plans looks ahead. CP-3 looks back, with reports that count and trend what JQL can only list.</p>
       </article>
 
       <!-- ================= CP-3 ================= -->
@@ -401,16 +497,29 @@ AND statusCategory != Done AND issuetype != Epic</pre>
             <li>Build velocity, cycle time, bounce-back and created-vs-resolved reports, and share them on a dashboard.</li>
           </ul>
         </div>
+        <p class="one-thing"><span>Remember one thing</span>Before you trust a report's number, name its measure, its slices and its filters.</p>
+        <p>CP-1 hit JQL's limit: it lists items but can't count events or chart a trend. eazyBI imports Jira's change history, so it can.</p>
         <div class="callout warn">
           <strong>Prerequisite</strong>
           <p>eazyBI for Jira is a Marketplace app. It's not installed in the sandbox yet. Ask the Jira admins to install it on the training site, and to grant attendees a role that can create reports in a training account.</p>
         </div>
 
-        <h3>The mental model</h3>
+        <h3>The mental model: measures × dimensions × filters</h3>
         <div class="split">
           <div class="vs"><h4>Measures (the numbers)</h4><p>Counts and sums: issues created, issues resolved, story points resolved, and with history imported, transition counts and days in status.</p></div>
           <div class="vs"><h4>Dimensions (the slices)</h4><p>Time, Project, Issue Type, Status, Sprint, Fix Version, Label, Assignee, Transition and Transition Status. Put one on rows, one on columns, and filter with pages.</p></div>
         </div>
+        <figure class="picture">
+          <figcaption class="pic-title"><span>Picture to remember</span><b>Every report is numbers, sliced, then filtered</b></figcaption>
+          <div class="pic-flow">
+            <div class="pic-node" style="--c:#1a5fd6"><small>Measure</small><em>Numbers</em><span>bounce-back rate, story points resolved</span></div>
+            <div class="pic-op">×</div>
+            <div class="pic-node" style="--c:#7c4dce"><small>Dimensions</small><em>Slices</em><span>Sprint on rows, Issue Type on columns</span></div>
+            <div class="pic-op">×</div>
+            <div class="pic-node key" style="--c:#e9a400"><small>Pages</small><em>Filters</em><span>which data counts: Project = FLY</span></div>
+          </div>
+          <p class="pic-cap">When a number looks wrong, check the three parts in turn. <b>Most surprises are a missing filter or a different definition of “done”.</b></p>
+        </figure>
 
         <h3>Import settings that make or break your reports</h3>
         <ul class="checklist" data-id="cp3-import">
@@ -429,6 +538,16 @@ AND statusCategory != Done AND issuetype != Epic</pre>
           <tr><td>eQE bounce-back rate</td><td>Sprint × (transitions eQE Testing → Development ÷ items entering eQE Testing)</td><td>Counts <em>every</em> bounce, including FLY-25's two. JQL can't do that.</td></tr>
           <tr><td>Created vs resolved</td><td>Time (weeks) × issues created, issues resolved</td><td>Shows whether the backlog grows faster than the team can absorb.</td></tr>
         </table></div>
+
+        <div class="quick-check solo" data-id="cp-3-a">
+          <div class="q"><p class="prompt">eazyBI reports 4 bounce-backs in FLY. Your JQL filter returns 3 items. Which number is wrong?</p><div class="opts">
+            <button class="opt" type="button" data-right>Neither. eazyBI counts events; JQL counts items.</button>
+            <button class="opt" type="button" data-hint="All three bounced items are there. One of them simply bounced twice.">JQL. The filter must be missing one bounced item.</button>
+            <button class="opt" type="button" data-hint="FLY-25 really did bounce twice. Counting both is the point.">eazyBI. It counts FLY-25 twice by mistake.</button>
+          </div><div class="why">FLY-25 failed eQE twice, so there are 4 events across 3 items. Both numbers are right; say which one you're showing, and why.</div></div>
+        </div>
+
+        <p>Calculated measures are written in <b>MDX</b>, the formula language eazyBI uses to combine measures and dimension members.</p>
         <pre data-code="mdx" data-label="Illustrative calculated measure: eQE bounce-back rate (check member names in your account)">CASE WHEN ([Measures].[Transitions to status], [Transition Status].[eQE Testing]) > 0
 THEN
   ([Measures].[Transitions from status], [Transition].[eQE Testing => Development])
@@ -438,6 +557,14 @@ END</pre>
         <div class="callout captain">
           <strong>From the flight deck</strong>
           <p>Measure names and the transition member format vary by eazyBI version and import settings. Treat the MDX as a pattern: find the real member names in the dimension picker, then adapt. Format the result as a percentage.</p>
+        </div>
+
+        <div class="quick-check solo" data-id="cp-3-b">
+          <div class="q"><p class="prompt">You paste the bounce-back MDX into your eazyBI account and it returns an error. What do you check first?</p><div class="opts">
+            <button class="opt" type="button" data-right>Member names, using the dimension picker</button>
+            <button class="opt" type="button" data-hint="Formatting changes how a result looks, not whether the formula runs.">The result format: set it to a percentage</button>
+            <button class="opt" type="button" data-hint="eazyBI supports calculated measures. The MDX on this page is a pattern, not a copy-paste formula.">Whether your eazyBI version allows calculated measures</button>
+          </div><div class="why">Measure names and transition members vary by version and import settings. Look up the real names in the dimension picker and adapt the pattern.</div></div>
         </div>
         <aside class="takeaways" aria-label="Key takeaways">
           <h3>Key takeaways</h3>
@@ -461,6 +588,7 @@ END</pre>
             <button class="opt" type="button" data-hint="Dropping data hides the question instead of answering it.">Leaving the Ready for Release status out of the import entirely.</button>
           </div><div class="why">A report is only as clear as its definitions. Write “done” into the report description so nobody has to guess.</div></div>
         </div>
+        <p class="muted">Reports show where quality slips. CP-4 shows how to prove quality before a release ships.</p>
       </article>
 
       <!-- ================= CP-4 ================= -->
@@ -475,12 +603,14 @@ END</pre>
             <li>Define a release-readiness gate that fits the Golden Template's <em>Ready for Release</em> state.</li>
           </ul>
         </div>
+        <p class="one-thing"><span>Remember one thing</span>Log every defect from the failed execution, so the trace builds itself.</p>
+        <p>Before a release ships, someone has to say “testing is complete” and be able to prove it. Zephyr links every test and defect back to the story it protects.</p>
         <div class="callout warn">
           <strong>Know your edition</strong>
           <p>SmartBear sells more than one Zephyr product for Jira Cloud, and they model tests differently. One keeps test cases, cycles and plans as its own objects inside Jira; the other makes a "Test" a Jira work type. Confirm which edition your organization licenses before class. Screens and terms in this lesson follow the first model.</p>
         </div>
 
-        <h3>The traceability chain</h3>
+        <h3>The traceability chain: story → test → execution → bug</h3>
         <div class="flow">
           <span class="st todo">Story FLY-21</span><span class="arr">→</span>
           <span class="st prog">Test cases (coverage)</span><span class="arr">→</span>
@@ -503,6 +633,27 @@ AND priority in (Highest, High)</pre>
         <div class="callout standard">
           <strong>Where this fits the template</strong>
           <p>The exit criteria for <b>Ready for Release</b> say testing is complete, the PO has approved, and every acceptance criterion is met. Zephyr provides the evidence for "testing complete": 100% of linked tests executed in the release cycle, zero failed without a linked defect, and zero open Highest or High bugs.</p>
+        </div>
+        <figure class="picture">
+          <figcaption class="pic-title"><span>Picture to remember</span><b>“Testing complete” is three numbers, all true</b></figcaption>
+          <div class="pic-flow">
+            <div class="pic-node" style="--c:#1a5fd6"><small>Executed</small><em>100%</em><span>of linked tests, in the Mobile 5.3 regression cycle</span></div>
+            <div class="pic-op">+</div>
+            <div class="pic-node" style="--c:#7c4dce"><small>Unlinked failures</small><em>0</em><span>every failed execution has a linked Bug</span></div>
+            <div class="pic-op">+</div>
+            <div class="pic-node" style="--c:#d6203a"><small>Open High / Highest</small><em>0</em><span>bugs on the release, from the Jira query above</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node key" style="--c:#138a5e"><small>Gate</small><em>GO</em><span>only when all three hold</span></div>
+          </div>
+          <p class="pic-cap">Two numbers come from Zephyr, one from Jira. <b>One miss anywhere means no-go.</b></p>
+        </figure>
+
+        <div class="quick-check solo" data-id="cp-4-a">
+          <div class="q"><p class="prompt">Zephyr shows 100% executed and every failure has a linked Bug. The Jira query returns FLY-25 and FLY-50. Go?</p><div class="opts">
+            <button class="opt" type="button" data-right>No-go. Two open High or Highest bugs are on the release.</button>
+            <button class="opt" type="button" data-hint="Zephyr covers two of the three numbers. The open-bug count comes from Jira.">Go. The Zephyr evidence is complete, and that's the gate.</button>
+            <button class="opt" type="button" data-hint="Open High or Highest bugs on the release are part of the gate, even though they live in Jira.">Go. Bugs are tracked in Jira, so they sit outside the test gate.</button>
+          </div><div class="why">All three numbers must be true. FLY-25 and FLY-50 are open High or Highest bugs on Mobile 5.3, so the third condition fails.</div></div>
         </div>
         <aside class="takeaways" aria-label="Key takeaways">
           <h3>Key takeaways</h3>
@@ -528,6 +679,7 @@ AND priority in (Highest, High)</pre>
             <button class="opt" type="button" data-hint="Bugs show where testing found problems, not where it never happened.">Are any linked Bugs still open at High or Highest?</button>
           </div><div class="why">Coverage starts at the requirement. A story with no linked test never shows up in executions or bugs, so you have to ask about it directly.</div></div>
         </div>
+        <p class="muted">Gates and checks only work if someone remembers to run them. CP-5 hands the routine part to automation.</p>
       </article>
 
       <!-- ================= CP-5 ================= -->
@@ -542,8 +694,10 @@ AND priority in (Highest, High)</pre>
             <li>Decide when a Rovo agent belongs in the loop, and how to govern and audit it.</li>
           </ul>
         </div>
+        <p class="one-thing"><span>Remember one thing</span>Let rules and agents check and draft; a person closes work, estimates and changes scope.</p>
+        <p>The Golden Template only works if people remember its housekeeping: flag blocked work, close finished epics, chase aging items. Automation remembers for them.</p>
 
-        <h3>Anatomy of a rule</h3>
+        <h3>Anatomy of a rule: When → If → Then</h3>
         <div class="rule">
           <div class="when"><b>When</b> Trigger: field value changed, work item transitioned, scheduled (with JQL), manual, incoming webhook…</div>
           <div><b>If</b> Conditions: JQL condition, field condition, "related work items" condition…</div>
@@ -561,6 +715,29 @@ AND priority in (Highest, High)</pre>
         <div class="callout tip">
           <strong>Test like a pilot</strong>
           <p>Build rules in the sandbox first, scope them to one project, and read the <b>audit log</b> after every test run. A rule that loops (for example, an edit that triggers itself) can burn through your automation limit in minutes. Leave "allow other rules to trigger this rule" <em>off</em> unless you really need it.</p>
+        </div>
+
+        <p>Remember the CP-1 trap: JQL can't read label history. A pair of rules can write that history into a date field that JQL <em>can</em> read. You'll build it in <a href="#cp-m5">CP-M5</a>.</p>
+        <figure class="picture">
+          <figcaption class="pic-title"><span>Picture to remember</span><b>Automation writes the history JQL can't see</b></figcaption>
+          <div class="pic-flow">
+            <div class="pic-node" style="--c:#d6203a"><small>Trigger</small><em>Label</em><span>someone adds <code>Blocked</code></span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node" style="--c:#1a5fd6"><small>Stamp</small><em>Date</em><span><code>Blocked since</code> = <code>{{now}}</code>, only if it's empty</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node" style="--c:#7c4dce"><small>Daily rule</small><em>2 d+</em><span>scheduled JQL: <code>"Blocked since" &lt;= -2d</code></span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node key" style="--c:#e9a400"><small>Escalate</small><em>Ping</em><span>comment to the assignee and the Scrum Master</span></div>
+          </div>
+          <p class="pic-cap">Removing the label clears the date, so <b>the field always shows how long the current block has lasted.</b></p>
+        </figure>
+
+        <div class="quick-check solo" data-id="cp-5-a">
+          <div class="q"><p class="prompt">An item labeled Blocked since Monday gets a second label, <code>mobile</code>, on Wednesday. What happens to <code>Blocked since</code>?</p><div class="opts">
+            <button class="opt" type="button" data-right>It stays on Monday: the stamp only fills an empty field.</button>
+            <button class="opt" type="button" data-hint="Labels did change, but the only-if-empty condition stops a second stamp.">It resets to Wednesday, because the Labels field changed again.</button>
+            <button class="opt" type="button" data-hint="Only the clearing rule removes the date, and only when Blocked comes off.">It's cleared, because the label list was edited.</button>
+          </div><div class="why">The stamping rule writes the date only when <code>Blocked since</code> is empty, so other label edits don't restart the clock. The date clears only when the Blocked label is removed.</div></div>
         </div>
 
         <h3 id="cp-5-live">Live in the sandbox: the DoR guard</h3>
@@ -587,8 +764,22 @@ AND priority in (Highest, High)</pre>
           <img src="assets/img/automation-dor-guard.jpg" alt="Work item activity showing a comment from Automation for Jira: Definition of Ready check, moved to Ready without Story Points" loading="lazy"></div>
           <figcaption>What the team sees, about 20 seconds after moving an unestimated story to Ready.</figcaption>
         </figure>
-        <div class="callout tip"><strong>Try it in your seat</strong><p>Move one of your unestimated seat stories to <b>Ready</b>, wait half a minute, and read the comment. Then estimate it, and move it back if it isn't really ready. Your instructor can show the run in the audit log.</p></div>
+        <div class="callout tip"><strong>Watch it fire (instructor demo)</strong>
+          <p>Hangar seats use a four-status flow (To Do → In Progress → Ready for Release → Done) with no <b>Ready</b> status, so the guard can't fire there. Your instructor runs it in the Crew Practice Lab, which uses the Golden Template's Ready status:</p>
+          <ol>
+            <li>Move an unestimated practice story to <b>Ready</b>.</li>
+            <li>Wait about 20 seconds, then read the comment together.</li>
+            <li>Open the rule's audit log to see the run, then estimate the story or move it back.</li>
+          </ol></div>
         <div class="callout warn"><strong>Rovo agents in rules: not switched on yet</strong><p>The flow library includes Rovo agent templates such as "Use Rovo Agent to assess work readiness in Jira". On this training site the <b>Use agent</b> step says AI must first be activated by an organization admin. Rovo Search, Ask AI and the Improve actions already work.</p></div>
+
+        <div class="quick-check solo" data-id="cp-5-b">
+          <div class="q"><p class="prompt">A teammate adds the “Use Rovo Agent to assess work readiness” template to a sandbox rule. What happens?</p><div class="opts">
+            <button class="opt" type="button" data-right>It can't run until an org admin activates AI.</button>
+            <button class="opt" type="button" data-hint="Those features are live. Agent steps in rules need AI activated by an org admin first.">It runs, because Rovo Search and Ask AI already work here.</button>
+            <button class="opt" type="button" data-hint="Scope isn't the blocker. The Use agent step itself is switched off here.">It runs, but only on items in the two practice spaces.</button>
+          </div><div class="why">On this training site the <b>Use agent</b> step says AI must first be activated by an organization admin. Rovo Search, Ask AI and the Improve actions already work; agents in rules don't yet.</div></div>
+        </div>
 
         <h3>Rovo agents in the workflow</h3>
         <p><b>Agents in Jira</b> (generally available since Team '26) let teams assign work items to Rovo or third-party agents, work with them in comments, and trigger them from automation rules or board columns. Every agent action is logged.</p>
@@ -629,6 +820,7 @@ AND priority in (Highest, High)</pre>
             <button class="opt" type="button" data-hint="Experimenting on Done changes the very metric you'd compare.">Try it for one sprint, then compare velocity with the sprint before.</button>
           </div><div class="why">Closing or transitioning work that feeds velocity stays with a human. Checking a story against its criteria is a good agent job; deciding it's done isn't.</div></div>
         </div>
+        <p class="muted">Rules follow fixed logic. CP-6 brings in a co-pilot that reasons for itself, and so needs firmer guardrails.</p>
       </article>
 
       <!-- ================= CP-6 ================= -->
@@ -643,10 +835,45 @@ AND priority in (Highest, High)</pre>
             <li>Apply the Co-Pilot Protocol: READ → PLAN → CONFIRM → WRITE → VERIFY → LOG.</li>
           </ul>
         </div>
-        <p>The Model Context Protocol lets Claude call Jira tools such as JQL search, get work item and create work item <em>as you</em>, with your permissions. That's powerful for triage digests, refinement prep and release notes. It's risky for bulk changes, because AI-created or AI-transitioned work flows straight into velocity, say/do ratio and cycle time.</p>
+        <p class="one-thing"><span>Remember one thing</span>Through MCP, Claude acts as you, so nothing is written until you confirm it.</p>
+        <p>The <b>Model Context Protocol (MCP)</b> lets Claude call Jira tools such as JQL search, get work item and create work item <em>as you</em>, with your permissions. That's powerful for triage digests, refinement prep and release notes. It's risky for bulk changes, because AI-created or AI-transitioned work flows straight into velocity, say/do ratio and cycle time.</p>
+
+        <div class="quick-check solo" data-id="cp-6-a">
+          <div class="q"><p class="prompt">It's your first week using Claude through MCP. Which job is the best place to start?</p><div class="opts">
+            <button class="opt" type="button" data-right>A digest of what changed in the sprint since yesterday</button>
+            <button class="opt" type="button" data-hint="Estimates feed velocity. Changing them is a write the team owns.">Re-estimating the backlog so planning goes faster</button>
+            <button class="opt" type="button" data-hint="A bulk create with no dry-run invites duplicates that distort created vs resolved.">Creating 20 stories from a workshop's sticky notes in one go</button>
+          </div><div class="why">Triage digests are read-only and high value. Re-estimating and bulk creating are writes that land in the team's metrics, so they need the full protocol.</div></div>
+        </div>
+
         <pre data-code="bash" data-label="Claude Code: add the Atlassian server, then authenticate">claude mcp add --transport http atlassian https://mcp.atlassian.com/v2/mcp
 # then, inside a Claude Code session:
 /mcp</pre>
+        <figure class="picture">
+          <figcaption class="pic-title"><span>Picture to remember</span><b>Claude reads and plans; you clear every write</b></figcaption>
+          <div class="pic-flow">
+            <div class="pic-node" style="--c:#1a5fd6"><small>Read</small><em>1</em><span>search, fetch, summarize. No writes yet.</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node" style="--c:#1a5fd6"><small>Plan</small><em>2</em><span>a dry-run table of exact items and values</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node key" style="--c:#e9a400"><small>Confirm</small><em>3</em><span>you say “cleared for writes”, or go-around</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node" style="--c:#e9a400"><small>Write</small><em>4</em><span>batches of 5 or fewer</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node" style="--c:#138a5e"><small>Verify</small><em>5</em><span>JQL in Jira, not in chat</span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node" style="--c:#138a5e"><small>Log</small><em>6</em><span>label <code>ai-assisted</code>, say who approved</span></div>
+          </div>
+          <p class="pic-cap">Step 3 is the only one that's yours alone. <b>Skip it and every write is a guess made in your name.</b></p>
+        </figure>
+
+        <div class="quick-check solo" data-id="cp-6-b">
+          <div class="q"><p class="prompt">A colleague skips PLAN and asks Claude to go straight to CONFIRM. What goes missing?</p><div class="opts">
+            <button class="opt" type="button" data-right>The table of exact items and values you're approving</button>
+            <button class="opt" type="button" data-hint="You can only confirm what you can see. PLAN is the table you confirm.">Nothing. CONFIRM alone protects the team's metrics.</button>
+            <button class="opt" type="button" data-hint="Claude will write if you let it. The protocol is your habit, not a lock.">Claude's ability to write, since it needs a plan first</button>
+          </div><div class="why">CONFIRM means a human reads the dry-run and says “cleared for writes”. Without PLAN there's nothing concrete to read, so the approval is blind.</div></div>
+        </div>
         <div class="btn-row"><a class="btn btn-blue" href="mcp.html">Open the Co-Pilot Handbook →</a></div>
         <aside class="takeaways" aria-label="Key takeaways">
           <h3>Key takeaways</h3>
@@ -664,6 +891,7 @@ AND priority in (Highest, High)</pre>
             <button class="opt" type="button" data-hint="MCP calls run as you, not as a separate account.">The closures come from an anonymous AI account nobody can trace.</button>
           </div><div class="why">MCP writes are real changes made as you. Bulk closing right before review changes the numbers the team is judged on, so it needs the full protocol.</div></div>
         </div>
+        <p class="muted">The full handbook, with labs, is on its own page. CP-7 closes the loop between the work item and the code.</p>
       </article>
 
       <!-- ================= CP-7 ================= -->
@@ -678,8 +906,14 @@ AND priority in (Highest, High)</pre>
             <li>Use smart commits safely, and query development data with JQL.</li>
           </ul>
         </div>
-        <h3>Connect</h3>
-        <p>Install the Atlassian-provided integration for your host (GitHub, GitLab or Bitbucket), connect the organization, and choose the repositories. After the backfill, the work item's <b>Development</b> panel shows branches, commits, pull requests, builds and deployments.</p>
+        <p class="one-thing"><span>Remember one thing</span>Put the work item key in every branch, commit and pull request title.</p>
+        <p>When code and work items are linked, anyone can open a story and see its branch, pull request and build without asking a developer.</p>
+        <h3>Connect once, and the links appear</h3>
+        <ol>
+          <li>Install the Atlassian-provided integration for your Git host (GitHub, GitLab or Bitbucket).</li>
+          <li>Connect the organization and choose the repositories.</li>
+          <li>Wait for the backfill. The work item's <b>Development</b> panel then shows branches, commits, pull requests, builds and deployments.</li>
+        </ol>
 
         <h3>The one rule: put the key everywhere</h3>
         <div class="table-wrap"><table class="data">
@@ -688,8 +922,21 @@ AND priority in (Highest, High)</pre>
           <tr><td>Commit</td><td><code>FLY-21 Dedupe alerts by event sequence number</code></td></tr>
           <tr><td>Pull request title</td><td><code>FLY-21: Gate change push notification (iOS + Android)</code></td></tr>
         </table></div>
+        <figure class="picture">
+          <figcaption class="pic-title"><span>Picture to remember</span><b>The key in the name does the linking</b></figcaption>
+          <div class="pic-flow">
+            <div class="pic-node" style="--c:#1a5fd6"><small>Branch</small><em>FLY-21</em><span><code>feature/FLY-21-…</code></span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node" style="--c:#1a5fd6"><small>Commit</small><em>FLY-21</em><span><code>FLY-21 Dedupe alerts…</code></span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node" style="--c:#1a5fd6"><small>Pull request</small><em>FLY-21</em><span><code>FLY-21: Gate change push…</code></span></div>
+            <div class="pic-arrow" aria-hidden="true"></div>
+            <div class="pic-node key" style="--c:#138a5e"><small>Work item</small><em>Linked</em><span>FLY-21's Development panel lists all three</span></div>
+          </div>
+          <p class="pic-cap">Linking needs only the key. <b>Smart-commit commands also need an admin to enable them and a committer email that matches a Jira user.</b></p>
+        </figure>
 
-        <h3>Smart commits</h3>
+        <h3>Smart commits move work as you</h3>
         <pre data-code="bash" data-label="Smart commit: comment + log time + transition">git commit -m "FLY-21 #comment Cache fix for Android 15 double-gate bug #time 1h 30m #ready-for-eqe"</pre>
         <div class="callout warn">
           <strong>Read before you fly</strong>
@@ -703,6 +950,14 @@ AND priority in (Highest, High)</pre>
         <pre data-jql data-label="Done but no commits linked (process smell)">project = FLY AND statusCategory = Done AND issuetype in (Story, Bug)
 AND development[commits].all = 0 AND resolved >= -30d</pre>
         <p class="muted">These development fields return nothing until a repo is connected to the site.</p>
+
+        <div class="quick-check solo" data-id="cp-7-a">
+          <div class="q"><p class="prompt">On the training site today, <code>development[pullrequests].open &gt; 0</code> returns nothing. Why?</p><div class="opts">
+            <button class="opt" type="button" data-right>No Git repository is connected to the site yet.</button>
+            <button class="opt" type="button" data-hint="Possible on a real team, but here nothing could report a PR: no repo is connected.">Nobody on Jetstream has a pull request open this week.</button>
+            <button class="opt" type="button" data-hint="Plans doesn't feed these fields. A connected Git host does.">Development fields only work inside a Plans scenario.</button>
+          </div><div class="why">Development data comes from the Git integration. Until a repo is connected, every <code>development[…]</code> field is empty, so the query has nothing to match.</div></div>
+        </div>
         <aside class="takeaways" aria-label="Key takeaways">
           <h3>Key takeaways</h3>
           <ul>
@@ -725,6 +980,7 @@ AND development[commits].all = 0 AND resolved >= -30d</pre>
             <button class="opt" type="button" data-hint="They move work as the committer, and that shows in history and cycle time.">Fine, because smart-commit moves don't show up in cycle time.</button>
           </div><div class="why">Smart-commit transitions are real moves made as the committer, recorded in history and cycle time. Use them for honest steps, never to skip eQE or PO Review.</div></div>
         </div>
+        <p class="muted">That's every lesson. The missions below put them together, one real decision at a time.</p>
       </article>
 
       <hr>
@@ -744,6 +1000,10 @@ AND development[commits].all = 0 AND resolved >= -30d</pre>
             <li>Add a <em>Two Dimensional Filter Statistics</em> gadget on a filter of the active sprint: rows = Status, columns = Assignee.</li>
             <li>Share the dashboard with the HGR project (your classmates), not "public".</li>
           </ol>
+          <p><b>Done looks like:</b> a dashboard named <em>S{SEAT} · Jetstream Flight Deck</em>, shared with HGR, with four Filter Results gadgets that return the expected keys and a Status × Assignee table for the active sprint.</p>
+          <details class="hint"><summary>Hint 1 · Where to look</summary><p>Each filter is one of the flow-metric queries from <a href="#cp-1">CP-1</a>. Run it, check the keys, then use <b>Save as</b> and add your seat prefix to the name.</p></details>
+          <details class="hint"><summary>Hint 2 · If a count is off</summary><p>Aging WIP can rightly return nothing in a freshly seeded sandbox. For the others, check that you kept <code>project = FLY</code> and, for Overdue, <code>statusCategory != Done</code>.</p></details>
+          <details class="hint answer"><summary>Show the answer</summary><p>All four reference queries are in the debrief below. Compare your dashboard with the instructor's <em>JFS · Jetstream Flight Deck</em>, linked there too.</p></details>
           <details class="reveal"><summary>Show debrief &amp; reference JQL</summary><div>
             <pre data-jql data-label="Bounce-backs">project = FLY AND status CHANGED FROM "eQE Testing" TO "Development"</pre>
             <pre data-jql data-label="Carry-over">project = FLY AND sprint in closedSprints() AND sprint in openSprints()</pre>
@@ -770,6 +1030,10 @@ AND development[commits].all = 0 AND resolved >= -30d</pre>
             <li>Produce a two-option recommendation: (A) split FLY-36 (its comments suggest how), or (B) slip Bag Tracker work. Give the sprint loads and release impact for each in three sentences.</li>
             <li>Open <b>Unsaved changes</b>. Read every row (<b>Current (Jira) → New</b>), untick <b>Send update notifications</b>, select your rows and press <b>Discard selected changes</b>. <b>Never press Save.</b></li>
           </ol>
+          <p><b>Done looks like:</b> a two-option recommendation with sprint loads and release impact, and an empty <b>Unsaved changes</b> list after you discard. Nothing saved, nothing in FLY changed.</p>
+          <details class="hint"><summary>Hint 1 · Before you change anything</summary><p>If the scenario picker still says <i>Baseline</i>, stop. Create <code>S{SEAT} storm</code> first: an edit in Baseline is an edit to the plan everyone shares.</p></details>
+          <details class="hint"><summary>Hint 2 · What to move</summary><p>Look for the item that is both big and planned to start before its blocker finishes. The Dependencies tab shows that pair in red.</p></details>
+          <details class="hint answer"><summary>Show the answer</summary><p>Move <b>FLY-31 (8)</b> to JET-2027.q1.1: JET-2026.q4.4 drops to 15/17 and the red link clears. Then read the debrief for the catch in the next sprint and how the two options play out.</p></details>
           <details class="reveal"><summary>Show debrief &amp; expected results</summary><div>
             <p><b>Step 1:</b> Baseline reads <b>23/24 points allocated</b> for JET-2026.q4.4 (27 Nov – 10 Dec): FLY-31 (8), FLY-32 (5), FLY-33 (3), FLY-34 (5), FLY-35 (2).</p>
             <p><b>Step 3:</b> <b>23 / 17 points allocated, 135%</b>, and the bar turns red. You're <b>6 points over</b>. <i>Unsaved changes</i> now shows 1.</p>
@@ -793,6 +1057,10 @@ AND development[commits].all = 0 AND resolved >= -30d</pre>
             <li>Decide how to treat FLY-25's two bounces: one item, or two events? Write down your choice.</li>
             <li>Pick a chart type and an alert threshold (e.g. a bounce rate above 25% triggers a retro topic).</li>
           </ol>
+          <p><b>Done looks like:</b> a spec someone else could build without asking you a question: import settings, rows, columns, pages, the measure and rate, your event-or-item choice, a chart type and a threshold.</p>
+          <details class="hint"><summary>Hint 1 · Import</summary><p>Bounce-backs are transitions. Which import setting creates transition data?</p></details>
+          <details class="hint"><summary>Hint 2 · The rate</summary><p>A rate needs a top and a bottom: transitions from eQE Testing to Development, divided by transitions into eQE Testing.</p></details>
+          <details class="hint answer"><summary>Show the answer</summary><p>Change history on, Sprint on rows, the two transition measures plus the calculated rate in columns. In this sandbox that's 4 events across 3 items. The full model answer is below.</p></details>
           <details class="reveal"><summary>Show model answer</summary><div>
             <p><b>Import:</b> FLY; change history ON; Story Points as a measure; Sprint and Issue Type as dimensions.</p>
             <p><b>Rows:</b> Sprint (closed sprints only). <b>Columns:</b> transitions eQE Testing → Development; transitions into eQE Testing; calculated bounce rate. <b>Pages:</b> Project = FLY, Issue Type in Story/Bug.</p>
@@ -815,12 +1083,19 @@ AND development[commits].all = 0 AND resolved >= -30d</pre>
             <li>Write the Zephyr half: which coverage and execution numbers must be true?</li>
             <li>Write a one-paragraph go/no-go recommendation for today's sandbox state.</li>
           </ol>
+          <p><b>Done looks like:</b> three JQL results that match the debrief, the Zephyr half written as numbers that must be true, and a one-paragraph go or no-go that names the keys behind it.</p>
+          <details class="hint"><summary>Hint 1 · Start broad</summary><p>Step 1 is the release plus <code>statusCategory != Done</code>. Steps 2 and 3 each change or add one clause to that query.</p></details>
+          <details class="hint"><summary>Hint 2 · Read the statuses</summary><p>Ready for Release counts as release-ready, but it isn't Done. To exclude both, use <code>status not in (…)</code> rather than a status category.</p></details>
+          <details class="hint answer"><summary>Show the answer</summary><p>7 items aren't release-ready and 2 open High or Highest bugs (FLY-25, FLY-50) sit on the release, so today's answer is no-go. Both queries and the full reasoning are in the debrief below.</p></details>
           <details class="reveal"><summary>Show debrief</summary><div>
             <pre data-jql data-label="Release items not yet release-ready">project = FLY AND fixVersion = "Mobile 5.3"
 AND status not in ("Ready for Release", Done)</pre>
             <pre data-jql data-label="Gate blockers: open high-priority bugs">project = FLY AND fixVersion = "Mobile 5.3" AND type = Bug
 AND statusCategory != Done AND priority in (Highest, High)</pre>
-            <p>Expected results: not release-ready = FLY-21, FLY-24, FLY-25, FLY-26, FLY-34, FLY-35, FLY-50; open High/Highest bugs = FLY-25, FLY-50. Today's answer is <b>NO-GO</b>. FLY-21 (Highest) is still in eQE Testing, FLY-25 (High bug) is in PO Review, FLY-50 (Highest crash on apostrophe names) is on the release but still To Do and overdue, and FLY-26 (seat map screen-reader story) was <em>escalated</em> to Highest after an accessibility audit and hasn't started. Also ask what <em>left</em> the release: FLY-23 moved to Gate Ops 1.0 (<code>fixVersion WAS "Mobile 5.3" AND (fixVersion != "Mobile 5.3" OR fixVersion is EMPTY)</code>). The reference dashboard's <a data-jira-path="/jira/dashboards/10001" href="https://varoonsahgaltraining.atlassian.net/jira/dashboards/10001" target="_blank" rel="noopener">Mobile 5.3 release gate</a> gadget shows the same 7 items, and in the <a href="#cp-2">plan</a> FLY-34 and FLY-35 sit in JET-2026.q4.4, which ends 10 Dec: protect them in any re-plan. Zephyr half: 100% of release stories have at least one linked test, 100% executed in the "Mobile 5.3 regression" cycle, 0 failed executions without a linked Bug.</p>
+            <p><b>Expected results:</b> not release-ready = FLY-21, FLY-24, FLY-25, FLY-26, FLY-34, FLY-35, FLY-50; open High/Highest bugs = FLY-25, FLY-50.</p>
+            <p><b>Today's answer is NO-GO.</b> FLY-21 (Highest) is still in eQE Testing, FLY-25 (High bug) is in PO Review, FLY-50 (Highest crash on apostrophe names) is on the release but still To Do and overdue, and FLY-26 (seat map screen-reader story) was <em>escalated</em> to Highest after an accessibility audit and hasn't started.</p>
+            <p><b>Also ask what <em>left</em> the release:</b> FLY-23 moved to Gate Ops 1.0 (<code>fixVersion WAS "Mobile 5.3" AND (fixVersion != "Mobile 5.3" OR fixVersion is EMPTY)</code>). The reference dashboard's <a data-jira-path="/jira/dashboards/10001" href="https://varoonsahgaltraining.atlassian.net/jira/dashboards/10001" target="_blank" rel="noopener">Mobile 5.3 release gate</a> gadget shows the same 7 items, and in the <a href="#cp-2">plan</a> FLY-34 and FLY-35 sit in JET-2026.q4.4, which ends 10 Dec: protect them in any re-plan.</p>
+            <p><b>Zephyr half:</b> 100% of release stories have at least one linked test, 100% executed in the "Mobile 5.3 regression" cycle, 0 failed executions without a linked Bug.</p>
           </div></details>
         </div>
         <div class="mission-foot"><span class="miles-tag">+400 mi</span><button class="complete-btn" type="button">Mark mission complete</button></div>
@@ -839,6 +1114,10 @@ AND statusCategory != Done AND priority in (Highest, High)</pre>
             <li>Test on two of your own seat stories: label one <code>Blocked</code>, then remove it. Read the audit log. Confirm nothing loops and nothing outside your seat changed.</li>
           </ol>
           <pre data-jql="norun" data-label="Rule C scheduled JQL (after creating the field)">project = HGR AND labels = seat-{SEAT} AND labels = Blocked AND "Blocked since" <= -2d AND statusCategory != Done</pre>
+          <p><b>Done looks like:</b> three rules named <code>S{SEAT} · …</code>, each limited to your seat label, tested on two of your own stories, with a clean audit log: no loops and nothing outside your seat changed.</p>
+          <details class="hint"><summary>Hint 1 · Scope first</summary><p>Before any logic, add the condition <b>Labels contains seat-{SEAT}</b> to every rule. Without it, your rule acts on all 20 seats.</p></details>
+          <details class="hint"><summary>Hint 2 · Don't reset the clock</summary><p>Rule A must stamp <code>Blocked since</code> only when the field is empty. Otherwise every label edit restarts the count.</p></details>
+          <details class="hint answer"><summary>Show the answer</summary><p>The debrief below lists the four design points, including the comment template. Rule C's scheduled JQL is the block just above.</p></details>
           <details class="reveal"><summary>Show debrief</summary><div>
             <p>Key design points: (1) Rule A only stamps the date if it's empty, so re-adding the label doesn't reset the clock. (2) Rule C uses a <em>scheduled</em> trigger, which runs once a day, not on every edit. (3) Add a comment template like <code>{{issue.key}} has been blocked since {{issue.Blocked since}}. Blocker: check links. @Scrum Master</code>. (4) Bonus: in Rule A, also look up the blocking item from the <em>is blocked by</em> link and mention its assignee.</p>
           </div></details>
@@ -867,6 +1146,10 @@ git push</pre>
             <li>Run the JQL for open PRs on your seat and show your story in the results:
           <pre data-jql data-label="My seat's work with an open PR">project = HGR AND labels = seat-{SEAT} AND development[pullrequests].open > 0</pre></li>
           </ol>
+          <p><b>Done looks like:</b> your seat story shows the branch, commits and PR in its Development panel, plus the comment, the logged time and the new status, and it appears in the open-PR query.</p>
+          <details class="hint"><summary>Hint 1 · Key in every name</summary><p>Replace <code>HGR-NN</code> everywhere with your real seat key: the branch, both commits and the PR title.</p></details>
+          <details class="hint"><summary>Hint 2 · If the status doesn't move</summary><p>A transition command matches the transition name, with hyphens for spaces. In the Hangar workflow, transitions are named after their target status.</p></details>
+          <details class="hint answer"><summary>Show the answer</summary><p>Use <code>#in-progress</code> and <code>#ready-for-release</code>. The debrief below covers the other failure modes: no comment at all, and the teaching point about moving work as the developer.</p></details>
           <details class="reveal"><summary>Show debrief &amp; failure modes</summary><div>
             <ul>
               <li><b>No transition?</b> Check the transition name. In the simplified workflow, transitions are named after their target status, so "Ready for Release" becomes <code>#ready-for-release</code> (and in FLY's full template, "Ready for eQE" would be <code>#ready-for-eqe</code>).</li>
@@ -890,6 +1173,10 @@ git push</pre>
             <li>In the <a data-jira-path="/jira/plans/2/scenarios/2/timeline" href="https://varoonsahgaltraining.atlassian.net/jira/plans/2/scenarios/2/timeline" target="_blank" rel="noopener">Jetstream Release Plan ↗</a>, switch to <b>Top-level view</b>, <b>List</b> mode, <b>Group: Space</b>, and expand DTP-1. Which values on the Initiative row are roll-ups rather than typed in?</li>
             <li>Write three one-line briefs, one per Initiative, each naming a specific key that's at risk and why.</li>
           </ol>
+          <p><b>Done looks like:</b> a saved filter <code>S{SEAT} · DTP-1 open delivery</code> with the right count, and three one-line briefs, each naming a key at risk and why.</p>
+          <details class="hint"><summary>Hint 1 · One level or all of them</summary><p><code>parent</code> goes down one level only. Which function walks every level below an Initiative?</p></details>
+          <details class="hint"><summary>Hint 2 · Leave the epics out</summary><p>Add <code>statusCategory != Done AND issuetype != Epic</code> to the DTP-1 tree query.</p></details>
+          <details class="hint answer"><summary>Show the answer</summary><p><code>parent = DTP-1</code> returns the 4 epics. Open delivery under DTP-1 is 21; DTP-2 is 7 and DTP-3 is 6. The debrief below has the JQL, the roll-ups and sample briefs.</p></details>
           <details class="reveal"><summary>Show debrief &amp; reference JQL</summary><div>
             <pre data-jql data-label="DTP-1 open delivery work">issue in portfolioChildIssuesOf("DTP-1")
 AND statusCategory != Done AND issuetype != Epic</pre>
@@ -922,7 +1209,7 @@ AND statusCategory != Done AND issuetype != Epic</pre>
       <p>Ten questions. Pass with 80% to earn your fourth stripe.</p>
       <div class="quiz" data-id="cp" data-pass="80" data-miles="1000">
         <div class="q"><p class="prompt">1. Which query finds items that failed eQE at least once?</p><div class="opts">
-          <button class="opt" type="button"><code>status = "Development" AND status WAS "eQE Testing"</code></button>
+          <button class="opt" type="button"><code>project = FLY AND status = "Development" AND status WAS "eQE Testing"</code></button>
           <button class="opt" data-right type="button"><code>status CHANGED FROM "eQE Testing" TO "Development"</code></button>
           <button class="opt" type="button"><code>labels WAS "failed-qa"</code></button>
         </div><div class="why">CHANGED FROM … TO … reads the transition history. The first option only finds items currently in Development. The third fails: label history isn't searchable.</div></div>
@@ -936,11 +1223,11 @@ AND statusCategory != Done AND issuetype != Epic</pre>
         <div class="q"><p class="prompt">3. Which fields support the WAS and CHANGED operators?</p><div class="opts">
           <button class="opt" type="button">Every field, including labels and story points</button>
           <button class="opt" data-right type="button">Status, Assignee, Priority, Reporter, Resolution, Fix Version</button>
-          <button class="opt" type="button">Status, Assignee, Priority, Labels, Story Points, Sprint</button>
+          <button class="opt" type="button">Status, Assignee, Priority, Labels, Story Points, Sprint, Due date</button>
         </div><div class="why">History search works on a fixed set of system fields. For anything else, stamp dates with automation or use eazyBI.</div></div>
 
         <div class="q"><p class="prompt">4. In Plans, what does a scenario let you do?</p><div class="opts">
-          <button class="opt" data-right type="button">Try capacity, date and scope changes without touching real work items.</button>
+          <button class="opt" data-right type="button">Try what-if changes without touching real work items.</button>
           <button class="opt" type="button">Move overdue items into the next sprint and notify their assignees.</button>
           <button class="opt" type="button">Copy the FLY work items into a private space only you can see.</button>
         </div><div class="why">Changes in a plan stay in the plan until you review and save them to Jira. Scenarios let you compare options side by side.</div></div>
@@ -954,7 +1241,7 @@ AND statusCategory != Done AND issuetype != Epic</pre>
         <div class="q"><p class="prompt">6. Which eazyBI import setting is required for bounce-back and time-in-status reports?</p><div class="opts">
           <button class="opt" type="button">Import attachments</button>
           <button class="opt" data-right type="button">Import change history</button>
-          <button class="opt" type="button">Import comments</button>
+          <button class="opt" type="button">Import comments and worklogs</button>
         </div><div class="why">Transitions and time-in-status come from change history. Without it, you only see current values.</div></div>
 
         <div class="q"><p class="prompt">7. An eQE tester finds a failure while executing a Zephyr test. What's the best way to log the bug?</p><div class="opts">
@@ -970,7 +1257,7 @@ AND statusCategory != Done AND issuetype != Epic</pre>
         </div><div class="why">Rules can trigger other rules if you allow it. Keep that option off unless you need it, and check the audit log after every test.</div></div>
 
         <div class="q"><p class="prompt">9. What's true about automations built in Rovo Studio?</p><div class="opts">
-          <button class="opt" type="button">They run with admin permissions, whoever built them.</button>
+          <button class="opt" type="button">They run with site-admin permissions, no matter who built them.</button>
           <button class="opt" data-right type="button">They run with the permissions of the person who built them.</button>
           <button class="opt" type="button">They run with the permissions of whoever triggers them.</button>
         </div><div class="why">Studio-built automations inherit the builder's permissions. Another reason to name an owner for each one and review it.</div></div>
@@ -978,19 +1265,21 @@ AND statusCategory != Done AND issuetype != Epic</pre>
         <div class="q"><p class="prompt">10. A smart commit <code>FLY-21 #comment Cache fix #ready-for-eqe</code> adds the comment but doesn't move FLY-21. What's the most likely cause?</p><div class="opts">
           <button class="opt" type="button">Smart commits aren't enabled for this Git integration.</button>
           <button class="opt" type="button">The committer's email doesn't match any Jira user.</button>
-          <button class="opt" data-right type="button">The transition isn't allowed from FLY-21's current status.</button>
+          <button class="opt" data-right type="button">That transition isn't allowed from FLY-21's status.</button>
           <button class="opt" type="button">The branch name didn't include the work item key FLY-21.</button>
         </div><div class="why">The comment worked, so smart commits are enabled and the email matches a Jira user. A transition command does nothing if the name isn't allowed from the current status. Branch names help linking, but they don't drive commands.</div></div>
 
         <div class="quiz-score"><div><b>0 / 10</b> <span class="msg"></span></div><button class="btn btn-sm btn-primary retry" type="button">Retake</button></div>
       </div>
+
+      <a class="next-up" href="mcp.html"><small>Next up · CP-6 deep dive</small><b>The Co-Pilot Handbook</b><span>Connect Claude to Jira, run the Co-Pilot Protocol, and red-team a hijacked ticket before your co-pilot meets real work.</span></a>
     </div>
   </div>
 </section>
 
 </main>
 <div id="site-footer"></div>
-<script src="assets/js/site.js?v=3"></script>
+<script src="assets/js/site.js?v=4"></script>
 <script>
   /* Jira deep links follow the sandbox site chosen in the footer */
   document.querySelectorAll("a[data-jira-path]").forEach(function (a) {

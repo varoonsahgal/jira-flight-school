@@ -1,0 +1,1155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slides · Level 1 Ground School · Jira Flight School</title>
+<meta name="description" content="Instructor slide deck for Jira Flight School Level 1, Ground School: spaces, work items, everyday moves, boards, Rovo 101 and the Golden Template. Use the arrow keys; press G for all slides, N for speaker notes.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/deck/deck.css?v=2">
+<link rel="icon" href="assets/img/favicon.svg">
+</head>
+<body>
+<main class="deck" data-brand="Jira Flight School · L1 Ground School" data-home="ground-school.html">
+
+  <!-- ================= OPENING ================= -->
+
+  <section class="slide cover" data-nofoot data-section="Welcome aboard">
+    <div class="cover-brand"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#0033a0"/><path fill="#ffb81c" d="M50 28.5 36 26 27 12h-4l4.5 14.5L17 25l-4-5h-3l2.5 9-2.5 9h3l4-5 10.5-1.5L23 46h4l9-14 14-2.5c2-.4 2-2.6 0-3z" transform="rotate(-8 32 32)"/></svg>JIRA FLIGHT SCHOOL · LEVEL 1</div>
+    <div class="plane-art" aria-hidden="true"><svg viewBox="0 0 64 64"><path fill="#ffb81c" d="M50 28.5 36 26 27 12h-4l4.5 14.5L17 25l-4-5h-3l2.5 9-2.5 9h3l4-5 10.5-1.5L23 46h4l9-14 14-2.5c2-.4 2-2.6 0-3z" transform="rotate(-18 32 32)"/></svg></div>
+    <h1>Ground School <span>Getting to know Jira</span></h1>
+    <p class="lede">Find your way, write work anyone can pick up, read a board, and fly with Rovo without trusting it blindly.</p>
+    <div class="tags"><span>6 lessons · 4 missions</span><span>3.5 h: 2.5 h live + 1 h on-demand</span><span>Checkride unlocks Rovo</span></div>
+    <div class="runway" aria-hidden="true"></div>
+    <aside class="notes"><p>Welcome everyone and introduce yourself. Ask: who opened Jira this week, and who has never used it? Today is the 2.5-hour live session; the remaining hour is on-demand.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Live session run of show · 2.5 h</p>
+    <h2>Today's flight plan: 2.5 hours live</h2>
+    <div class="body top">
+      <ol class="agenda">
+        <li><time>0:00</time><b>Boarding call · GS-1 <small>Sandbox tour</small></b><span>25 min</span></li>
+        <li><time>0:25</time><b>Mission GS-M1 · Find your gate</b><span>15 min</span></li>
+        <li><time>0:40</time><b>GS-3 demo, then Mission GS-M2</b><span>40 min</span></li>
+        <li class="brk"><time>1:20</time><b>Break</b><span>10 min</span></li>
+        <li><time>1:30</time><b>GS-5 · Rovo 101 demo</b><span>30 min</span></li>
+        <li><time>2:00</time><b>Mission GS-M4, then GS-6 preview</b><span>20 min</span></li>
+        <li><time>2:20</time><b>Q&amp;A, checkride briefing</b><span>10 min</span></li>
+      </ol>
+    </div>
+    <aside class="notes"><p>This is the live run of show from the syllabus. GS-2 (work items), GS-4 (boards), Mission GS-M3 and the checkride are the on-demand hour, so learners do them before or after today. If the room is new to Jira, spend two minutes on the GS-2 slides before GS-3. Times are relative to the start of the session.</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">What you'll be able to do</p>
+    <h2>Five things you'll do by the end of Ground School</h2>
+    <div class="body">
+      <ul class="ticks">
+        <li>Find any space, board or item in a minute.</li>
+        <li>Write work a teammate can pick up.</li>
+        <li>Read a board, and explain a missing card.</li>
+        <li>Use Rovo, and verify what it says.</li>
+        <li>Read the Golden Template's statuses and sprint names.</li>
+      </ul>
+    </div>
+    <aside class="notes"><p>These are the syllabus outcomes for Level 1. Ask the room which one they need most on Monday, and come back to it at the end. The checkride tests all five.</p></aside>
+  </section>
+
+  <section class="slide amber" data-title="The scenario: standup in five">
+    <p class="kicker">The scenario</p>
+    <div class="body">
+      <div class="quote" data-initials="PO" style="--c:#0f766e"><span class="who"><b>Product Owner</b>Jetstream · 08:55</span>"Standup in five. FLY-22 is blocked, FLY-25 waits on me in PO Review, and leadership asks if we're on track. I need people who can read this board and check Rovo."</div>
+      <p class="lede">Today you learn to answer that.</p>
+    </div>
+    <aside class="notes"><p>Our training team is Jetstream, working in the FLY space on sprint JET-2026.q4.3, goal "Gate change push alerts end-to-end in staging". Ask: what would you need to know to answer this product owner? Collect two or three answers; every one of them maps to a lesson today.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">The training environment</p>
+    <h2>Read FLY, write only in your own seat</h2>
+    <div class="body">
+      <div class="cols wide-left">
+        <figure class="shot"><div class="bar"><i></i><i></i><i></i><span>…/projects/HGR · Seat 01 - Hangar Board</span></div>
+          <div class="img"><img src="assets/img/seat-board.jpg" alt="Seat 01 - Hangar Board backlog in the Hangar space: 14 work items worth 60 points, each summary starting S01 and each under the epic S01 · Meal Pre-order"><b class="pin" style="left:25.2%;top:12.7%">1</b><b class="pin" style="left:21%;top:31.4%">2</b><b class="pin" style="left:60.7%;top:41.8%">3</b><b class="pin" style="left:40.7%;top:72.2%">4</b></div>
+        </figure>
+        <div>
+          <ol class="points">
+            <li><b>Seat {SEAT} - Hangar Board</b></li>
+            <li><b>14 practice items</b></li>
+            <li>Your epic: <b>S{SEAT} · Meal Pre-order</b></li>
+            <li>Prefix <code>S{SEAT} · </code> and label <code>seat-{SEAT}</code></li>
+          </ol>
+          <div class="why warn" style="margin-top:24px"><b>FLY is read-only</b><p>Read, search, ask Rovo. Never create, edit, link, flag or comment.</p></div>
+        </div>
+      </div>
+    </div>
+    <aside class="notes"><p>Twenty pilots share one airspace. FLY (Flight Deck Digital (Training)) is the reference aircraft: every answer on the site is verified against it, so nobody writes there. Everything learners build goes in their own seat in HGR, the Hangar, with the S{SEAT} prefix and the seat-{SEAT} label; for seat 07 that's "S07 · " and seat-07. Ask everyone to pick their seat in the site's top bar now and open their seat board.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">How Ground School flies</p>
+    <h2>Every lesson flies the same pattern</h2>
+    <div class="body">
+      <ol class="steps">
+        <li class="frag"><b>Learn</b>Short lessons on the live FLY sandbox</li>
+        <li class="frag"><b>Quick check</b>30-second questions. Wrong answers explain why.</li>
+        <li class="frag hl"><b>Mission</b>Hands-on in your seat. Earn miles.</li>
+        <li class="frag"><b>Recap</b>Every takeaway in one place</li>
+        <li class="frag"><b>Checkride</b>10 questions, 80% to pass. Unlocks Rovo.</li>
+      </ol>
+    </div>
+    <aside class="notes"><p>Same rhythm on every level, so learners always know what comes next. Quick checks aren't graded; a first-try right answer earns 10 miles. Missions are marked complete on the lesson page and progress saves in the learner's browser, so they should use the same browser all day.</p></aside>
+  </section>
+
+  <!-- ================= GS-1 ================= -->
+
+  <section class="slide divider" id="gs-1" data-section="GS-1 · Welcome aboard">
+    <div class="num" aria-hidden="true">GS-1</div>
+    <p class="kicker">Lesson 1 of 6 · Live from 0:00</p>
+    <h2>Welcome aboard: spaces and navigation</h2>
+    <p class="lede">Go from "What's a space?" to any work item in under a minute.</p>
+    <div class="chips"><span>30 min</span><span>Live demo + follow-along</span><span class="gold">Mission GS-M1 · Find your gate</span></div>
+    <div class="remember"><small>Remember one thing</small>Know the key? Press / and type it. Don't hunt for work on boards.</div>
+    <aside class="notes"><p>GS-1 opens the live session and doubles as the sandbox tour. The goal is orientation, not memorizing menus: know where things are and what the words mean. Keep it to about 20 minutes so Mission GS-M1 starts at 0:25.</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">The space key</p>
+    <h2>The key tells you where the work lives</h2>
+    <div class="body">
+      <div class="stats">
+        <div><em>FLY</em><span>Space key of Flight Deck Digital (Training)</span></div>
+        <div style="--c:var(--sky-300)"><em>FLY-25</em><span>Work item 25 in that space</span></div>
+        <div style="--c:#3ccf91"><em>HGR</em><span>The Hangar: where your seat lives</span></div>
+      </div>
+      <p class="small">A space is what older Jira screens and docs call a project.</p>
+    </div>
+    <aside class="notes"><p>A space is the hangar where a team's work lives, and its short key numbers every item in it. If someone says "FLY-25", you already know the space. Ask: what's the key of the space you'll write in today? (HGR.)</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Your departures hall</p>
+    <h2>The sidebar gets you home; the tabs change the view</h2>
+    <div class="body">
+      <div class="cols wide-left">
+        <figure class="shot"><div class="bar"><i></i><i></i><i></i><span>…/projects/FLY/boards/3</span></div>
+          <div class="img"><img src="assets/img/nav-sidebar-board.jpg" alt="Jira with the search bar at the top, the sidebar showing For you, Recent, Starred and Spaces with Flight Deck Digital (Training) and its two boards, and the Jetstream Sprint Board tabs Summary, Timeline, Backlog and Active sprints"><b class="pin" style="left:30%;top:4%">1</b><b class="pin" style="left:10.5%;top:9.5%">2</b><b class="pin" style="left:10.5%;top:50%">3</b><b class="pin" style="left:51.2%;top:12%">4</b></div>
+        </figure>
+        <ol class="points">
+          <li><b>Search</b>: type a key such as FLY-25</li>
+          <li><b>For you, Recent, Starred</b>: your ways home</li>
+          <li><b>Spaces</b>: FLY and its two boards</li>
+          <li><b>Tabs</b>: views of the same work</li>
+        </ol>
+      </div>
+    </div>
+    <aside class="notes"><p>Walk the pins in order. For you is the place to start your day, Recent gets you back to the ticket you just had open, and Starred holds what you pinned. Inside the space, Summary, Timeline, Backlog and Active sprints all show the same work in different ways. Ask: where would you go to find the ticket you were looking at ten minutes ago? (Recent.)</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Inside a space</p>
+    <h2>Six tabs, one set of work</h2>
+    <div class="body">
+      <table>
+        <thead><tr><th>Tab</th><th>Use it for</th></tr></thead>
+        <tbody>
+          <tr><td><b>Summary</b></td><td>Health at a glance</td></tr>
+          <tr class="hl"><td><b>Timeline</b></td><td>"When is it landing?"</td></tr>
+          <tr><td><b>Backlog</b></td><td>Planning upcoming sprints</td></tr>
+          <tr><td><b>Active sprints</b></td><td>Standup: cards across columns</td></tr>
+          <tr><td><b>List</b></td><td>Quick inline edits</td></tr>
+          <tr><td><b>Reports</b></td><td>Velocity and burndown (Level 2)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <aside class="notes"><p>No tab holds different data; they're lenses on the same items. Timeline is highlighted because "when is it landing?" is the most common question a manager asks. Ask: which tab do you open for standup? (Active sprints.) Reports wait until Level 2.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Frequent-flyer moves</p>
+    <h2>Learn three shortcuts and save minutes every day</h2>
+    <div class="body">
+      <div class="cards">
+        <div class="card"><i><code>/</code></i><b>Search</b><p>Type a key to jump.</p></div>
+        <div class="card" style="--c:var(--go)"><i><code>c</code></i><b>Create</b><p>A new work item.</p></div>
+        <div class="card" style="--c:var(--violet)"><i><code>m</code></i><b>Comment</b><p>On the open item.</p></div>
+        <div class="card" style="--c:var(--beacon)"><i><code>?</code></i><b>Every shortcut</b><p>Your site's full list.</p></div>
+      </div>
+      <div class="why warn"><b>Watch out</b><p>Shortcuts don't fire inside a text box. Click an empty spot first.</p></div>
+    </div>
+    <aside class="notes"><p>Two more from the page: g then d goes to dashboards, and i assigns the open item to you. Shortcuts change now and then, so press ? once and skim your site's list. Ask everyone to press / and type FLY-36 right now.</p></aside>
+  </section>
+
+  <section class="slide poll-slide" data-title="Poll · Which tab for a health check?">
+    <p class="kicker">Quick check · GS-1</p>
+    <div class="body">
+      <div class="poll">
+        <p class="poll-q">Your manager asks, "How is FLY doing: what's done, what's stuck?" Which tab gives a quick snapshot?</p>
+        <ol>
+          <li>Timeline, because it shows every epic on a calendar</li>
+          <li data-right>Summary</li>
+          <li>Backlog, because it lists all upcoming work in order</li>
+        </ol>
+        <p class="poll-why"><b>B.</b> Summary is the space's health snapshot: status breakdown, recent activity and workload. Timeline answers "when?"; the Backlog is for planning.</p>
+      </div>
+      <p class="poll-hint">Vote with your hands, then press → to reveal.</p>
+    </div>
+    <aside class="notes"><p>Give 20 seconds and a show of hands, then press → to reveal. The lesson page already has a check on the c shortcut in a text box, so this one tests the tabs instead. If people picked Timeline, ask what question Timeline is built for.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Demo · 5 min</p>
+    <h2>Sandbox tour: space, board, item, search</h2>
+    <div class="body">
+      <ol class="steps">
+        <li class="frag"><b>Spaces → FLY</b>Say the key aloud</li>
+        <li class="frag"><b>Star the board</b>Jetstream - Sprint Board</li>
+        <li class="frag hl"><b>Open FLY-25</b>From its card in PO Review</li>
+        <li class="frag"><b>Press /</b>Type FLY-36 and jump</li>
+        <li class="frag"><b>Recent</b>Back to FLY-25 in one click</li>
+      </ol>
+    </div>
+    <aside class="notes"><p>Open Spaces → Flight Deck Digital (Training) and say "FLY". Open Jetstream - Sprint Board, click the star, show it under Starred, and point at the sprint name JET-2026.q4.3 at the top right. Click the FLY-25 card in PO Review, then press / and type FLY-36 to jump without touching the board. Open Recent to get back to FLY-25, then click Timeline and ask which epic starts latest (FLY-4, January 2027).</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">GS-1 · Key takeaways</p>
+    <h2>Before you find your gate</h2>
+    <div class="body">
+      <ul class="ticks">
+        <li>FLY-25 lives in the FLY space.</li>
+        <li>Start in For you; star what you use daily.</li>
+        <li>Tabs are views of the same work.</li>
+        <li>Press / and type a key to jump to it.</li>
+        <li>Shortcuts skip text boxes; ? lists them.</li>
+      </ul>
+    </div>
+    <aside class="notes"><p>Read them aloud or ask a volunteer to. Ask: which one would have saved you time last week? Then hand over to the mission; 1 minute.</p></aside>
+  </section>
+
+  <section class="slide amber">
+    <p class="kicker">Mission GS-M1 · 0:25 · 15 min · +250 mi</p>
+    <h2>Find your gate</h2>
+    <div class="body">
+      <div class="cols top">
+        <ol class="points blue">
+          <li>Find the FLY space key</li>
+          <li>Star the Sprint Board and your seat</li>
+          <li>Active sprint and its goal?</li>
+          <li>Search "apostrophe": which bug?</li>
+          <li>FLY-25: parent epic and fix version?</li>
+        </ol>
+        <div class="why go"><b>Done looks like</b><p>Both boards starred; seven answers written before the debrief.</p></div>
+      </div>
+    </div>
+    <aside class="notes"><p>The page has two more steps: the yellow card's blocker and the latest epic on the Timeline. Answers: FLY; JET-2026.q4.3, "Gate change push alerts end-to-end in staging"; FLY-50 (FLY-51 duplicates it); FLY-25's parent is FLY-2 Real-time Gate Change Alerts, fix version Mobile 5.3; FLY-22 is blocked by FLY-24; FLY-4 starts latest. Walk the room and check people starred their own seat board, not a neighbor's.</p></aside>
+  </section>
+
+  <!-- ================= GS-2 ================= -->
+
+  <section class="slide divider" id="gs-2" data-section="GS-2 · Anatomy of a work item">
+    <div class="num" aria-hidden="true">GS-2</div>
+    <p class="kicker">Lesson 2 of 6 · On-demand or live</p>
+    <h2>Anatomy of a work item</h2>
+    <p class="lede">Read any item and know what it is, where it rolls up and how far along it is.</p>
+    <div class="chips"><span>30 min</span><span>On-demand + quiz</span><span class="gold">Try it: dissect three items</span></div>
+    <div class="remember"><small>Remember one thing</small>If it's broken, log a Bug. A Task with a “defect” label is invisible to every bug report.</div>
+    <aside class="notes"><p>In the syllabus GS-2 is on-demand, so in the live session use these slides as a 3-minute primer before GS-3, or skip to the takeaways. If you teach it live, it takes about 15 minutes plus the Try it. The idea: every item has a type, a parent, a status and a few fields that answer different questions.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">The hierarchy</p>
+    <h2>Four levels, from route network to checklist</h2>
+    <div class="body">
+      <ol class="steps">
+        <li><b>Initiative</b>The route network. DTP-1 Day-of-Travel Self-Service</li>
+        <li><b>Epic</b>One route. FLY-4 IROPS Self-Service Rebooking</li>
+        <li class="hl"><b>Story, Task, Bug, Spike, Risk</b>The flights. FLY-36 sits here.</li>
+        <li><b>Sub-task</b>A checklist step. FLY-53 under FLY-21</li>
+      </ol>
+    </div>
+    <aside class="notes"><p>Use the flight schedule picture: Initiative is the route network, an Epic is one route, Stories and their siblings are the flights, Sub-tasks are pre-flight checklist items. DTP-1 lives in the DTP portfolio space above the FLY epics. Ask: where does a two-week piece of work belong? (The flights row.)</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Work types</p>
+    <h2>Pick the work type by its purpose</h2>
+    <div class="body">
+      <table>
+        <thead><tr><th>Type</th><th>Use it when</th><th>FLY</th></tr></thead>
+        <tbody>
+          <tr><td><b>Story</b></td><td>A user will notice it</td><td>FLY-15</td></tr>
+          <tr><td><b>Task</b></td><td>No user sees it</td><td>FLY-29</td></tr>
+          <tr class="hl"><td><b>Bug</b></td><td>Something is broken</td><td>FLY-25</td></tr>
+          <tr><td><b>Spike</b></td><td>Time-boxed research</td><td>FLY-33</td></tr>
+          <tr><td><b>Risk</b></td><td>Might hurt delivery</td><td>FLY-46</td></tr>
+        </tbody>
+      </table>
+      <div class="why warn"><b>Anti-pattern</b><p>FLY-44: a Task labeled <code>defect</code>. Bug filters miss it.</p></div>
+    </div>
+    <aside class="notes"><p>Examples: FLY-15 Add boarding pass to Apple Wallet, FLY-29 Upgrade Node runtime to v22, FLY-25 Duplicate gate change alerts, FLY-33 Assess bag scan event latency, FLY-46 Partner contracts not signed before Q1 pilot. FLY-44 "Defect: login spinner never stops on slow 3G" shows why the rule matters. Ask: a certificate renewal nobody will notice, which type? (Task.)</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Fields that matter</p>
+    <h2>Parent, sprint and fix version answer different questions</h2>
+    <div class="body">
+      <div class="cards">
+        <div class="card"><b>Parent</b><p>The epic it rolls up to. No parent means an orphan.</p></div>
+        <div class="card" style="--c:var(--go)"><b>Sprint</b><p>When it's planned: JET-2026.q4.3.</p></div>
+        <div class="card" style="--c:var(--beacon)"><b>Fix versions</b><p>The release it ships in: Mobile 5.3.</p></div>
+        <div class="card" style="--c:var(--violet)"><b>Story points</b><p>Relative size. Feeds the team's velocity.</p></div>
+      </div>
+    </div>
+    <aside class="notes"><p>People mix these up constantly. Sprint is when the team plans to do it; Fix versions is which release customers get it in; Parent is the bigger goal it serves. Summary, description, status, assignee, components and labels matter too; labels are free-form, components are a governed list.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Status categories</p>
+    <h2>Reports count three colors, not your statuses</h2>
+    <div class="body">
+      <table>
+        <thead><tr><th>Category</th><th>Statuses in FLY</th></tr></thead>
+        <tbody>
+          <tr><td><b>To Do</b> · grey</td><td>New Idea, Product Refinement, Team Refinement, Ready, To Do</td></tr>
+          <tr class="hl"><td><b>In Progress</b> · blue</td><td>Development, Ready for eQE, eQE Testing, PO Review, Ready for Release</td></tr>
+          <tr><td><b>Done</b> · green</td><td>Done</td></tr>
+        </tbody>
+      </table>
+      <p class="small">eQE: the testing stage. PO: product owner.</p>
+    </div>
+    <aside class="notes"><p>Teams can have many statuses, but every one of them sits in one of three categories. Reports, filters and progress bars count by category, so Ready for Release still counts as in progress. Ask: FLY-25 moves from eQE Testing to PO Review; does its color change? (No, still blue.)</p></aside>
+  </section>
+
+  <section class="slide poll-slide" data-title="Poll · Is Ready for Release done?">
+    <p class="kicker">Quick check · GS-2</p>
+    <div class="body">
+      <div class="poll">
+        <p class="poll-q">FLY-27 sits in Ready for Release. Does the sprint's progress bar count it as done?</p>
+        <ol>
+          <li>Yes: it passed testing, so it counts as finished</li>
+          <li data-right>No: Ready for Release is still blue, In Progress</li>
+          <li>Only once someone adds a fix version to it</li>
+        </ol>
+        <p class="poll-why"><b>B.</b> Every status from Development to Ready for Release is blue. Only Done is green, so reports keep counting FLY-27 as in progress.</p>
+      </div>
+      <p class="poll-hint">Vote with your hands, then press → to reveal.</p>
+    </div>
+    <aside class="notes"><p>20 seconds, hands up, then reveal. "Passed testing means done" is the misconception to kill here. FLY-27 already has fix version Mobile 5.3, which is why option C doesn't change anything.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Demo · 5 min</p>
+    <h2>Read FLY-25 from top to bottom</h2>
+    <div class="body">
+      <ol class="steps">
+        <li class="frag"><b>Type</b>The Bug icon</li>
+        <li class="frag"><b>Status</b>PO Review: blue</li>
+        <li class="frag"><b>Parent</b>FLY-2 Real-time Gate Change Alerts</li>
+        <li class="frag hl"><b>Sprint, fix version</b>JET-2026.q4.3 · Mobile 5.3</li>
+        <li class="frag"><b>Comments</b>Failed, fixed, passed</li>
+      </ol>
+    </div>
+    <aside class="notes"><p>Press / and type FLY-25. Point at the Bug icon, the PO Review status, 3 story points, label customer-reported, parent FLY-2, sprint JET-2026.q4.3 and fix version Mobile 5.3. Scroll the comment trail: eQE failed it with a precise reason, development explained the fix, eQE passed all 14 scenarios. Finish on FLY-44 to show the Task with a defect label.</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">GS-2 · Key takeaways</p>
+    <h2>Before you dissect an item</h2>
+    <div class="body">
+      <ul class="ticks">
+        <li>Initiative → Epic → Story, Task, Bug, Spike, Risk → Sub-task.</li>
+        <li>Pick the type by its purpose.</li>
+        <li>Broken? A Bug, never a labeled Task.</li>
+        <li>Parent: epic. Sprint: when. Fix versions: release.</li>
+        <li>Reports count grey, blue and green.</li>
+      </ul>
+    </div>
+    <aside class="notes"><p>Ask for a volunteer to read one takeaway and give an example from FLY. Point out that the work-type and status-category ideas both appear in the checkride. 1 minute.</p></aside>
+  </section>
+
+  <section class="slide amber">
+    <p class="kicker">Try it · 5 min · read-only in FLY</p>
+    <h2>Dissect three work items</h2>
+    <div class="body">
+      <div class="cols top">
+        <ol class="points blue">
+          <li>Open FLY-44: what type is it?</li>
+          <li>Why do Bug reports miss it?</li>
+          <li>FLY-36: parent, sprint, category?</li>
+          <li>FLY-53: what's its parent?</li>
+        </ol>
+        <div class="why go"><b>Done looks like</b><p>You can say each item's type and parent, and why FLY-44 should be a Bug.</p></div>
+      </div>
+    </div>
+    <aside class="notes"><p>Answers: FLY-44 is a Task with a defect label, so anything that filters on the Bug type skips it. FLY-36 has parent FLY-4, sprint JET-2027.q1.1 and status Team Refinement, which is in the grey To Do category. FLY-53 "Localize alert copy" is a Sub-task under FLY-21. Nobody changes anything in FLY.</p></aside>
+  </section>
+
+  <!-- ================= GS-3 ================= -->
+
+  <section class="slide divider" id="gs-3" data-section="GS-3 · Everyday flying">
+    <div class="num" aria-hidden="true">GS-3</div>
+    <p class="kicker">Lesson 3 of 6 · Live from 0:40</p>
+    <h2>Everyday flying: find, create, update</h2>
+    <p class="lede">Create work a teammate can pick up tomorrow, then keep it moving with six everyday moves.</p>
+    <div class="chips"><span>45 min</span><span>Hands-on</span><span class="gold">Mission GS-M2 · Write it right</span></div>
+    <div class="remember"><small>Remember one thing</small>Write every item so someone could pick it up tomorrow without messaging you.</div>
+    <aside class="notes"><p>This is the core hands-on lesson. Demo for about 15 minutes, then Mission GS-M2 runs until the break at 1:20. The test for every item today: could someone pick it up tomorrow without messaging you?</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Create</p>
+    <h2>Write it so nobody has to message you</h2>
+    <div class="body">
+      <div class="vs">
+        <div class="bad"><b>Turbulent</b><p><strong>seat map fix</strong></p><p>"doesn't work with screen reader, pls fix asap"</p></div>
+        <div class="good"><b>Smooth air</b><p><strong>As a screen-reader user, seat map seats announce row, letter and price</strong></p><p>AC: each seat announces row, letter and price · tested with VoiceOver and TalkBack</p></div>
+      </div>
+    </div>
+    <aside class="notes"><p>Ask the room what's wrong with the left one: no user, no outcome, no way to test it, and which screen reader? The right one names the user, the outcome and acceptance criteria a tester can check. The full version also says unavailable seats are announced as unavailable.</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">The INVEST check</p>
+    <h2>If you can't write the criteria, it isn't ready</h2>
+    <div class="body">
+      <p class="lede">A good story is Independent, Negotiable, Valuable, Estimable, Small and Testable.</p>
+      <div class="why"><b>Why it matters</b><p>Acceptance criteria cover "Testable": yes-or-no checks. "Selects within 1 second" is testable. "Is fast" isn't.</p></div>
+    </div>
+    <aside class="notes"><p>Learners score a neighbor's story against INVEST in Mission GS-M2, so name all six letters now. Ask: which INVEST letter does "works well" fail? (Testable.) Keep this to a minute.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Update</p>
+    <h2>Six everyday moves keep work honest</h2>
+    <div class="body">
+      <table>
+        <thead><tr><th>Move</th><th>How</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td><b>Comment</b></td><td>Press <code>m</code></td><td>Decisions stay put</td></tr>
+          <tr><td><b>@mention</b></td><td>@ plus a name</td><td>Notifies them directly</td></tr>
+          <tr><td><b>Watch</b></td><td>The eye icon</td><td>Updates, not ownership</td></tr>
+          <tr class="hl"><td><b>Link</b></td><td>blocks, relates to</td><td>Shows dependencies</td></tr>
+          <tr><td><b>Flag</b></td><td>Add flag</td><td>Raises an impediment</td></tr>
+          <tr><td><b>Transition</b></td><td>Status or drag</td><td>Reports rely on it</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <aside class="notes"><p>Chat threads disappear; comments stay with the work. Watch gives you updates without being the assignee. Ask: a story can't start until another team's API item is done; which move? (A blocks link.)</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Two moves on one item</p>
+    <h2>FLY-22 shows a flag, a link and the reason</h2>
+    <div class="body">
+      <div class="cols wide-left">
+        <figure class="shot"><div class="bar"><i></i><i></i><i></i><span>…/browse/FLY-22</span></div>
+          <div class="img"><img src="assets/img/fly-22-flag-link.jpg" alt="Work item FLY-22, As a gate agent, I can see which passengers received the gate change alert: a red flag beside the Development status, an is blocked by FLY-24 row under Linked work items, and a comment explaining the blocker"><b class="pin" style="left:85%;top:14.8%">1</b><b class="pin" style="left:14%;top:56%">2</b><b class="pin" style="left:22%;top:84%">3</b></div>
+        </figure>
+        <ol class="points">
+          <li><b>Flag</b>: an impediment; the card turns yellow</li>
+          <li><b>Link</b>: FLY-22 is blocked by FLY-24</li>
+          <li><b>Comment</b>: says why, so nobody has to ask</li>
+        </ol>
+      </div>
+    </div>
+    <aside class="notes"><p>FLY-22 is flagged, labeled Blocked and linked "is blocked by" FLY-24, the push notification provider integration. The comment explains that delivery receipts are needed first. Ask: which of these would you notice from the board without opening the item? (The flag: the card turns yellow.)</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">Find</p>
+    <h2>Three ways to find work, from quick to precise</h2>
+    <div class="body">
+      <ol class="points">
+        <li><b>Quick search</b>: press /, type a key</li>
+        <li><b>Filters</b>: pick from dropdowns</li>
+        <li><b>JQL</b>: precise questions</li>
+      </ol>
+      <pre class="code"><span class="cap">JQL · my open work in FLY</span><span class="kw">project</span> = FLY <span class="kw">AND</span> assignee = <span class="fn">currentUser()</span> <span class="kw">AND</span> statusCategory != Done
+<span class="kw">ORDER BY</span> priority <span class="kw">DESC</span></pre>
+    </div>
+    <aside class="notes"><p>JQL is Jira Query Language. This query returns everything assigned to you in FLY that isn't finished, most urgent first. No JQL yet? Ask AI on the search page writes it from plain English; we try that in GS-5.</p></aside>
+  </section>
+
+  <section class="slide poll-slide" data-title="Poll · Which summary passes the test?">
+    <p class="kicker">Quick check · GS-3</p>
+    <div class="body">
+      <div class="poll">
+        <p class="poll-q">Which summary passes the "pick it up tomorrow" test?</p>
+        <ol>
+          <li>Seat map broken for accessibility, urgent</li>
+          <li data-right>As a keyboard-only user, I can select a seat using Tab and Enter</li>
+          <li>Fix the seat map so it works better for every user and every screen reader</li>
+        </ol>
+        <p class="poll-why"><b>B.</b> It names the user and an outcome a tester can check. A is urgency; C is a wish with no testable result.</p>
+      </div>
+      <p class="poll-hint">Vote with your hands, then press → to reveal.</p>
+    </div>
+    <aside class="notes"><p>Hands up, then reveal. Option B is the example summary from Mission GS-M2, so learners can borrow its shape. Ask someone who picked C what a tester would check.</p></aside>
+  </section>
+
+  <section class="slide poll-slide" data-title="Poll · Updates without owning it">
+    <p class="kicker">Quick check · GS-3</p>
+    <div class="body">
+      <div class="poll">
+        <p class="poll-q">A teammate wants updates on a story they aren't working on. What should they do?</p>
+        <ol>
+          <li>Assign the story to themselves so Jira notifies them</li>
+          <li>@mention themselves in a comment on the story</li>
+          <li data-right>Watch it with the eye icon</li>
+        </ol>
+        <p class="poll-why"><b>C.</b> Watching sends updates without changing who owns the work. Assigning would tell the team they're doing it.</p>
+      </div>
+      <p class="poll-hint">Vote with your hands, then press → to reveal.</p>
+    </div>
+    <aside class="notes"><p>Quick one, 15 seconds. The trap is assigning yourself to get notifications, which makes the board lie about who's doing the work. Point at the eye icon on FLY-22's screenshot.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Demo · 15 min</p>
+    <h2>Write it right, live, in a seat</h2>
+    <div class="body">
+      <ol class="steps">
+        <li class="frag"><b>Press c</b>Space HGR, type Story</li>
+        <li class="frag"><b>Summary</b>Seat prefix, user, outcome</li>
+        <li class="frag hl"><b>3 testable AC</b>Under an Acceptance criteria heading</li>
+        <li class="frag"><b>Parent and label</b>Seat epic, seat label, no points</li>
+        <li class="frag"><b>Comment</b>@mention a reviewer</li>
+      </ol>
+    </div>
+    <aside class="notes"><p>Use your demo seat in HGR (a spare such as 20, if free); never FLY. Press c, choose Hangar (Student Practice), type Story, summary "S20 · As a keyboard-only user, I can select a seat using Tab and Enter". Write a line of context that mentions FLY-6 in plain text (no link), then an Acceptance criteria heading with three yes-or-no bullets. Set Parent to S20 · Meal Pre-order, add label seat-20, leave Story Points empty, create, and comment with an @mention. Finish read-only on FLY-22 (flag, blocked by FLY-24) and FLY-25's comment trail.</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">GS-3 · Key takeaways</p>
+    <h2>Before you write it right</h2>
+    <div class="body">
+      <ul class="ticks">
+        <li>Could a teammate start tomorrow without asking?</li>
+        <li>Name user, outcome and testable criteria.</li>
+        <li>Decide in comments; @mention who you need.</li>
+        <li>Link a dependency; flag an impediment.</li>
+        <li>Keep status accurate.</li>
+      </ul>
+    </div>
+    <aside class="notes"><p>Read the first one twice; it's the bar for the mission. Ask the room to keep it in mind while they write. Then hand over to GS-M2.</p></aside>
+  </section>
+
+  <section class="slide amber">
+    <p class="kicker">Mission GS-M2 · about 25 min · +350 mi</p>
+    <h2>Write it right</h2>
+    <div class="body">
+      <div class="cols top">
+        <ol class="points blue">
+          <li>Read FLY-6. Don't edit it.</li>
+          <li>Press c: HGR, Story, S{SEAT} · prefix</li>
+          <li>Context, then 3 testable AC</li>
+          <li>Seat epic, label seat-{SEAT}, no points</li>
+          <li>Swap with a neighbor; review with INVEST</li>
+        </ol>
+        <div class="why go"><b>Done looks like</b><p>Your story on your board, plus one INVEST review.</p></div>
+      </div>
+    </div>
+    <aside class="notes"><p>Runs until the break at 1:20. Watch for three slips: a missing prefix or seat label, a link to FLY-6 instead of a plain-text mention, and Story Points filled in. Learners find their work with project = HGR AND labels = seat-{SEAT} AND reporter = currentUser() ORDER BY created DESC. A comment is the only thing anyone adds to another seat.</p></aside>
+  </section>
+
+  <!-- ================= GS-4 ================= -->
+
+  <section class="slide divider" id="gs-4" data-section="GS-4 · Boards and backlogs">
+    <div class="num" aria-hidden="true">GS-4</div>
+    <p class="kicker">Lesson 4 of 6 · On-demand or live</p>
+    <h2>Reading boards and backlogs</h2>
+    <p class="lede">Read a board like a pilot reads the instruments, and find the ticket that "vanished".</p>
+    <div class="chips"><span>30 min</span><span>Live demo or on-demand</span><span class="gold">Mission GS-M3 · Read the board</span></div>
+    <div class="remember"><small>Remember one thing</small>Missing from the board isn't deleted. Check the board filter, the column mapping, the sprint and any quick filter.</div>
+    <aside class="notes"><p>GS-4 and Mission GS-M3 are on-demand in the syllabus. After the break, if the room is ahead, teach it live in about 10 minutes; otherwise point learners to it and move to GS-5. Either way, the "vanished ticket" checklist is worth a minute.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Two kinds of board</p>
+    <h2>Scrum plans in sprints; Kanban keeps work flowing</h2>
+    <div class="body">
+      <div class="cards">
+        <div class="card"><b>Scrum</b><p>Fixed sprints. The board shows only the active sprint; you plan in the Backlog. Jetstream - Sprint Board.</p></div>
+        <div class="card" style="--c:var(--go)"><b>Kanban</b><p>Continuous flow, no sprints. WIP limits stop work piling up. Jetstream - Backlog Readiness.</p></div>
+      </div>
+    </div>
+    <aside class="notes"><p>Scrum suits delivery teams with a regular cadence; Kanban suits refinement pipelines, support and ops. WIP means work in progress. Ask: a team handling support requests that arrive every day, which board? (Kanban.)</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Read the instruments</p>
+    <h2>Columns are statuses, and yellow means trouble</h2>
+    <div class="body">
+      <div class="cols wide-left">
+        <figure class="shot"><div class="bar"><i></i><i></i><i></i><span>…/projects/FLY/boards/3 · Active sprints</span></div>
+          <div class="img"><img src="assets/img/board-sprint.jpg" alt="Jetstream Sprint Board for sprint JET-2026.q4.3 with columns To Do, Development, Ready for eQE, eQE Testing, PO Review, Ready for Release and Done, and the flagged FLY-22 card shown in yellow"><b class="pin" style="left:25.2%;top:31.3%">1</b><b class="pin" style="left:25.2%;top:64.6%">2</b><b class="pin" style="left:38.2%;top:23.7%">3</b><b class="pin" style="left:75%;top:23.7%">4</b></div>
+        </figure>
+        <ol class="points">
+          <li>Each column is one or more <b>statuses</b></li>
+          <li><b>Yellow card, red flag</b>: FLY-22 is blocked</li>
+          <li><b>Group</b>: swimlanes by assignee or epic</li>
+          <li><b>JET-2026.q4.3</b>: only the active sprint shows</li>
+        </ol>
+      </div>
+    </div>
+    <aside class="notes"><p>Read a card: summary, labels, the parent epic chip, type icon and key, story points, priority and assignee. Quick filters (Custom filters, or a person's avatar) give one-click views; Group splits the board into swimlanes, and grouping by assignee speeds up standup. Ask: what's in eQE Testing right now? (FLY-21, 8 points.)</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">The Backlog</p>
+    <h2>The Backlog holds the plan the board plays out</h2>
+    <div class="body">
+      <div class="cols wide-left">
+        <figure class="shot"><div class="bar"><i></i><i></i><i></i><span>…/projects/FLY/boards/3/backlog</span></div>
+          <div class="img"><img src="assets/img/backlog.jpg" alt="Backlog of sprint JET-2026.q4.3, 17 to 27 November, eleven work items, with the sprint goal Gate change push alerts end-to-end in staging, point totals by status category and the flagged FLY-22 row highlighted"><b class="pin" style="left:31.6%;top:31.4%">1</b><b class="pin" style="left:24.5%;top:36.7%">2</b><b class="pin" style="left:77.5%;top:31.4%">3</b><b class="pin" style="left:82%;top:54.2%">4</b></div>
+        </figure>
+        <ol class="points">
+          <li><b>Sprint</b> name, dates and item count</li>
+          <li><b>Sprint goal</b>: what success means</li>
+          <li><b>Points</b> by category: grey, blue, green</li>
+          <li><b>Flagged</b> items stand out here too</li>
+        </ol>
+      </div>
+    </div>
+    <aside class="notes"><p>The goal is "Gate change push alerts end-to-end in staging". The three bubbles total points by status category, so you can see how much is still in flight. Each row also shows epic, release and assignee. Don't quote the bubble totals as fixed: they move as the sprint does.</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">"My ticket vanished!"</p>
+    <h2>Ticket missing? Check these four things</h2>
+    <div class="body">
+      <ol class="steps">
+        <li class="frag hl"><b>Unmapped status</b>Team Refinement has no column on the Sprint Board.</li>
+        <li class="frag"><b>Board filter</b>The Sprint Board's filter excludes Risks.</li>
+        <li class="frag"><b>Not in the sprint</b>Scrum boards show only the active sprint.</li>
+        <li class="frag"><b>Quick filter on</b>Look for a highlighted filter or avatar.</li>
+      </ol>
+    </div>
+    <aside class="notes"><p>Nine times out of ten it's one of these four. Team Refinement items don't show on the Sprint Board by design; they live on the Backlog Readiness board. For "not in the sprint", check the Backlog. Ask: a story sent back to Team Refinement disappears; which one? (Unmapped status.)</p></aside>
+  </section>
+
+  <section class="slide poll-slide" data-title="Poll · A reopened item and the points">
+    <p class="kicker">Quick check · GS-4</p>
+    <div class="body">
+      <div class="poll">
+        <p class="poll-q">FLY-28 was Done, then reopened to Development. What happens to the Backlog's green points total?</p>
+        <ol>
+          <li data-right>It drops: FLY-28's 3 points move back to blue</li>
+          <li>Nothing: once an item reaches Done, its points stay counted as done</li>
+          <li>It grows, because reopened work counts twice</li>
+        </ol>
+        <p class="poll-why"><b>A.</b> The bubbles total points by status category. Development is blue, so FLY-28's 3 points leave the green total.</p>
+      </div>
+      <p class="poll-hint">Vote with your hands, then press → to reveal.</p>
+    </div>
+    <aside class="notes"><p>Hands up, then reveal. FLY-28 really did regress in this sprint: it reached Done and was reopened to Development, and nobody owns it now. It links the Backlog bubbles back to GS-2's status categories.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Demo · 5 min</p>
+    <h2>Read the board before standup</h2>
+    <div class="body">
+      <ol class="steps">
+        <li class="frag"><b>Columns</b>Left to right, To Do to Done</li>
+        <li class="frag hl"><b>FLY-22</b>Flagged, blocked by FLY-24</li>
+        <li class="frag"><b>Group</b>By assignee: who owns nothing?</li>
+        <li class="frag"><b>Backlog</b>The sprint goal</li>
+        <li class="frag"><b>Readiness board</b>Where FLY-36 went</li>
+      </ol>
+    </div>
+    <aside class="notes"><p>Open Jetstream - Sprint Board, Active sprints, JET-2026.q4.3, and walk the columns. Open the yellow FLY-22 card: flagged, label Blocked, is blocked by FLY-24. Click Group → Assignee and show the unassigned row (FLY-22, FLY-26, FLY-27, FLY-28, FLY-29). Open Backlog for the goal, then Jetstream - Backlog Readiness to show FLY-36 in Team Refinement.</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">GS-4 · Key takeaways</p>
+    <h2>Before you read the board</h2>
+    <div class="body">
+      <ul class="ticks">
+        <li>Scrum: active sprint. Kanban: flow, WIP limits.</li>
+        <li>Each column is one or more statuses.</li>
+        <li>Yellow card, red flag: an impediment.</li>
+        <li>Quick filters and swimlanes cut the noise.</li>
+        <li>Missing card? Status, board filter, sprint, quick filter.</li>
+      </ul>
+    </div>
+    <aside class="notes"><p>Ask: which of the four "vanished" causes have you hit in real life? Most rooms say the quick filter. 1 minute.</p></aside>
+  </section>
+
+  <section class="slide amber">
+    <p class="kicker">Mission GS-M3 · on-demand · +300 mi</p>
+    <h2>Read the board like a pilot</h2>
+    <div class="body">
+      <div class="cols top">
+        <ol class="points blue">
+          <li>What's in eQE Testing? Points?</li>
+          <li>PO Review: story or bug?</li>
+          <li>What's flagged, and why?</li>
+          <li>Group by assignee: who's missing?</li>
+          <li>Find the carry-over item</li>
+        </ol>
+        <div class="why go"><b>Done looks like</b><p>A standup report where every line names a key.</p></div>
+      </div>
+    </div>
+    <aside class="notes"><p>Answers: FLY-21 in eQE Testing (8 points); FLY-25 in PO Review is a Bug; FLY-22 is flagged and blocked by FLY-24; FLY-27 waits in Ready for Release; unassigned are FLY-22, FLY-26, FLY-27, FLY-28 and FLY-29, plus sub-tasks FLY-53 and FLY-54; FLY-20 carried over from JET-2026.q4.2. Call out FLY-28: it was Done, reopened after a regression, and nobody owns it.</p></aside>
+  </section>
+
+  <!-- ================= GS-5 ================= -->
+
+  <section class="slide divider" id="gs-5" data-section="GS-5 · Rovo 101">
+    <div class="num" aria-hidden="true">GS-5</div>
+    <p class="kicker">Lesson 5 of 6 · Live from 1:30</p>
+    <h2>Rovo 101: your AI co-pilot</h2>
+    <p class="lede">Use Rovo to summarize, search and improve work, and check its answers every time.</p>
+    <div class="chips"><span>45 min</span><span>Live demo + hands-on</span><span class="gold">Mission GS-M4 · Rovo co-pilot</span></div>
+    <div class="remember"><small>Remember one thing</small>Trust, but cross-check: read the JQL and open the source before you repeat anything Rovo says.</div>
+    <aside class="notes"><p>Rovo is Atlassian's AI assistant across Jira, Confluence and connected apps. Passing this level's checkride is the gate for turning Rovo on for each learner, so treat this like a type rating: what it does well, where it slips, how to check it. Demo runs 1:30 to 2:00.</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">The cockpit instruments</p>
+    <h2>Three instruments: Search, Chat and Agents</h2>
+    <div class="body">
+      <div class="cards">
+        <div class="card"><b>Search</b><p>Finds content you already have permission to see.</p></div>
+        <div class="card" style="--c:var(--sky-300)"><b>Chat</b><p>Ask, summarize, draft. Nothing changes unless you act.</p></div>
+        <div class="card" style="--c:#3ccf91"><b>Agents</b><p>Do a repeatable job the same way every time.</p></div>
+      </div>
+      <p class="small">Agents aren't switched on in the training site.</p>
+    </div>
+    <aside class="notes"><p>Search, Ask AI and the Improve actions are live in the sandbox; agents are not, so don't promise a live agent demo. Anyone with Rovo can use available agents at work; creating them is limited to a small group of builders. Ask: which instrument would you use to find last month's decision on partner rebooking? (Search, then Chat to summarize.)</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Chat or agent?</p>
+    <h2>One-off goes to Chat; the same job, every time, to an agent</h2>
+    <div class="body">
+      <table>
+        <thead><tr><th>Your job</th><th>Use</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td>One-off question or draft</td><td><b>Chat</b></td><td>Summarize FLY-36 for my manager</td></tr>
+          <tr><td>Brainstorming</td><td><b>Chat</b></td><td>Risks for the IROPS epic</td></tr>
+          <tr class="hl"><td>Same task, every time</td><td><b>Agent</b></td><td>Check new stories for AC</td></tr>
+          <tr><td>Starts on an event</td><td><b>Agent + automation</b></td><td>Notes when a version ships</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <aside class="notes"><p>The full decision guide is in the Rovo Flight Manual (rovo.html, section 2). Pick wrong and you either over-build an agent for a one-off question or paste the same chat prompt every week. Before anyone requests a new agent, they check whether an out-of-the-box one already does the job.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Rovo inside Jira · Summarize and Improve</p>
+    <h2>A summary is a briefing, not the source</h2>
+    <div class="body">
+      <div class="cols wide-left">
+        <figure class="shot"><div class="bar"><i></i><i></i><i></i><span>…/browse/FLY-36 · Summarize work item</span></div>
+          <div class="img"><img src="assets/img/rovo-summary.jpg" alt="Rovo summary of FLY-36 showing status Team Refinement, priority Highest, a next step to split the work, the risk that the rebooking API takes 8 to 12 seconds under load, a Uses AI. Verify results. footer, and the Improve Story button"><b class="pin" style="left:28%;top:29.2%">1</b><b class="pin" style="left:12.6%;top:53.2%">2</b><b class="pin" style="left:21%;top:63.3%">3</b><b class="pin" style="left:16.5%;top:72.8%">4</b><b class="pin" style="left:87%;top:21%">5</b></div>
+        </figure>
+        <ol class="points">
+          <li><b>Summarize work item</b>: built from description, comments, history</li>
+          <li>Next step: split the story</li>
+          <li>Risk: API takes 8–12 s under load</li>
+          <li><b>Uses AI. Verify results.</b></li>
+          <li><b>Improve Story</b>: a draft to review</li>
+        </ol>
+      </div>
+    </div>
+    <aside class="notes"><p>Rovo read FLY-36's comment thread and pulled out the split (read-only options, seat hold, confirmation) and the key risk. Improve Story and Improve Bug suggest a clearer description and acceptance criteria; keep the specific ones and delete fluff like "should be intuitive". Ask: what would you check before quoting this summary? (The comments, especially any numbers.)</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Rovo inside Jira · Ask AI</p>
+    <h2>Ask AI writes the JQL; you read it first</h2>
+    <div class="body">
+      <div class="cols wide-left">
+        <figure class="shot"><div class="bar"><i></i><i></i><i></i><span>…/issues · Ask AI</span></div>
+          <div class="img"><img src="assets/img/rovo-nl-jql-ready.jpg" alt="Ask AI turning the question stories in FLY that are in Ready status but have no story points into JQL ending in cf[10036] IS EMPTY, with a Uses AI. Verify results. note and one result, FLY-43"><b class="pin" style="left:37.2%;top:18.7%">1</b><b class="pin" style="left:78.5%;top:23.5%">2</b><b class="pin" style="left:19.6%;top:31.6%">3</b><b class="pin" style="left:34.7%;top:45.2%">4</b></div>
+        </figure>
+        <ol class="points">
+          <li>Plain English in</li>
+          <li>JQL out: <code>cf[10036]</code> is Story Points</li>
+          <li>Uses AI. Verify results.</li>
+          <li>One result: <b>FLY-43</b>, Ready but unestimated</li>
+        </ol>
+      </div>
+    </div>
+    <aside class="notes"><p>This one is accurate: project, type Story, status Ready and an empty Story Points field. Read each condition aloud and ask the room whether it matches the question. FLY-43, "Seat map supports dynamic type and large fonts", is marked Ready but nobody estimated it.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">What Rovo does well</p>
+    <h2>Strong at drafts and digests, weak on unwritten facts</h2>
+    <div class="body">
+      <div class="vs">
+        <div class="good"><b>Strong</b><ul><li>Summarizing long threads</li><li>First drafts of stories and AC</li><li>Turning questions into searches</li><li>Spotting likely duplicates</li></ul></div>
+        <div class="bad"><b>Watch out</b><ul><li>Confident, and still wrong</li><li>Can't see what you can't see</li><li>JQL with extra conditions</li><li>Decisions nobody wrote down</li></ul></div>
+      </div>
+    </div>
+    <aside class="notes"><p>Trust, but cross-check, like a pilot with an autopilot. Open two or three items to confirm a summary, and read generated JQL before the results. Never paste passwords, keys or customer personal data into a prompt. Rovo is also no substitute for the team agreeing on estimates.</p></aside>
+  </section>
+
+  <section class="slide poll-slide" data-title="Poll · The missing 38%">
+    <p class="kicker">Quick check · GS-5</p>
+    <div class="body">
+      <div class="poll">
+        <p class="poll-q">Rovo's FLY-36 summary skips the 38% figure in a comment. What does that tell you?</p>
+        <ol>
+          <li>The figure must be wrong, or Rovo would have included it in the summary</li>
+          <li data-right>Summaries drop details: read the source when numbers matter</li>
+          <li>Someone deleted that comment after the summary ran</li>
+        </ol>
+        <p class="poll-why"><b>B.</b> Summaries catch the gist, here the split and the API risk, but can drop specific numbers. If a number drives a decision, read it in the item.</p>
+      </div>
+      <p class="poll-hint">Vote with your hands, then press → to reveal.</p>
+    </div>
+    <aside class="notes"><p>The product owner's comment on FLY-36 says the problem drives 38% of IROPS calls. Leg 1 of Mission GS-M4 asks learners to check exactly this. Reveal, then ask: what else might a summary drop? (Who said what.)</p></aside>
+  </section>
+
+  <section class="slide poll-slide" data-title="Poll · A job for an agent">
+    <p class="kicker">Quick check · GS-5</p>
+    <div class="body">
+      <div class="poll">
+        <p class="poll-q">Which job is a better fit for an agent than for chat?</p>
+        <ol>
+          <li>Brainstorm risks for the IROPS epic with your team before refinement</li>
+          <li data-right>Check each new story for acceptance criteria</li>
+          <li>Summarize the FLY-36 thread for your manager today</li>
+        </ol>
+        <p class="poll-why"><b>B.</b> Same task, same instructions, every time: that's agent territory. Brainstorms and one-off summaries are chat.</p>
+      </div>
+      <p class="poll-hint">Vote with your hands, then press → to reveal.</p>
+    </div>
+    <aside class="notes"><p>Reveal and tie back to the table two slides ago. Remind the room that agents aren't switched on in the training site; this is about choosing the right tool at work. Mission RV-M4 in the Rovo Flight Manual designs this exact agent on paper.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Demo · 1:30 · 25 min</p>
+    <h2>Rovo in Jira: summarize, ask, verify, improve</h2>
+    <div class="body">
+      <ol class="steps">
+        <li class="frag"><b>Summarize</b>FLY-36</li>
+        <li class="frag"><b>Read the comments</b>What did it miss?</li>
+        <li class="frag"><b>Ask AI</b>Ready stories with no points</li>
+        <li class="frag hl"><b>Verify moment</b>A query with an extra status</li>
+        <li class="frag"><b>Improve Story</b>On your seat's story</li>
+      </ol>
+    </div>
+    <aside class="notes"><p>Open FLY-36 and click Summarize work item; read out the split and the 8–12 s risk, then scroll the comments and ask what's missing (the 38% of IROPS calls). On the search page click Ask AI, type "stories in FLY that are in Ready status but have no story points", read the JQL aloud, then show FLY-43. Verify moment: ask "FLY work that failed QA and was sent back to developers"; it adds "In Progress", a status this workflow doesn't use, yet returns FLY-25, FLY-21 and FLY-19. Finish with Improve Story on a story in your demo seat in HGR, never FLY: accept one specific suggestion and delete a generic one.</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">GS-5 · Key takeaways</p>
+    <h2>Before you fly with Rovo</h2>
+    <div class="body">
+      <ul class="ticks">
+        <li>Search finds; Chat drafts; agents repeat.</li>
+        <li>One-off: Chat. Same task every time: an agent.</li>
+        <li>Rovo sees only what you can see.</li>
+        <li>Read the JQL first; open 2–3 items.</li>
+        <li>Never paste passwords, keys or customer data.</li>
+      </ul>
+    </div>
+    <aside class="notes"><p>These five map straight onto checkride questions about Rovo. Ask: which one protects your company, not just your accuracy? (The last.) 1 minute.</p></aside>
+  </section>
+
+  <section class="slide amber">
+    <p class="kicker">Mission GS-M4 · 2:00 · about 10 min · +400 mi</p>
+    <h2>Rovo co-pilot: fly three legs, cross-check each</h2>
+    <div class="body">
+      <div class="cols top">
+        <ol class="points blue">
+          <li>Summarize FLY-36; read its comments</li>
+          <li>Ask AI: Ready stories, no points</li>
+          <li>Read the JQL before the results</li>
+          <li>Can JQL spot missing AC?</li>
+          <li>Improve Story on your GS-M2 story</li>
+        </ol>
+        <div class="why go"><b>Done looks like</b><p>A comment on your story: what you kept, and why.</p></div>
+      </div>
+    </div>
+    <aside class="notes"><p>Learners are graded on how well they verify, not on how fast Rovo answers. Leg 2 answer: FLY-43; Rovo may write cf[10036] for Story Points. Step 4 is the trick: JQL can't judge whether a description contains acceptance criteria; Rovo Chat can read items and should point to FLY-42, but that's a lead to check. Improve Story runs only on the learner's own story in HGR.</p></aside>
+  </section>
+
+  <!-- ================= ROVO DEEP DIVE ================= -->
+
+  <section class="slide divider" id="rovo" data-section="Rovo deep dive">
+    <div class="num" aria-hidden="true">RV</div>
+    <p class="kicker">Rovo deep dive · from the Rovo Flight Manual</p>
+    <h2>Prompt with PILOT, verify every answer</h2>
+    <p class="lede">The habits that turn Rovo from a clever toy into a co-pilot your team can trust.</p>
+    <div class="chips"><span>1.5 h self-paced</span><span>Live if time allows</span><span class="gold">Missions RV-M1 to RV-M5</span></div>
+    <div class="remember"><small>Remember one thing</small>Name exactly which items to use, and ask for a key behind every claim.</div>
+    <aside class="notes"><p>Use these slides if the room finishes GS-M4 early, or as the hand-off to the self-paced Rovo Flight Manual (rovo.html). Five missions there go well past the basics: duplicates, refinement, a sprint health brief, an agent design on paper and an Ask AI accuracy test.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">The PILOT prompt pattern</p>
+    <h2>PILOT: five lines that make a prompt checkable</h2>
+    <div class="body">
+      <ol class="steps">
+        <li><b>Purpose</b>What, and for whom</li>
+        <li><b>Inputs</b>Exact space, sprint, epic or keys</li>
+        <li><b>Limits</b>Scope, and what not to change</li>
+        <li><b>Output</b>Format and length</li>
+        <li class="hl"><b>Test</b>Sources, and flagged guesses</li>
+      </ol>
+    </div>
+    <aside class="notes"><p>Good prompts read like a flight plan. Inputs is where most prompts fail: "the sprint" isn't an input, "sprint JET-2026.q4.3 in FLY" is. Test makes the answer checkable by asking for a key behind every claim and marking anything inferred.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">PILOT in practice</p>
+    <h2>A vague prompt gets a vague answer</h2>
+    <div class="body">
+      <div class="vs">
+        <div class="bad"><b>Without PILOT</b><p>"How's the sprint going?"</p></div>
+        <div class="good"><b>With PILOT</b><p>"Brief my director on sprint health. Inputs: sprint JET-2026.q4.3 in FLY. Limits: sprint items only. Output: 5 bullets. Test: cite a key for every claim."</p></div>
+      </div>
+    </div>
+    <aside class="notes"><p>Ask the room what's missing from the left one: which sprint, for whom, what counts as "going well"? The right one is a shortened version of the PILOT example on rovo.html; the full prompt also asks for goal status, done versus remaining points, blockers, carry-over and the top risk. Mission RV-M3 verifies each bullet against the board.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Trust but verify</p>
+    <h2>Right results can hide wrong logic</h2>
+    <div class="body">
+      <div class="cols wide-left">
+        <figure class="shot"><div class="bar"><i></i><i></i><i></i><span>…/issues · Ask AI</span></div>
+          <div class="img"><img src="assets/img/rovo-nl-jql-bounce.jpg" alt="Ask AI turning FLY work that failed QA and was sent back to developers into JQL that includes an extra In Progress status, returning FLY-25, FLY-21 and FLY-19"><b class="pin" style="left:34.4%;top:18.7%">1</b><b class="pin" style="left:58.2%;top:28.9%">2</b><b class="pin" style="left:36.5%;top:50.3%">3</b></div>
+        </figure>
+        <ol class="points">
+          <li>"FLY work that failed QA and was sent back to developers"</li>
+          <li>It added "In Progress", a status this workflow doesn't use</li>
+          <li>Results look right today: FLY-25, FLY-21, FLY-19</li>
+        </ol>
+      </div>
+    </div>
+    <aside class="notes"><p>Our workflow sends failed items back to Development; In Progress exists but isn't used. In a space that does use it, this query would quietly miscount, and a bounce-back metric would be wrong on someone's slide. The fix is to remove the extra status: project = FLY AND status CHANGED FROM "eQE Testing" TO "Development". Ask: what would have caught this? (Reading the JQL before the results.)</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">Pick the right tool</p>
+    <h2>Search questions go to JQL; reading questions to Chat</h2>
+    <div class="body">
+      <div class="cards">
+        <div class="card"><b>Search question</b><p>Fields and history: status, points, dates. "Ready stories with no points" → Ask AI → FLY-43.</p></div>
+        <div class="card" style="--c:#3ccf91"><b>Reading question</b><p>Judging text: "Does it have good AC?" Rovo Chat, then spot-check. It should point to FLY-42.</p></div>
+      </div>
+    </div>
+    <aside class="notes"><p>JQL answers questions about fields and history; it can't judge the quality of writing. Rovo Chat can read and assess items, but treat its answer as a lead, not a fact. Knowing which kind of question you're asking is one of the most useful Rovo skills.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Governance</p>
+    <h2>Fly within the rules</h2>
+    <div class="body">
+      <div class="cards">
+        <div class="card"><b>Permissions travel</b><p>Rovo uses only what you can open.</p></div>
+        <div class="card" style="--c:var(--violet)"><b>Builders, users</b><p>Everyone uses agents. A few build them.</p></div>
+        <div class="card" style="--c:var(--go)"><b>Request it</b><p>Send a short spec through the request process.</p></div>
+        <div class="card" style="--c:var(--alert)"><b>Never in a prompt</b><p>Passwords, tokens, customer personal data.</p></div>
+      </div>
+    </div>
+    <aside class="notes"><p>Because Rovo answers from what the asker can open, two people can get different answers, and neither is wrong. Studio-built automations run with their builder's permissions, one reason building is controlled. A good agent request covers purpose, inputs, actions, guardrails and a success measure; RV-M4 walks through it. Wider Rovo access depends on people using it well.</p></aside>
+  </section>
+
+  <section class="slide poll-slide" data-title="Poll · The checkable PILOT line">
+    <p class="kicker">Quick check · Rovo deep dive</p>
+    <div class="body">
+      <div class="poll">
+        <p class="poll-q">Which PILOT line makes Rovo's answer checkable?</p>
+        <ol>
+          <li>Only items in sprint JET-2026.q4.3; don't change anything</li>
+          <li>Five bullets in plain language, under 100 words</li>
+          <li data-right>Cite the work item key behind every claim</li>
+        </ol>
+        <p class="poll-why"><b>C.</b> That's Test: a key per claim lets you check each one. A is Inputs and Limits; B is Output.</p>
+      </div>
+      <p class="poll-hint">Vote with your hands, then press → to reveal.</p>
+    </div>
+    <aside class="notes"><p>Reveal, then ask someone to rewrite option B so it also tests the answer. Close the deep dive by pointing to rovo.html and Missions RV-M1 to RV-M5 for self-paced practice.</p></aside>
+  </section>
+
+  <!-- ================= GS-6 ================= -->
+
+  <section class="slide divider" id="gs-6" data-section="GS-6 · Golden Template preview">
+    <div class="num" aria-hidden="true">GS-6</div>
+    <p class="kicker">Lesson 6 of 6 · Live after GS-M4</p>
+    <h2>Golden Template preview</h2>
+    <p class="lede">Learn the words of your organization's standard template, so any team's board reads the same.</p>
+    <div class="chips"><span>15 min</span><span>Vocabulary</span><span class="gold">Try it: decode the boards</span></div>
+    <div class="remember"><small>Remember one thing</small>Refine on the Kanban board until it's Ready; only Ready work crosses to the sprint board.</div>
+    <aside class="notes"><p>In the run of show, GS-M4 and GS-6 share 2:00 to 2:20, so keep this to about 10 minutes and leave the Try it for later. Today is vocabulary only; Level 2 teaches learners to run the template. When people move teams, the board looks familiar and the reports mean the same thing.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Two boards, one space</p>
+    <h2>Refine on one board, deliver on the other</h2>
+    <div class="body">
+      <h3>Backlog Readiness · Kanban</h3>
+      <div class="flowline"><span>New Idea</span><span>Product Refinement</span><span>Team Refinement</span><span class="hl">Ready</span></div>
+      <h3>Sprint Execution · Scrum</h3>
+      <div class="flowline"><span>To Do</span><span>Development</span><span>Ready for eQE</span><span>eQE Testing</span><span>PO Review</span><span>Ready for Release</span><span class="done">Done</span></div>
+    </div>
+    <aside class="notes"><p>Ideas are refined on the Kanban board until they're Ready; no sprint is needed there. Committed work is delivered inside the active sprint on the Scrum board. Ask: which board does a brand-new idea land on? (Backlog Readiness, in New Idea.)</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">The readiness board</p>
+    <h2>Refinement has limits, and Ready is the buffer</h2>
+    <div class="body">
+      <div class="cols wide-left">
+        <figure class="shot"><div class="bar"><i></i><i></i><i></i><span>…/projects/FLY/boards/4</span></div>
+          <div class="img"><img src="assets/img/board-readiness.jpg" alt="Jetstream Backlog Readiness Kanban board with columns New Idea, Product Refinement, Team Refinement, Ready and Done; Product Refinement and Team Refinement show WIP limit icons and FLY-36 sits in Team Refinement"><b class="pin" style="left:34.7%;top:31.3%">1</b><b class="pin" style="left:55.4%;top:38%">2</b><b class="pin" style="left:68.7%;top:31.3%">3</b></div>
+        </figure>
+        <ol class="points">
+          <li><b>WIP limits</b> on the refinement columns</li>
+          <li><b>FLY-36</b> waits in Team Refinement</li>
+          <li><b>Ready</b>: the buffer for sprint planning</li>
+        </ol>
+      </div>
+    </div>
+    <aside class="notes"><p>WIP limits on Product Refinement and Team Refinement stop refinement becoming a parking lot. FLY-36 is in Team Refinement, which is why it doesn't appear on the Sprint Board. The goal is always 2–3 sprints of Ready work waiting, so sprint planning never runs dry.</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">Decode a sprint name</p>
+    <h2>JET-2026.q4.3: team, year, quarter, sprint</h2>
+    <div class="body">
+      <div class="stats">
+        <div><em>JET</em><span>Team code: Jetstream</span></div>
+        <div style="--c:var(--sky-300)"><em>2026</em><span>The (fiscal) year</span></div>
+        <div style="--c:var(--sky-300)"><em>q4</em><span>The (fiscal) quarter</span></div>
+        <div style="--c:#3ccf91"><em>3</em><span>Third sprint of the quarter</span></div>
+      </div>
+      <div class="why"><b>Why a standard</b><p><code>sprint = "JET-2026.q4.3"</code> filters cleanly across every team. "Sprint 7 (the good one)" doesn't.</p></div>
+    </div>
+    <aside class="notes"><p>The format is TeamCode-Year.qQuarter.Sprint. Ask: what's the first sprint of Q1 2027 called? (JET-2027.q1.1, which is where FLY-36 is planned.) There are only four quarters, so a new year starts again at q1.</p></aside>
+  </section>
+
+  <section class="slide poll-slide" data-title="Poll · Where is FLY-36?">
+    <p class="kicker">Quick check · GS-6</p>
+    <div class="body">
+      <div class="poll">
+        <p class="poll-q">FLY-36 is in Team Refinement, planned for JET-2027.q1.1. Where do you find it today?</p>
+        <ol>
+          <li>On the Sprint Board, under the JET-2027.q1.1 sprint</li>
+          <li data-right>On the Backlog Readiness board, in Team Refinement</li>
+          <li>Nowhere: items stay hidden until they reach Ready</li>
+        </ol>
+        <p class="poll-why"><b>B.</b> Team Refinement lives on the Kanban readiness board. The Sprint Board shows only the active sprint, and Team Refinement has no column there.</p>
+      </div>
+      <p class="poll-hint">Vote with your hands, then press → to reveal.</p>
+    </div>
+    <aside class="notes"><p>This ties GS-4 and GS-6 together: unmapped status, active sprint only, and the two-board model. Reveal, then show the readiness board screenshot again if hands were split.</p></aside>
+  </section>
+
+  <section class="slide">
+    <p class="kicker">Demo · 3 min</p>
+    <h2>Walk the template in three minutes</h2>
+    <div class="body">
+      <ol class="steps">
+        <li class="frag"><b>Board 4</b>Backlog Readiness</li>
+        <li class="frag"><b>WIP limits</b>On both refinement columns</li>
+        <li class="frag hl"><b>FLY-36</b>Team Refinement, JET-2027.q1.1</li>
+        <li class="frag"><b>Board 3</b>The Sprint Board</li>
+        <li class="frag"><b>Decode</b>JET-2026.q4.3</li>
+      </ol>
+    </div>
+    <aside class="notes"><p>Open Jetstream - Backlog Readiness (FLY board 4) and point at the WIP limit icons on Product Refinement and Team Refinement. Open FLY-36 and read its sprint, JET-2027.q1.1, and status, Team Refinement. Switch to Jetstream - Sprint Board (board 3), point at JET-2026.q4.3 and decode it with the room.</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">GS-6 · Key takeaways</p>
+    <h2>Before the checkride</h2>
+    <div class="body">
+      <ul class="ticks">
+        <li>Same template, same structure: boards and reports read the same.</li>
+        <li>Backlog Readiness (Kanban) refines; Sprint Execution (Scrum) delivers.</li>
+        <li>Keep 2–3 sprints of Ready work waiting.</li>
+        <li>Sprint names: TeamCode-Year.qQuarter.Sprint.</li>
+      </ul>
+    </div>
+    <aside class="notes"><p>Two checkride questions come from this lesson: where work is refined, and what a sprint name means. Ask one volunteer to decode JET-2027.q1.1 aloud.</p></aside>
+  </section>
+
+  <section class="slide amber">
+    <p class="kicker">Try it · 5 min · read-only in FLY</p>
+    <h2>Decode the boards</h2>
+    <div class="body">
+      <div class="cols top">
+        <ol class="points blue">
+          <li>Open Jetstream - Backlog Readiness</li>
+          <li>Find FLY-36: which column?</li>
+          <li>Open it: decode its sprint name</li>
+          <li>Name one status on each board</li>
+        </ol>
+        <div class="why go"><b>Done looks like</b><p>You can say where FLY-36 lives today and what JET-2027.q1.1 means.</p></div>
+      </div>
+    </div>
+    <aside class="notes"><p>Answers: FLY-36 is in Team Refinement on the Backlog Readiness board, planned for JET-2027.q1.1 (Jetstream, 2027, Q1, sprint 1). Any of New Idea to Ready belongs to the readiness board; To Do to Done belongs to the Sprint Board. If time is short, set this as homework with the checkride.</p></aside>
+  </section>
+
+  <!-- ================= CLOSING ================= -->
+
+  <section class="slide" data-section="Landing">
+    <p class="kicker">Level recap</p>
+    <h2>One rule per lesson</h2>
+    <div class="body">
+      <table>
+        <tbody>
+          <tr><td><b>GS-1</b></td><td>Know the key? Press / and type it.</td></tr>
+          <tr><td><b>GS-2</b></td><td>If it's broken, log a Bug.</td></tr>
+          <tr><td><b>GS-3</b></td><td>Write every item so someone could pick it up tomorrow.</td></tr>
+          <tr><td><b>GS-4</b></td><td>Missing from the board isn't deleted.</td></tr>
+          <tr class="hl"><td><b>GS-5</b></td><td>Trust, but cross-check: read the JQL and open the source.</td></tr>
+          <tr><td><b>GS-6</b></td><td>Only Ready work crosses to the sprint board.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <aside class="notes"><p>Run of show 2:20. Ask the room to pick the one rule they'll use first, and take two or three answers. The page's recap gathers every lesson's takeaways; learners should read it before the checkride. The deep-dive rule: name exactly which items to use, and ask for a key behind every claim.</p></aside>
+  </section>
+
+  <section class="slide amber">
+    <p class="kicker">How completion is recorded</p>
+    <h2>Pass the checkride, and Rovo gets switched on</h2>
+    <div class="body">
+      <div class="stats">
+        <div><em>4</em><span>Missions to mark complete: 1,300 miles</span></div>
+        <div style="--c:var(--go)"><em>80%</em><span>To pass the 10-question checkride</span></div>
+        <div style="--c:var(--beacon)"><em>+10</em><span>Miles per quick check right first time</span></div>
+      </div>
+      <div class="why"><b>Why it matters</b><p>Passing turns Rovo on for you. Progress saves in this browser.</p></div>
+    </div>
+    <aside class="notes"><p>Missions: GS-M1 250, GS-M2 350, GS-M3 300 and GS-M4 400 miles; the checkride adds 600. The checkride is the Rovo readiness check: 10 questions, 80% to pass, retakes allowed. Remind learners to use the same browser, because miles and progress are stored there, and that GS-2, GS-4 and GS-M3 are part of the on-demand hour.</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">What comes next</p>
+    <h2>Next flight: Level 2, First Officer</h2>
+    <div class="body">
+      <div class="cards">
+        <div class="card"><b>Finish Level 1</b><p>GS-2, GS-4, Mission GS-M3, then the checkride.</p></div>
+        <div class="card" style="--c:var(--violet)"><b>Rovo Flight Manual</b><p>PILOT prompts and five Rovo missions. 1.5 h, self-paced.</p></div>
+        <div class="card" style="--c:var(--beacon)"><b>Level 2 · First Officer</b><p>Golden Template in depth, planning, JQL, dashboards, Zephyr. 5 h live.</p></div>
+      </div>
+    </div>
+    <aside class="notes"><p>Level 2 needs the Level 1 checkride at 80%, or learners can pass it cold as a skip test. Mission Control (missions.html) lists every mission with progress. Ask: who's coming to Level 2, and what do you want to get out of it?</p></aside>
+  </section>
+
+  <section class="slide night">
+    <p class="kicker">Wheels down</p>
+    <h2>Questions before the checkride?</h2>
+    <div class="body">
+      <p class="lede">Read the recap on the Ground School page, then take the checkride while today is fresh.</p>
+      <div class="why"><b>One last cross-check</b><p>FLY stays read-only. Everything you built today lives in your seat.</p></div>
+    </div>
+    <aside class="notes"><p>Take questions until the end of the session. If nobody asks, prompt with: "Where would you look first if a ticket vanished from your board?" Thank the room and point them to ground-school.html#checkride.</p></aside>
+  </section>
+
+</main>
+<script src="assets/deck/deck.js?v=1"></script>
+</body>
+</html>
